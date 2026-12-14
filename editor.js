@@ -79,7 +79,8 @@
     if (!text || !window.pinyinPro) return '';
     try {
       var r = window.pinyinPro.pinyin(text, { toneType: 'symbol', type: 'string' });
-      r = r.replace(/\s+([，。！？；：、”’）】》」』!?,;:.])/g, '$1')
+      r = r.replace(/(\d)\s+(?=\d)/g, '$1')
+        .replace(/\s+([，。！？；：、”’）】》」』!?,;:.])/g, '$1')
         .replace(/([“‘（【《「『])\s+/g, '$1')
         .replace(/([：:，,。！？!?；;])\s+([“‘「『（(])/g, '$1$2')
         .replace(/([”’」』）)])\s+/g, '$1')

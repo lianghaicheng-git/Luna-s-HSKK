@@ -1634,13 +1634,8 @@ window.HSK_LESSONS = [
     },
     "paragraphs": [
       {
-        "zh": "中秋：一轮明月里的千年团圆",
-        "p": "Zhōng qiū： yì lún míng yuè lǐ de qiān nián tuán yuán",
-        "vi": ""
-      },
-      {
         "zh": "中秋是农历八月十五，因恰在秋季三月（孟秋、仲秋、季秋）之中，故得此名，又称祭月节、团圆节、八月节。它与春节、清明、端午并称中国四大传统节日，2006年列入首批国家级非物质文化遗产，2008年起成为法定节假日。",
-        "p": "Zhōng qiū shì nóng lì bā yuè shí wǔ， yīn qià zài qiū jì sān yuè （mèng qiū、 zhòng qiū、 jì qiū）zhī zhōng， gù dé cǐ míng， yòu chēng jì yuè jié、 tuán yuán jié、 bā yuè jié。 Tā yǔ chūn jié、 qīng míng、 duān wǔ bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2 0 0 6 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2 0 0 8 nián qǐ chéng wéi fǎ dìng jié jià rì。",
+        "p": "Zhōng qiū shì nóng lì bā yuè shí wǔ， yīn qià zài qiū jì sān yuè （mèng qiū、 zhòng qiū、 jì qiū）zhī zhōng， gù dé cǐ míng， yòu chēng jì yuè jié、 tuán yuán jié、 bā yuè jié。 Tā yǔ chūn jié、 qīng míng、 duān wǔ bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2006 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2008 nián qǐ chéng wéi fǎ dìng jié jià rì。",
         "vi": ""
       },
       {
