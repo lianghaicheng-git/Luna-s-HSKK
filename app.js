@@ -739,8 +739,8 @@
         <span class="lesson-card-body">
           <span class="lesson-card-tags"><span class="badge">HSK ${esc(x.level)}</span><span class="badge cat">${esc(lessonCatLabel(x.cat))}</span></span>
           <b class="lesson-card-title">${esc(x.title.zh)}</b>
-          <small class="lesson-card-vi" lang="vi">${esc(x.title.vi)}</small>
-          <span class="lesson-card-intro">${esc(x.intro.zh)}</span>
+          <small class="lesson-card-vi" lang="vi">${esc(x.title&&x.title.vi)}</small>
+          <span class="lesson-card-intro">${esc(x.intro&&x.intro.zh)}</span>
           <span class="lesson-card-go">${L('开始阅读','Đọc ngay')} →</span>
         </span>
       </button>`).join('');
@@ -764,10 +764,10 @@
       <div class="row between"><button type="button" data-lesson-back>← ${L('返回课文列表','Về danh sách')}</button>
         <button type="button" data-lesson-annot aria-pressed="${showAnnot}">${showAnnot?L('隐藏注释','Ẩn chú thích'):L('显示注释','Hiện chú thích')}</button></div>
       <div class="lesson-hero"><img src="assets/lesson-${esc(x.img)}.jpg" alt="${esc(x.title.zh)}"></div>
-      <div class="row between"><div><span class="badge">HSK ${esc(x.level)}</span> <span class="badge cat">${esc(lessonCatLabel(x.cat))}</span> <span class="dim secondary">${esc(x.title.vi)}</span></div>
+      <div class="row between"><div><span class="badge">HSK ${esc(x.level)}</span> <span class="badge cat">${esc(lessonCatLabel(x.cat))}</span> <span class="dim secondary">${esc(x.title&&x.title.vi)}</span></div>
         <button type="button" class="primary" data-lesson-read>${L('朗读全文','Đọc cả bài')}</button></div>
       <h2 style="font-size:1.5rem">${esc(x.title.zh)}</h2>
-      <p class="dim secondary">${esc(x.intro.zh)} <span lang="vi">${esc(x.intro.vi)}</span></p>
+      <p class="dim secondary">${esc(x.intro&&x.intro.zh)} <span lang="vi">${esc(x.intro&&x.intro.vi)}</span></p>
       <div class="lesson-annotate" data-hidden="${showAnnot?'0':'1'}">
         ${renderLessonBody(x,showAnnot)}
       </div>

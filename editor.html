@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内容编辑器 · 中文加油站</title>
+<style>
+:root{
+  --paper:#f6f8f0;--white:#fff;--ink:#1f3a2e;--dim:#5c7266;--line:#dce8dc;
+  --green:#2f7d5c;--pale:#e8f4e6;--gold:#f3cf7a;--red:#b64a44;
+  --shadow:0 10px 30px rgba(47,125,92,.10);--r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--white);border-radius:10px;padding:.5rem .85rem}
+button:hover:not(:disabled){border-color:var(--green);background:var(--pale)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.primary:hover:not(:disabled){background:#23624a;color:#fff}
+button.ghost{background:transparent}
+button.danger{color:var(--red);border-color:#e8c4c0}
+button.danger:hover{background:#fdf1ef;border-color:var(--red)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--white)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+textarea{resize:vertical;line-height:1.7}
+h1,h2,h3{margin:0;font-weight:600}
+header.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line);padding:.7rem 1.1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header.top h1{font-size:1.05rem;color:var(--green)}
+header.top .sub{color:var(--dim);font-size:.82rem}
+header.top .grow{flex:1}
+.tabs{display:flex;gap:.4rem;padding:.8rem 1.1rem 0}
+.tabs button{border-radius:999px;padding:.4rem 1rem;font-size:.9rem}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+main{padding:1rem 1.1rem 4rem;max-width:1400px;margin:0 auto}
+.panel{display:none}
+.panel.on{display:block}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:1rem;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem}
+.side .card{padding:.6rem}
+.search{display:flex;gap:.4rem;margin-bottom:.5rem}
+.search input{min-width:0}
+.search button{flex:0 0 auto}
+.list{max-height:65vh;overflow:auto;display:flex;flex-direction:column;gap:.3rem}
+.item{display:flex;gap:.5rem;align-items:center;padding:.45rem .55rem;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.item:hover{background:var(--pale)}
+.item.on{background:var(--pale);border-color:var(--green)}
+.item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.item .b{font-size:.7rem;color:var(--dim);background:var(--paper);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:.25rem;flex:1;min-width:120px}
+.field label{font-size:.78rem;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.sect{border-top:1px dashed var(--line);margin-top:1rem;padding-top:1rem}
+.sect:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sect h3{font-size:.92rem;color:var(--green);margin-bottom:.6rem;display:flex;gap:.5rem;align-items:center}
+.hint{font-size:.75rem;color:var(--dim);line-height:1.5}
+.mode{display:inline-flex;background:var(--paper);border-radius:999px;padding:3px;gap:3px}
+.mode button{border:0;background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.82rem}
+.mode button.on{background:var(--green);color:#fff}
+.rows{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem}
+.prow{border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--paper)}
+.prow .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;font-size:.75rem;color:var(--dim)}
+.prow .mini{display:flex;flex-direction:column;gap:.35rem}
+.prow textarea{min-height:58px;font-size:.88rem}
+.prow .py{background:#fbfdf9;font-size:.85rem;color:#3f5e51}
+.preview{margin-top:.7rem;background:var(--paper);border-radius:12px;padding:.8rem;font-size:.92rem;line-height:1.8;max-height:340px;overflow:auto}
+.preview .pp{margin:0 0 .7rem}
+.preview .pp .zh{font-weight:500}
+.preview .pp .py{color:var(--dim);font-size:.84rem}
+.preview .pp .vi{color:#7a6a55;font-size:.84rem}
+.preview .pp .vi:empty{display:none}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.bar .grow{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--red)}
+dialog{border:0;border-radius:18px;padding:0;max-width:560px;width:94vw;box-shadow:0 24px 60px rgba(20,50,40,.25)}
+dialog::backdrop{background:rgba(20,40,32,.45)}
+dialog .dh{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+dialog .db{padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;max-height:70vh;overflow:auto}
+dialog .df{padding:.8rem 1.2rem 1.1rem;display:flex;gap:.5rem;justify-content:flex-end}
+details.help{background:var(--paper);border-radius:10px;padding:.5rem .7rem;font-size:.8rem;color:var(--dim)}
+details.help summary{cursor:pointer;color:var(--green);font-weight:500}
+.badge{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--pale);color:var(--green);white-space:nowrap}
+.badge.warn{background:#fdf1ef;color:var(--red)}
+.empty{padding:2rem;text-align:center;color:var(--dim);font-size:.9rem}
+.kv{display:flex;gap:.4rem;flex-wrap:wrap}
+header.top button{flex:0 0 auto}
+@media(max-width:640px){
+  header.top{padding:.55rem .7rem;gap:.45rem}
+  header.top h1{font-size:.98rem}
+  header.top .sub{display:none}
+  header.top .grow{flex:1 1 100%;height:0}
+  header.top button{font-size:.76rem;padding:.36rem .52rem;border-radius:8px}
+  main{padding:.75rem .7rem 3rem}
+  .prow .head{flex-wrap:wrap;gap:.3rem}
+  .item .t{white-space:normal}
+  .tabs{padding:.65rem .7rem 0}
+  .tabs button{padding:.36rem .8rem;font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>内容编辑器</h1>
+  <span class="sub">填表 → 生成拼音 → 一键发布</span>
+  <span class="grow"></span>
+  <button id="btn-pull" class="ghost">拉取最新</button>
+  <button id="btn-settings" class="ghost">发布设置</button>
+  <button id="btn-export" class="ghost">导出文件</button>
+  <button id="btn-publish" class="primary">发布到网站</button>
+</header>
+
+<div class="tabs">
+  <button data-tab="lesson" class="on">课文</button>
+  <button data-tab="hskk">听力 / 口语</button>
+  <button data-tab="help">使用说明</button>
+</div>
+
+<main>
+  <!-- 课文 -->
+  <section class="panel on" id="panel-lesson">
+    <div class="layout">
+      <aside class="side">
+        <div class="card">
+          <div class="search">
+            <input id="lesson-search" placeholder="搜索标题或编号…">
+            <button id="btn-lesson-new" title="新增课文">＋</button>
+          </div>
+          <div class="list" id="lesson-list"></div>
+          <div class="hint" id="lesson-count" style="margin-top:.5rem"></div>
+        </div>
+      </aside>
+      <div id="lesson-editor" class="card"></div>
+    </div>
+  </section>
+
+  <!-- 听力 -->
+  <section class="panel" id="panel-hskk">
+    <div class="layout">
+      <aside class="side">
+        <div class="card">
+          <div class="hint" style="margin-bottom:.5rem">先选一个板块，再编辑题目</div>
+          <div class="list" id="hskk-list"></div>
+        </div>
+      </aside>
+      <div id="hskk-editor" class="card"></div>
+    </div>
+  </section>
+
+  <!-- 说明 -->
+  <section class="panel" id="panel-help">
+    <div class="card" style="max-width:820px;margin:0 auto">
+      <h2 style="color:var(--green);margin-bottom:.8rem">新手三步上手</h2>
+      <ol style="line-height:2;padding-left:1.2rem">
+        <li><b>选课文</b>：左边点一篇，或按「＋」新增。</li>
+        <li><b>填内容</b>：粘贴中文正文，点「生成拼音」，需要的话填越南语。</li>
+        <li><b>点发布</b>：右上角「发布到网站」，1～2 分钟后网站自动更新。</li>
+      </ol>
+      <h2 style="color:var(--green);margin:1.4rem 0 .6rem">几个要点</h2>
+      <ul style="line-height:1.9;padding-left:1.2rem">
+        <li><b>成段 / 逐句</b>：长文章选「成段」，每段一整段；短课文选「逐句」，一句一行。</li>
+        <li><b>拼音自动生成</b>：生成后可以手动改，多音字、专有名词建议核对一下。</li>
+        <li><b>越南语可以空着</b>：不填就只显示中文和拼音。</li>
+        <li><b>草稿自动保存</b>：在这个浏览器里填的内容会自动存着，关掉再开还在。</li>
+        <li><b>发布前会改缓存版本</b>：老用户打开也能看到新内容，不用手动改代码。</li>
+      </ul>
+      <h2 style="color:var(--green);margin:1.4rem 0 .6rem">第一次使用：填发布设置</h2>
+      <p class="hint" style="line-height:1.9">
+        点右上角「发布设置」，填 GitHub 用户名、仓库名、分支和令牌。令牌只需填一次，
+        浏览器会记住。令牌相当于一把只能改这个仓库的钥匙，只在自己的电脑上填。
+      </p>
+      <details class="help" style="margin-top:1rem">
+        <summary>怎么生成 GitHub 令牌？</summary>
+        <div style="line-height:1.9;margin-top:.5rem">
+          1. 打开 GitHub → 右上头像 → Settings → Developer settings<br>
+          2. Personal access tokens → Tokens (classic) → Generate new token<br>
+          3. 勾选 <b>repo</b> 权限，生成后复制那串字符<br>
+          4. 回到这里粘贴保存。令牌只显示一次，记得先复制。
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-settings">
+  <form method="dialog" class="dh"><h2>发布设置</h2><button value="cancel" class="ghost">关闭</button></form>
+  <div class="db">
+    <div class="grid2">
+      <div class="field"><label>GitHub 用户名</label><input id="cfg-owner" placeholder="例如 lianghaicheng-git"></div>
+      <div class="field"><label>仓库名</label><input id="cfg-repo" placeholder="例如 Luna-s-HSKK"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>分支</label><input id="cfg-branch" placeholder="master" value="master"></div>
+      <div class="field"><label>令牌（只存本机）</label><input id="cfg-token" type="password" placeholder="ghp_..."></div>
+    </div>
+    <p class="hint">令牌只保存在这个浏览器的 localStorage，不会上传到任何地方。建议只在自己的电脑上填写。</p>
+  </div>
+  <div class="df">
+    <button id="btn-cfg-save" class="primary">保存设置</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-export">
+  <form method="dialog" class="dh"><h2>导出数据文件</h2><button value="cancel" class="ghost">关闭</button></form>
+  <div class="db">
+    <p class="hint">如果暂时不想用一键发布，可以下载文件，手动替换到 GitHub 仓库。</p>
+    <button id="btn-dl-lesson">下载 lesson-text.js（课文）</button>
+    <button id="btn-dl-hskk">下载 hskk.js（听力）</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="pinyin-pro.min.js"></script>
+<script src="lesson-text.js"></script>
+<script src="hskk.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
