@@ -1635,48 +1635,120 @@ window.HSK_LESSONS = [
     "paragraphs": [
       {
         "zh": "中秋是农历八月十五，因恰在秋季三月（孟秋、仲秋、季秋）之中，故得此名，又称祭月节、团圆节、八月节。它与春节、清明、端午并称中国四大传统节日，2006年列入首批国家级非物质文化遗产，2008年起成为法定节假日。",
-        "p": "Zhōng qiū shì nóng lì bā yuè shí wǔ， yīn qià zài qiū jì sān yuè （mèng qiū、 zhòng qiū、 jì qiū）zhī zhōng， gù dé cǐ míng， yòu chēng jì yuè jié、 tuán yuán jié、 bā yuè jié。 Tā yǔ chūn jié、 qīng míng、 duān wǔ bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2006 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2008 nián qǐ chéng wéi fǎ dìng jié jià rì。",
-        "vi": ""
+        "p": "Zhōng qiū shì nóng lì bā yuè shí wǔ， yīn qià zài qiū jì sān yuè （mèng qiū、 zhòng qiū、 jì qiū）zhī zhōng， gù dé cǐ míng， yòu chēng jì yuè jié、 tuán yuán jié、 bā yuè jié。 Tā yǔ chūn jié、 qīng míng、 duān wǔ bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2006 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2008 nián qǐ chéng wéi fǎ dìng jié jià rì。"
       },
       {
         "zh": "从祭月到团圆",
-        "p": "Cóng jì yuè dào tuán yuán",
-        "vi": ""
+        "p": "Cóng jì yuè dào tuán yuán"
       },
       {
         "zh": "中秋的根，扎在上古先民对月亮的崇拜里。《礼记》有\"天子春朝日，秋夕月\"之说，周代已有秋分拜月的礼制，那时的中秋还只是帝王祭月的时间概念，并非节日。汉代添了敬老养老之风，节日雏形渐成；唐代赏月之风大兴，嫦娥奔月、吴刚伐桂等神话融入其中，中秋正式定型为约定俗成的节日；北宋定八月十五为中秋，夜市通宵、百姓饮酒赏月，热闹非常；明清以后，中秋与春节齐名，\"团圆\"成了它最核心的主题。以月之圆兆人之团圆，这一层寓意，让中秋从祭祀的肃穆走向了人间的温情。",
-        "p": "Zhōng qiū de gēn， zhā zài shàng gǔ xiān mín duì yuè liàng de chóng bài lǐ。 《lǐ jì》 yǒu \" tiān zǐ chūn cháo rì， qiū xī yuè \" zhī shuō， zhōu dài yǐ yǒu qiū fēn bài yuè de lǐ zhì， nà shí de zhōng qiū hái zhǐ shì dì wáng jì yuè de shí jiān gài niàn， bìng fēi jié rì。 Hàn dài tiān le jìng lǎo yǎng lǎo zhī fēng， jié rì chú xíng jiàn chéng； Táng dài shǎng yuè zhī fēng dà xīng， cháng é bēn yuè、 wú gāng fá guì děng shén huà róng rù qí zhōng， zhōng qiū zhèng shì dìng xíng wèi yuē dìng sú chéng de jié rì； Běi sòng dìng bā yuè shí wǔ wèi zhōng qiū， yè shì tōng xiāo、 bǎi xìng yǐn jiǔ shǎng yuè， rè nào fēi cháng； Míng qīng yǐ hòu， zhōng qiū yǔ chūn jié qí míng， \" tuán yuán \" chéng le tā zuì hé xīn de zhǔ tí。 Yǐ yuè zhī yuán zhào rén zhī tuán yuán， zhè yì céng yù yì， ràng zhōng qiū cóng jì sì de sù mù zǒu xiàng le rén jiān de wēn qíng。",
-        "vi": ""
+        "p": "Zhōng qiū de gēn， zhā zài shàng gǔ xiān mín duì yuè liàng de chóng bài lǐ。 《lǐ jì》 yǒu \" tiān zǐ chūn cháo rì， qiū xī yuè \" zhī shuō， zhōu dài yǐ yǒu qiū fēn bài yuè de lǐ zhì， nà shí de zhōng qiū hái zhǐ shì dì wáng jì yuè de shí jiān gài niàn， bìng fēi jié rì。 Hàn dài tiān le jìng lǎo yǎng lǎo zhī fēng， jié rì chú xíng jiàn chéng； Táng dài shǎng yuè zhī fēng dà xīng， cháng é bēn yuè、 wú gāng fá guì děng shén huà róng rù qí zhōng， zhōng qiū zhèng shì dìng xíng wèi yuē dìng sú chéng de jié rì； Běi sòng dìng bā yuè shí wǔ wèi zhōng qiū， yè shì tōng xiāo、 bǎi xìng yǐn jiǔ shǎng yuè， rè nào fēi cháng； Míng qīng yǐ hòu， zhōng qiū yǔ chūn jié qí míng， \" tuán yuán \" chéng le tā zuì hé xīn de zhǔ tí。 Yǐ yuè zhī yuán zhào rén zhī tuán yuán， zhè yì céng yù yì， ràng zhōng qiū cóng jì sì de sù mù zǒu xiàng le rén jiān de wēn qíng。"
       },
       {
         "zh": "月饼与桂花香",
-        "p": "Yuè bǐng yǔ guì huā xiāng",
-        "vi": ""
+        "p": "Yuè bǐng yǔ guì huā xiāng"
       },
       {
         "zh": "中秋的习俗，大多绕不开\"圆\"字。月饼最初是祭拜月神的供品，明代起成为中秋必备，一家人分食一块月饼，取的就是团圆之意。江南人家中秋赏桂、饮桂花酒，闻着满城桂香过节；南方孩子提着芝麻灯、兔儿爷灯走街串巷；闽台一带还有掷骰子博状元饼的\"博饼\"习俗，热闹里寄托着求好运、盼团圆的心愿。祭月、赏月、猜灯谜、吃时令瓜果，这些习俗流传千年，至今仍点缀着中国人的秋夜。",
-        "p": "Zhōng qiū de xí sú， dà duō rào bù kāi \" yuán \" zì。 Yuè bǐng zuì chū shì jì bài yuè shén de gòng pǐn， míng dài qǐ chéng wéi zhōng qiū bì bèi， yì jiā rén fēn shí yí kuài yuè bǐng， qǔ de jiù shì tuán yuán zhī yì。 Jiāng nán rén jiā zhōng qiū shǎng guì、 yǐn guì huā jiǔ， wén zhe mǎn chéng guì xiāng guò jié； Nán fāng hái zi tí zhe zhī má dēng、 tù ér yé dēng zǒu jiē chuàn xiàng； Mǐn tái yí dài hái yǒu zhì tóu zǐ bó zhuàng yuán bǐng de \" bó bǐng \" xí sú， rè nào lǐ jì tuō zhe qiú hǎo yùn、 pàn tuán yuán de xīn yuàn。 Jì yuè、 shǎng yuè、 cāi dēng mí、 chī shí lìng guā guǒ， zhè xiē xí sú liú chuán qiān nián， zhì jīn réng diǎn zhuì zhe zhōng guó rén de qiū yè。",
-        "vi": ""
+        "p": "Zhōng qiū de xí sú， dà duō rào bù kāi \" yuán \" zì。 Yuè bǐng zuì chū shì jì bài yuè shén de gòng pǐn， míng dài qǐ chéng wéi zhōng qiū bì bèi， yì jiā rén fēn shí yí kuài yuè bǐng， qǔ de jiù shì tuán yuán zhī yì。 Jiāng nán rén jiā zhōng qiū shǎng guì、 yǐn guì huā jiǔ， wén zhe mǎn chéng guì xiāng guò jié； Nán fāng hái zi tí zhe zhī má dēng、 tù ér yé dēng zǒu jiē chuàn xiàng； Mǐn tái yí dài hái yǒu zhì tóu zǐ bó zhuàng yuán bǐng de \" bó bǐng \" xí sú， rè nào lǐ jì tuō zhe qiú hǎo yùn、 pàn tuán yuán de xīn yuàn。 Jì yuè、 shǎng yuè、 cāi dēng mí、 chī shí lìng guā guǒ， zhè xiē xí sú liú chuán qiān nián， zhì jīn réng diǎn zhuì zhe zhōng guó rén de qiū yè。"
       },
       {
         "zh": "神话里的浪漫",
-        "p": "Shén huà lǐ de làng màn",
-        "vi": ""
+        "p": "Shén huà lǐ de làng màn"
       },
       {
         "zh": "中秋的浪漫，一半来自月亮上的故事。嫦娥误食仙药飞升月宫，独居广寒，后人设案拜月，盼的是人间团聚；吴刚伐桂，桂树随砍随合，成了月中永恒的意象；玉兔捣药，象征吉祥长寿；唐玄宗中秋夜游月宫，听仙乐而归，谱成《霓裳羽衣曲》。这些传说让一轮冷月有了温度，也让\"但愿人长久，千里共婵娟\"的祝愿有了落脚处。",
-        "p": "Zhōng qiū de làng màn， yí bàn lái zì yuè liàng shàng de gù shì。 Cháng é wù shí xiān yào fēi shēng yuè gōng， dú jū guǎng hán， hòu rén shè àn bài yuè， pàn de shì rén jiān tuán jù； Wú gāng fá guì， guì shù suí kǎn suí hé， chéng le yuè zhōng yǒng héng de yì xiàng； Yù tù dǎo yào， xiàng zhēng jí xiáng cháng shòu； Táng xuán zōng zhōng qiū yè yóu yuè gōng， tīng xiān lè ér guī， pǔ chéng 《ní cháng yǔ yī qǔ》。 Zhè xiē chuán shuō ràng yì lún lěng yuè yǒu le wēn dù， yě ràng \" dàn yuàn rén cháng jiǔ， qiān lǐ gòng chán juān \" de zhù yuàn yǒu le luò jiǎo chù。",
-        "vi": ""
+        "p": "Zhōng qiū de làng màn， yí bàn lái zì yuè liàng shàng de gù shì。 Cháng é wù shí xiān yào fēi shēng yuè gōng， dú jū guǎng hán， hòu rén shè àn bài yuè， pàn de shì rén jiān tuán jù； Wú gāng fá guì， guì shù suí kǎn suí hé， chéng le yuè zhōng yǒng héng de yì xiàng； Yù tù dǎo yào， xiàng zhēng jí xiáng cháng shòu； Táng xuán zōng zhōng qiū yè yóu yuè gōng， tīng xiān lè ér guī， pǔ chéng 《ní cháng yǔ yī qǔ》。 Zhè xiē chuán shuō ràng yì lún lěng yuè yǒu le wēn dù， yě ràng \" dàn yuàn rén cháng jiǔ， qiān lǐ gòng chán juān \" de zhù yuàn yǒu le luò jiǎo chù。"
       },
       {
         "zh": "天上月圆，人间团圆。中秋之所以动人，不只因为月饼香甜、月色清亮，更因为它给奔忙的人一个理由——抬头看月，低头想家。",
-        "p": "Tiān shàng yuè yuán， rén jiān tuán yuán。 Zhōng qiū zhī suǒ yǐ dòng rén， bù zhī yīn wèi yuè bǐng xiāng tián、 yuè sè qīng liàng， gèng yīn wèi tā gěi bēn máng de rén yí gè lǐ yóu — — tái tóu kàn yuè， dī tóu xiǎng jiā。",
-        "vi": ""
+        "p": "Tiān shàng yuè yuán， rén jiān tuán yuán。 Zhōng qiū zhī suǒ yǐ dòng rén， bù zhī yīn wèi yuè bǐng xiāng tián、 yuè sè qīng liàng， gèng yīn wèi tā gěi bēn máng de rén yí gè lǐ yóu — — tái tóu kàn yuè， dī tóu xiǎng jiā。"
       }
     ],
     "intro": {
       "zh": "中秋是农历八月十五，因恰在秋季三月（孟秋、仲秋、季秋）之中，故得此名，又称祭月节。",
       "vi": ""
     }
+  },
+  {
+    "id": "L36",
+    "level": "1",
+    "cat": "festival",
+    "catZh": "节日节气",
+    "catVi": "Lễ hội – tiết khí",
+    "img": "day",
+    "title": {
+      "zh": "清明节",
+      "vi": "Tiết Thanh Minh"
+    },
+    "intro": {
+      "zh": "‌清明节是兼具节气与节日双重身份的传统大节，在每年公历4月4日至6日之间，核心是扫墓祭祖与踏青郊游‌。",
+      "vi": "Tiết Thanh Minh là một dịp lễ truyền thống quan trọng, vừa là một tiết khí trong năm, vừa là một ngày lễ. Theo dương lịch, tiết Thanh Minh thường rơi vào khoảng thời gian từ ngày 4 đến ngày 6 tháng 4 hàng năm; các hoạt động chính trong dịp này bao gồm việc đi thăm mộ tổ tiên để bày tỏ lòng thành kính và tổ chức các chuyến dã ngoại ở vùng nông thôn."
+    },
+    "paragraphs": [
+      {
+        "zh": "清明是二十四节气里最特别的一个——它既是节气，也是节日。",
+        "p": "Qīng míng shì èr shí sì jié qì lǐ zuì tè bié de yí gè — — tā jì shì jié qì， yě shì jié rì。"
+      },
+      {
+        "zh": "每年公历4月4日至6日之间，太阳到达黄经15°，清明就到了。此时气温回升、雨水渐多，正是\"清明前后，种瓜种豆\"的春耕好时节。而作为节日，它与春节、端午、中秋并称中国四大传统节日，2006年列入首批国家级非物质文化遗产，2008年起成为法定假日。",
+        "p": "Měi nián gōng lì 4 yuè 4 rì zhì 6 rì zhī jiān， tài yáng dào dá huáng jīng 15 °， qīng míng jiù dào le。 Cǐ shí qì wēn huí shēng、 yǔ shuǐ jiàn duō， zhèng shì \" qīng míng qián hòu， zhòng guā zhòng dòu \" de chūn gēng hǎo shí jié。 Ér zuò wéi jié rì， tā yǔ chūn jié、 duān wǔ、 zhōng qiū bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2006 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2008 nián qǐ chéng wéi fǎ dìng jiǎ rì。"
+      },
+      {
+        "zh": "清明的底色是\"祭\"。扫墓祭祖是它最核心的习俗，修整坟茔、摆放供品、献花焚香，寄托的是慎终追远的心意。这份习俗可上溯至周代，后来与寒食节禁火、上巳节踏青合流，到唐代正式纳入国家礼制，宋元以后清明逐渐取代寒食，成为祭祖的主场。",
+        "p": "Qīng míng de dǐ sè shì \" jì \"。 Sǎo mù jì zǔ shì tā zuì hé xīn de xí sú， xiū zhěng fén yíng、 bǎi fàng gòng pǐn、 xiàn huā fén xiāng， jì tuō de shì shèn zhōng zhuī yuǎn de xīn yì。 Zhè fèn xí sú kě shàng sù zhì zhōu dài， hòu lái yǔ hán shí jié jìn huǒ、 shàng sì jié tà qīng hé liú， dào táng dài zhèng shì nà rù guó jiā lǐ zhì， sòng yuán yǐ hòu qīng míng zhú jiàn qǔ dài hán shí， chéng wéi jì zǔ de zhǔ chǎng。"
+      },
+      {
+        "zh": "可清明又不只有哀思。春和景明，人们踏青游春、放风筝、荡秋千、插柳植树，把灾病写在风筝上剪断丝线，让晦气随风而去。江南人家蒸一笼青团，艾草清香裹着豆沙，是春天特有的味道。一边肃穆祭扫，一边踏青寻春，悲与欣交织在一起，正是中国人对待生死的温柔智慧。",
+        "p": "Kě qīng míng yòu bù zhǐ yǒu āi sī。 Chūn hé jǐng míng， rén men tà qīng yóu chūn、 fàng fēng zheng、 dàng qiū qiān、 chā liǔ zhí shù， bǎ zāi bìng xiě zài fēng zheng shàng jiǎn duàn sī xiàn， ràng huì qì suí fēng ér qù。 Jiāng nán rén jiā zhēng yì lóng qīng tuán， ài cǎo qīng xiāng guǒ zhe dòu shā， shì chūn tiān tè yǒu de wèi dào。 Yì biān sù mù jì sǎo， yì biān tà qīng xún chūn， bēi yǔ xīn jiāo zhī zài yì qǐ， zhèng shì zhōng guó rén duì dài shēng sǐ de wēn róu zhì huì。"
+      },
+      {
+        "zh": "如今鲜花祭扫、网络祭扫渐成风气，形式在变，那份对先人的追念与对春天的珍惜，始终没变。",
+        "p": "Rú jīn xiān huā jì sǎo、 wǎng luò jì sǎo jiàn chéng fēng qì， xíng shì zài biàn， nà fèn duì xiān rén de zhuī niàn yǔ duì chūn tiān de zhēn xī， shǐ zhōng méi biàn。"
+      }
+    ]
+  },
+  {
+    "id": "L37",
+    "level": "1",
+    "cat": "festival",
+    "catZh": "节日节气",
+    "catVi": "Lễ hội – tiết khí",
+    "img": "L37",
+    "title": {
+      "zh": "清明节",
+      "vi": "Tiết Thanh Minh"
+    },
+    "intro": {
+      "zh": "清明节是兼具节气与节日双重身份的传统大节，在每年公历4月4日至6日之间，核心是扫墓祭祖与踏青郊游‌。",
+      "vi": "Tiết Thanh Minh là một ngày lễ truyền thống quan trọng, kết hợp giữa đặc điểm của một tiết khí và một ngày lễ. Sự kiện này thường rơi vào khoảng thời gian từ ngày 4 đến ngày 6 tháng 4 dương lịch hàng năm; các hoạt động trọng tâm bao gồm tảo mộ, thờ cúng tổ tiên và các chuyến dã ngoại mùa xuân."
+    },
+    "paragraphs": [
+      {
+        "zh": "清明是二十四节气里最特别的一个——它既是节气，也是节日。",
+        "p": "Qīng míng shì èr shí sì jié qì lǐ zuì tè bié de yí gè — — tā jì shì jié qì， yě shì jié rì。",
+        "vi": "Trong số hai mươi bốn tiết khí, Thanh Minh là một trường hợp đặc biệt: vừa là một tiết khí, vừa là một ngày lễ truyền thống."
+      },
+      {
+        "zh": "每年公历4月4日至6日之间，太阳到达黄经15°，清明就到了。此时气温回升、雨水渐多，正是\"清明前后，种瓜种豆\"的春耕好时节。而作为节日，它与春节、端午、中秋并称中国四大传统节日，2006年列入首批国家级非物质文化遗产，2008年起成为法定假日。",
+        "p": "Měi nián gōng lì 4 yuè 4 rì zhì 6 rì zhī jiān， tài yáng dào dá huáng jīng 15 °， qīng míng jiù dào le。 Cǐ shí qì wēn huí shēng、 yǔ shuǐ jiàn duō， zhèng shì \" qīng míng qián hòu， zhòng guā zhòng dòu \" de chūn gēng hǎo shí jié。 Ér zuò wéi jié rì， tā yǔ chūn jié、 duān wǔ、 zhōng qiū bìng chēng zhōng guó sì dà chuán tǒng jié rì， 2006 nián liè rù shǒu pī guó jiā jí fēi wù zhì wén huà yí chǎn， 2008 nián qǐ chéng wéi fǎ dìng jiǎ rì。",
+        "vi": "Tiết Thanh Minh thường rơi vào khoảng ngày 4 đến ngày 6 tháng 4 dương lịch hàng năm, khi mặt trời đạt đến kinh độ thiên thể 15°. Đây là thời điểm nhiệt độ tăng dần và lượng mưa nhiều hơn – mùa lý tưởng cho công việc đồng áng, đúng như câu tục ngữ: \"Tiết Thanh Minh đến, gieo hạt trồng dưa đậu\". Với tư cách là một ngày lễ, Thanh Minh được xếp vào hàng bốn ngày lễ truyền thống lớn nhất của Trung Quốc, bên cạnh Tết Nguyên Đán, Tết Đoan Ngọ và Tết Trung Thu. Năm 2006, lễ này được đưa vào danh mục di sản văn hóa phi vật thể cấp quốc gia đợt đầu tiên, và từ năm 2008, nó chính thức trở thành ngày nghỉ lễ theo quy định của nhà nước."
+      },
+      {
+        "zh": "清明的底色是\"祭\"。扫墓祭祖是它最核心的习俗，修整坟茔、摆放供品、献花焚香，寄托的是慎终追远的心意。这份习俗可上溯至周代，后来与寒食节禁火、上巳节踏青合流，到唐代正式纳入国家礼制，宋元以后清明逐渐取代寒食，成为祭祖的主场。",
+        "p": "Qīng míng de dǐ sè shì \" jì \"。 Sǎo mù jì zǔ shì tā zuì hé xīn de xí sú， xiū zhěng fén yíng、 bǎi fàng gòng pǐn、 xiàn huā fén xiāng， jì tuō de shì shèn zhōng zhuī yuǎn de xīn yì。 Zhè fèn xí sú kě shàng sù zhì zhōu dài， hòu lái yǔ hán shí jié jìn huǒ、 shàng sì jié tà qīng hé liú， dào táng dài zhèng shì nà rù guó jiā lǐ zhì， sòng yuán yǐ hòu qīng míng zhú jiàn qǔ dài hán shí， chéng wéi jì zǔ de zhǔ chǎng。",
+        "vi": "Chủ đề cốt lõi của tiết Thanh Minh chính là \"tưởng nhớ\". Việc tảo mộ – chăm sóc phần mộ tổ tiên, bày biện lễ vật, dâng hoa và thắp hương – là phong tục trọng tâm, thể hiện lòng thành kính sâu sắc đối với các bậc tiền nhân. Truyền thống này đã có từ thời nhà Chu. Theo thời gian, nó dần kết hợp với \"Tết Hàn Thực\" (khoảng thời gian kiêng đốt lửa) và \"Tết Thượng Tị\" (dịp đi chơi xuân). Đến thời nhà Đường, Thanh Minh đã chính thức được đưa vào hệ thống nghi lễ quốc gia. Từ thời nhà Tống và nhà Nguyên trở đi, Thanh Minh dần thay thế Tết Hàn Thực, trở thành dịp quan trọng nhất để thực hiện các nghi thức tưởng nhớ tổ tiên."
+      },
+      {
+        "zh": "可清明又不只有哀思。春和景明，人们踏青游春、放风筝、荡秋千、插柳植树，把灾病写在风筝上剪断丝线，让晦气随风而去。江南人家蒸一笼青团，艾草清香裹着豆沙，是春天特有的味道。一边肃穆祭扫，一边踏青寻春，悲与欣交织在一起，正是中国人对待生死的温柔智慧。",
+        "p": "Kě qīng míng yòu bù zhǐ yǒu āi sī。 Chūn hé jǐng míng， rén men tà qīng yóu chūn、 fàng fēng zheng、 dàng qiū qiān、 chā liǔ zhí shù， bǎ zāi bìng xiě zài fēng zheng shàng jiǎn duàn sī xiàn， ràng huì qì suí fēng ér qù。 Jiāng nán rén jiā zhēng yì lóng qīng tuán， ài cǎo qīng xiāng guǒ zhe dòu shā， shì chūn tiān tè yǒu de wèi dào。 Yì biān sù mù jì sǎo， yì biān tà qīng xún chūn， bēi yǔ xīn jiāo zhī zài yì qǐ， zhèng shì zhōng guó rén duì dài shēng sǐ de wēn róu zhì huì。",
+        "vi": "Tuy nhiên, Thanh Minh không chỉ gói gọn trong những suy tư trầm mặc. Giữa khung cảnh mùa xuân tươi sáng, dễ chịu, mọi người thường ra ngoài du xuân, thả diều, chơi xích đu và trồng cây liễu. Một phong tục thú vị khác là viết những điều xui xẻo hay bệnh tật lên cánh diều, rồi cắt dây để gió cuốn đi những vận hạn đó. Tại vùng Giang Nam, các gia đình thường làm món \"thanh đoàn\" (qingtuan) – loại bánh nếp màu xanh làm từ lá ngải cứu, bên trong nhân đậu ngọt – như một cách gói trọn hương vị đặc trưng của mùa xuân. Sự kết hợp giữa lòng thành kính tưởng nhớ tổ tiên và niềm vui du xuân – đan xen giữa nỗi buồn và niềm vui – đã bộc lộ trí tuệ tinh tế của người Trung Hoa trong cách nhìn nhận về sự sống và cái chết. Ngày nay, các hình thức như dâng hoa hay tổ chức lễ tưởng niệm trực tuyến đang ngày càng trở nên phổ biến. Dù phương thức có thể thay đổi, nhưng tinh thần cốt lõi — lòng tưởng nhớ sâu sắc đối với tổ tiên cùng sự trân trọng đầy yêu mến dành cho mùa xuân — vẫn luôn vẹn nguyên."
+      },
+      {
+        "zh": "如今鲜花祭扫、网络祭扫渐成风气，形式在变，那份对先人的追念与对春天的珍惜，始终没变。",
+        "p": "Rú jīn xiān huā jì sǎo、 wǎng luò jì sǎo jiàn chéng fēng qì， xíng shì zài biàn， nà fèn duì xiān rén de zhuī niàn yǔ duì chūn tiān de zhēn xī， shǐ zhōng méi biàn。"
+      }
+    ]
   }
 ];
