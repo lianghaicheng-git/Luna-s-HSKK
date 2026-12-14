@@ -24,7 +24,8 @@
     lessons: [],
     hskk: { levels: {}, sections: [] },
     lessonIdx: -1,
-    secIdx: -1
+    secIdx: -1,
+    previews: {}
   };
 
   /* ---------- 小工具 ---------- */
@@ -158,7 +159,9 @@
     var catOpts = Object.keys(CATS).map(function (k) {
       return '<option value="' + k + '"' + (x.cat === k ? ' selected' : '') + '>' + esc(CATS[k].zh) + '</option>';
     }).join('');
-    var imgOpts = IMGS.map(function (k) {
+    var imgList = IMGS.slice();
+    if (x.img && imgList.indexOf(x.img) < 0) imgList.unshift(x.img);
+    var imgOpts = imgList.map(function (k) {
       return '<option value="' + k + '"' + (x.img === k ? ' selected' : '') + '>lesson-' + k + '.jpg</option>';
     }).join('');
     var lvOpts = ['1', '2', '3', '4', '5', '6'].map(function (n) {
@@ -171,7 +174,13 @@
           '<div class="field"><label>编号</label><input data-f="id" value="' + esc(x.id) + '"></div>' +
           '<div class="field"><label>难度</label><select data-f="level">' + lvOpts + '</select></div>' +
           '<div class="field"><label>分类</label><select data-f="cat">' + catOpts + '</select></div>' +
-          '<div class="field"><label>配图</label><select data-f="img">' + imgOpts + '</select></div>' +
+          '<div class="field"><label>配图</label><div class="img-row">' +
+            '<select data-f="img">' + imgOpts + '</select>' +
+            '<button type="button" id="btn-upload-img" class="ghost" title="上传一张本地图片作为这篇的配图">上传</button>' +
+          '</div><input type="file" id="file-img" accept="image/*" hidden>' +
+          '<div class="hint" id="img-hint">' + (x.img ? 'assets/lesson-' + esc(x.img) + '.jpg' : '') + '</div>' +
+          (S.previews[x.id] ? '<img class="img-thumb" src="' + S.previews[x.id] + '" alt="配图预览">' : '') +
+          '</div>' +
         '</div>' +
         '<div class="grid2" style="margin-top:.6rem">' +
           '<div class="field"><label>标题（中文）</label><input data-f="title.zh" value="' + esc(getPath(x, 'title.zh')) + '"></div>' +
@@ -346,6 +355,24 @@
       it[t.dataset.k] = t.value;
       saveDraftSoon();
     });
+
+    var up = $('#btn-upload-img'), fi = $('#file-img');
+    if (up && fi) {
+      up.addEventListener('click', function () {
+        var c = cfg();
+        if (!c.owner || !c.repo || !c.token) {
+          openSettings();
+          toast('上传图片需要先填发布设置（令牌）', true);
+          return;
+        }
+        fi.click();
+      });
+      fi.addEventListener('change', function () {
+        var f = fi.files && fi.files[0];
+        fi.value = '';
+        if (f) uploadImage(f);
+      });
+    }
 
     var btnPreview = $('#btn-preview');
     if (btnPreview) btnPreview.addEventListener('click', renderPreview);
@@ -649,6 +676,90 @@
       throw new Error('提交 ' + path + ' 失败：' + em);
     }
   }
+  // 上传二进制文件（图片）：base64 已是纯数据，不再二次编码
+  async function ghPutBinary(path, base64, message, c) {
+    var sha = null;
+    var r = await fetch(apiUrl(path, c) + '?ref=' + encodeURIComponent(c.branch), { headers: hdr(c) });
+    if (r.ok) { sha = (await r.json()).sha; }
+    else if (r.status !== 404) {
+      var m = 'HTTP ' + r.status;
+      try { m = (await r.json()).message || m; } catch (e) {}
+      throw new Error('读取 ' + path + ' 失败：' + m);
+    }
+    var body = { message: message, content: base64, branch: c.branch };
+    if (sha) body.sha = sha;
+    var res = await fetch(apiUrl(path, c), { method: 'PUT', headers: hdr(c), body: JSON.stringify(body) });
+    if (!res.ok) {
+      var em = 'HTTP ' + res.status;
+      try { em = (await res.json()).message || em; } catch (e) {}
+      throw new Error('上传 ' + path + ' 失败：' + em);
+    }
+  }
+  // 图片压缩：最大宽 1400px、JPEG 质量 .82，手机照片通常压到 100～300KB
+  function drawToJpeg(src, maxW, quality, w0, h0) {
+    var scale = Math.min(1, maxW / w0);
+    var w = Math.max(1, Math.round(w0 * scale));
+    var h = Math.max(1, Math.round(h0 * scale));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(src, 0, 0, w, h);
+    var url = cv.toDataURL('image/jpeg', quality);
+    return { dataUrl: url, base64: url.split(',')[1], w: w, h: h, size: Math.round(url.length * 0.75) };
+  }
+  function compressImage(file, maxW, quality) {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(file).then(function (bmp) {
+        try { return drawToJpeg(bmp, maxW, quality, bmp.width, bmp.height); }
+        finally { try { bmp.close && bmp.close(); } catch (e) {} }
+      }).catch(function () { return compressImageFallback(file, maxW, quality); });
+    }
+    return compressImageFallback(file, maxW, quality);
+  }
+  function compressImageFallback(file, maxW, quality) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          try { resolve(drawToJpeg(img, maxW, quality, img.width, img.height)); }
+          catch (e) { reject(new Error('图片处理失败')); }
+        };
+        img.onerror = function () { reject(new Error('这张图片打不开，换一张试试')); };
+        img.src = reader.result;
+      };
+      reader.onerror = function () { reject(new Error('文件读取失败')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  async function uploadImage(file) {
+    var x = currentLesson(); if (!x) return;
+    var c = cfg();
+    if (!c.owner || !c.repo || !c.token) {
+      openSettings();
+      toast('上传图片需要先填发布设置（令牌）', true);
+      return;
+    }
+    if (!/^image\//.test(file.type)) { toast('请选择图片文件（jpg / png）', true); return; }
+    var btn = $('#btn-upload-img');
+    if (btn) { btn.disabled = true; btn.textContent = '处理中'; }
+    try {
+      var out = await compressImage(file, 1400, 0.82);
+      if (btn) btn.textContent = '上传中';
+      var name = 'assets/lesson-' + x.id + '.jpg';
+      await ghPutBinary(name, out.base64, '上传课文配图 ' + x.id, c);
+      x.img = x.id;
+      S.previews[x.id] = out.dataUrl;
+      saveDraft();
+      renderLessonEditor();
+      toast('配图已上传：' + out.w + '×' + out.h + '，' + Math.round(out.size / 1024) + ' KB');
+    } catch (e) {
+      toast('上传失败：' + (e && e.message ? e.message : e), true);
+      if (btn) { btn.disabled = false; btn.textContent = '上传'; }
+    }
+  }
   function bumpSW(text) {
     return text.replace(/(const\s+CACHE_VERSION\s*=\s*['"])([^'"]+)(['"])/, function (m, a, v, z) {
       var hit = /v(\d+)$/.exec(v);
@@ -841,6 +952,10 @@
     splitText: splitText,
     parseDataFile: parseDataFile,
     validateLessons: validateLessons,
+    compressImage: compressImage,
+    drawToJpeg: drawToJpeg,
+    ghPutBinary: ghPutBinary,
+    uploadImage: uploadImage,
     bumpSW: bumpSW,
     b64: { encode: b64encode, decode: b64decode }
   };
