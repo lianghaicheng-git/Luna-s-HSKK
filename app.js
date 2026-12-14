@@ -472,13 +472,48 @@
   let speakMode='read', speakItem=null, speakRevealed=false;
   const pageSize=20;
   const speakButton=(text,label)=> `<button type="button" class="listen" data-say="${esc(text)}" title="${esc(label||L('发音','Nghe'))}" aria-label="${esc(label||L('发音','Nghe'))}">▶</button>`;
-  function speak(text){
-    if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined'){notice(L('此浏览器不支持朗读。','Trình duyệt này không hỗ trợ đọc.'));return;}
-    const utterance=new SpeechSynthesisUtterance(text);utterance.lang='zh-CN';utterance.rate=.88;
+  let readRate=(()=>{try{const r=parseFloat(localStorage.getItem('hsk_read_rate'));return r>=.5&&r<=1.5?r:.88;}catch{return .88;}})();
+  let readSeqToken=0, readingSeq=false;
+  function speak(text,onEnd){
+    if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined'){notice(L('此浏览器不支持朗读。','Trình duyệt này không hỗ trợ đọc.'));return false;}
+    const utterance=new SpeechSynthesisUtterance(text);utterance.lang='zh-CN';utterance.rate=readRate;
     const voices=window.speechSynthesis.getVoices();const voice=voices.find(x=>/^zh-(cn|hans)\b/i.test(x.lang)) || voices.find(x=>/^zh/i.test(x.lang));
     if(voice) utterance.voice=voice;
     utterance.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice(L('朗读未能播放，请检查浏览器或系统是否安装中文语音。','Không phát được âm thanh; hãy kiểm tra giọng đọc tiếng Trung trên thiết bị.'));};
+    if(onEnd) utterance.onend=()=>onEnd();
     window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+    return true;
+  }
+  // 停止连续朗读并清高亮，返回新令牌
+  function cancelRead(){
+    readSeqToken++; readingSeq=false;
+    try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch{}
+    document.querySelectorAll('.reading').forEach(el=>el.classList.remove('reading'));
+    return readSeqToken;
+  }
+  // 连续朗读：逐条朗读、同步高亮、自动滚动、可随时停止
+  function speakSeq(texts){
+    const token=cancelRead();
+    if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined'){notice(L('此浏览器不支持朗读。','Trình duyệt này không hỗ trợ đọc.'));return;}
+    readingSeq=true;
+    const rate=readRate;
+    let i=0;
+    const setBtn=on=>{const b=document.querySelector('[data-lesson-read]');if(b)b.textContent=on?L('■ 停止','■ Dừng'):L('🔊 朗读全文','🔊 Đọc cả bài');};
+    setBtn(true);
+    const step=()=>{
+      if(token!==readSeqToken)return;
+      document.querySelectorAll('[data-read-idx]').forEach(el=>el.classList.remove('reading'));
+      if(i>=texts.length){readingSeq=false;setBtn(false);return;}
+      const cur=document.querySelector('[data-read-idx="'+i+'"]');
+      if(cur){cur.classList.add('reading');try{cur.scrollIntoView({block:'nearest',behavior:'smooth'});}catch{}}
+      const u=new SpeechSynthesisUtterance(texts[i]);u.lang='zh-CN';u.rate=rate;
+      const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>/^zh-(cn|hans)\b/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang));
+      if(v)u.voice=v;
+      u.onend=()=>{i++;setTimeout(step,170);};
+      u.onerror=()=>{i++;setTimeout(step,120);};
+      window.speechSynthesis.speak(u);
+    };
+    step();
   }
   const levelText = level => level==='all'?L('全部','Tất cả'):`HSK ${level}`;
   function renderLevels(module,all=false){
@@ -726,6 +761,8 @@
 
   // ============ 课文 ============
   let lessonCat='all';
+  const LAYOUT_KEY='hsk_lesson_layout';
+  let lessonLayout=(()=>{try{return localStorage.getItem(LAYOUT_KEY)==='line'?'line':'para';}catch{return 'para';}})();
   const lessonCats=[['all','全部','Tất cả'],['culture','传统知识','Kiến thức truyền thống'],['story','日常故事','Câu chuyện đời thường'],['history','历史文化','Lịch sử văn hóa'],['festival','节日节气','Lễ hội và tiết khí'],['myth','神话故事','Thần thoại'],['idiom','成语典故','Điển tích thành ngữ'],['prose','散文文学','Tản văn văn học']];
   function renderLessonList(){
     renderLessonCats();
@@ -764,40 +801,58 @@
       <div class="row between"><button type="button" data-lesson-back>← ${L('返回课文列表','Về danh sách')}</button>
         <button type="button" data-lesson-annot aria-pressed="${showAnnot}">${showAnnot?L('隐藏注释','Ẩn chú thích'):L('显示注释','Hiện chú thích')}</button></div>
       <div class="lesson-hero"><img src="assets/lesson-${esc(x.img)}.jpg" alt="${esc(x.title.zh)}"></div>
-      <div class="row between"><div><span class="badge">HSK ${esc(x.level)}</span> <span class="badge cat">${esc(lessonCatLabel(x.cat))}</span> <span class="dim secondary">${esc(x.title&&x.title.vi)}</span></div>
-        <button type="button" class="primary" data-lesson-read>${L('朗读全文','Đọc cả bài')}</button></div>
+      <div class="row between"><div><span class="badge">HSK ${esc(x.level)}</span> <span class="badge cat">${esc(lessonCatLabel(x.cat))}</span> <span class="dim secondary">${esc(x.title&&x.title.vi)}</span></div></div>
+      <div class="row lesson-tools">
+        <button type="button" class="primary" data-lesson-read>${L('🔊 朗读全文','🔊 Đọc cả bài')}</button>
+        <span class="mode" role="group" aria-label="${esc(L('排版','Bố cục'))}">
+          <button type="button" data-lesson-layout="para" aria-pressed="${lessonLayout==='para'}">${L('成段','Theo đoạn')}</button>
+          <button type="button" data-lesson-layout="line" aria-pressed="${lessonLayout==='line'}">${L('逐句对照','Từng câu')}</button>
+        </span>
+        <span class="mode" role="group" aria-label="${esc(L('语速','Tốc độ'))}">
+          ${[[0.7,'慢','Chậm'],[0.88,'正常','Vừa'],[1.05,'快','Nhanh']].map(([r,z,v])=>`<button type="button" data-read-rate="${r}" aria-pressed="${Math.abs(readRate-r)<0.02}">${L(z,v)}</button>`).join('')}
+        </span>
+      </div>
       <h2 style="font-size:1.5rem">${esc(x.title.zh)}</h2>
       <p class="dim secondary">${esc(x.intro&&x.intro.zh)} <span lang="vi">${esc(x.intro&&x.intro.vi)}</span></p>
       <div class="lesson-annotate" data-hidden="${showAnnot?'0':'1'}">
-        ${renderLessonBody(x,showAnnot)}
+        ${renderLessonBody(x,showAnnot,lessonLayout)}
       </div>
     </div>`;
   }
   // 课文正文：段落模式（散文/长文，成段显示）或逐行模式（短句，一句一行）
-  function renderLessonBody(x,showAnnot){
+  function renderLessonBody(x,showAnnot,layout){
+    const isLine=layout==='line';
+    const mk=(zh,py,vi,i,label)=>{
+      const cls=isLine?'lesson-line':'lesson-para';
+      const follow=`<button type="button" class="lesson-follow" data-lesson-follow="${esc(zh)}" title="${esc(L('跟读比对','Đọc theo & so sánh'))}">🎤${isLine?'':' '+L('跟读比对','Đọc theo & so sánh')}</button><span class="lesson-follow-result" hidden></span>`;
+      return `<div class="${cls}" data-read-idx="${i}">
+        <div class="zh">${esc(zh)} <button type="button" class="listen" data-say="${esc(zh)}" title="${esc(label)}">▶</button>${isLine?follow:''}</div>
+        ${py?`<div class="py">${esc(py)}</div>`:''}
+        ${vi?`<div class="vi" lang="vi">${esc(vi)}</div>`:''}
+        ${isLine?'':`<div class="lesson-rec">${follow}</div>`}
+      </div>`;
+    };
     if(x.paragraphs&&x.paragraphs.length){
-      return x.paragraphs.map((pg,i)=>`
-        <div class="lesson-para">
-          <div class="zh">${esc(pg.zh)} <button type="button" class="listen" data-say="${esc(pg.zh)}" title="${esc(L('朗读本段','Đọc đoạn này'))}">▶</button></div>
-          ${pg.p?`<div class="py">${esc(pg.p)}</div>`:''}
-          ${pg.vi?`<div class="vi" lang="vi">${esc(pg.vi)}</div>`:''}
-          <div class="lesson-rec"><button type="button" class="lesson-follow" data-lesson-follow="${esc(pg.zh)}">🎤 ${L('跟读比对','Đọc theo & so sánh')}</button><span class="lesson-follow-result" hidden></span></div>
-        </div>`).join('');
+      return x.paragraphs.map((pg,i)=>mk(pg.zh,pg.p,pg.vi,i,L('朗读本段','Đọc đoạn này'))).join('');
     }
-    // lines 模式也成段显示：中文/拼音/译文各合并成一段（约每 4 句为一段）
+    const lines=x.lines||[];
+    if(isLine) return lines.map((l,i)=>mk(l.zh,l.p,l.vi,i,L('朗读本句','Đọc câu này'))).join('');
+    // 成段：每 4 句合成一段
     const SZ=4, paras=[];
-    for(let i=0;i<x.lines.length;i+=SZ){
-      const grp=x.lines.slice(i,i+SZ);
-      const zhAll=grp.map(l=>l.zh).join('');
-      paras.push(`
-        <div class="lesson-para">
-          <div class="zh">${esc(zhAll)} <button type="button" class="listen" data-say="${esc(zhAll)}" title="${esc(L('朗读本段','Đọc đoạn này'))}">▶</button></div>
-          <div class="py">${esc(grp.map(l=>l.p).join(' '))}</div>
-          <div class="vi" lang="vi">${esc(grp.map(l=>l.vi).join(' '))}</div>
-          <div class="lesson-rec"><button type="button" class="lesson-follow" data-lesson-follow="${esc(zhAll)}">🎤 ${L('跟读比对','Đọc theo & so sánh')}</button><span class="lesson-follow-result" hidden></span></div>
-        </div>`);
+    for(let i=0;i<lines.length;i+=SZ){
+      const grp=lines.slice(i,i+SZ);
+      paras.push(mk(grp.map(l=>l.zh).join(''),grp.map(l=>l.p).join(' '),grp.map(l=>l.vi).join(' '),paras.length,L('朗读本段','Đọc đoạn này')));
     }
     return paras.join('');
+  }
+  // 与正文块一一对应的朗读文本
+  function lessonReadTexts(x){
+    if(x.paragraphs&&x.paragraphs.length) return x.paragraphs.map(p=>p.zh);
+    const lines=x.lines||[];
+    if(lessonLayout==='line') return lines.map(l=>l.zh);
+    const out=[],SZ=4;
+    for(let i=0;i<lines.length;i+=SZ) out.push(lines.slice(i,i+SZ).map(l=>l.zh).join(''));
+    return out;
   }
 
   // ============ HSKK ============
@@ -1910,7 +1965,13 @@
   window.addEventListener('pagehide',()=>{const s=sessions.exam;if(s&&!s.finished)draft(s);});
   document.addEventListener('click',e=>{
     const btn=e.target.closest('button');if(!btn||btn.disabled)return;const d=btn.dataset;
-    if(d.say!==undefined){speak(d.say);return;}
+    if(d.say!==undefined){
+      cancelRead();
+      const blk=btn&&btn.closest?btn.closest('[data-read-idx]'):null;
+      if(blk)blk.classList.add('reading');
+      speak(d.say,()=>{if(blk)blk.classList.remove('reading');});
+      return;
+    }
     if(d.themeChoice){applyTheme(d.themeChoice);return;}
     if(d.bgToggle!==undefined){bgMotion=!bgMotion;applyBgMotion(true);return;}
     if(d.petChoice){pet=d.petChoice;savePet();renderPet();renderPetCard();return;}
@@ -2014,7 +2075,21 @@
     if(d.lessonCat){if(d.lessonCat!==lessonCat){lessonCat=d.lessonCat;renderLessonList();}return;}
     if(d.lessonOpen){renderLesson(d.lessonOpen);return;}
     if(d.lessonBack!==undefined){renderLessonList();return;}
-    if(d.lessonRead!==undefined){const x=lessons.find(t=>t.id===currentLessonId);if(x)speak(x.lines.map(l=>l.zh).join('。'));return;}
+    if(d.lessonRead!==undefined){
+      const x=lessons.find(t=>t.id===currentLessonId);if(!x)return;
+      if(readingSeq){cancelRead();const b=document.querySelector('[data-lesson-read]');if(b)b.textContent=L('🔊 朗读全文','🔊 Đọc cả bài');return;}
+      speakSeq(lessonReadTexts(x));return;
+    }
+    if(d.lessonLayout){
+      if(d.lessonLayout!==lessonLayout){lessonLayout=d.lessonLayout==='line'?'line':'para';try{localStorage.setItem(LAYOUT_KEY,lessonLayout);}catch{}cancelRead();if(currentLessonId)renderLesson(currentLessonId);}
+      return;
+    }
+    if(d.readRate){
+      const r=Number(d.readRate);if(r>=.5&&r<=1.5){readRate=r;try{localStorage.setItem('hsk_read_rate',String(r));}catch{}}
+      document.querySelectorAll('[data-read-rate]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(Number(b.dataset.readRate)-readRate)<0.02)));
+      const cur=lessons.find(t=>t.id===currentLessonId);if(cur&&readingSeq)speakSeq(lessonReadTexts(cur));
+      return;
+    }
     if(d.lessonAnnot!==undefined){
       const box=$('lesson-area')?.querySelector('.lesson-annotate');if(!box)return;
       const hidden=box.dataset.hidden!=='1'; box.dataset.hidden=hidden?'1':'0';
