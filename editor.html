@@ -65,6 +65,8 @@ main{padding:1rem 1.1rem 4rem;max-width:1400px;margin:0 auto}
 .prow{border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--paper)}
 .prow .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;font-size:.75rem;color:var(--dim)}
 .prow .mini{display:flex;flex-direction:column;gap:.35rem}
+.prow .dual{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+.prow .vix{background:#fdfbf7;color:#6b5d49}
 .prow textarea{min-height:58px;font-size:.88rem}
 .prow .py{background:#fbfdf9;font-size:.85rem;color:#3f5e51}
 .preview{margin-top:.7rem;background:var(--paper);border-radius:12px;padding:.8rem;font-size:.92rem;line-height:1.8;max-height:340px;overflow:auto}
@@ -103,6 +105,7 @@ header.top button{flex:0 0 auto}
   header.top button{font-size:.76rem;padding:.36rem .52rem;border-radius:8px}
   main{padding:.75rem .7rem 3rem}
   .prow .head{flex-wrap:wrap;gap:.3rem}
+  .prow .dual{grid-template-columns:1fr}
   .item .t{white-space:normal}
   .tabs{padding:.65rem .7rem 0}
   .tabs button{padding:.36rem .8rem;font-size:.84rem}

@@ -93,15 +93,16 @@
   }
 
   /* ---------- 拆分 ---------- */
-  function splitText(text, mode) {
+  function splitText(text, mode, vi) {
     if (!text) return [];
     if (mode === 'para') {
       return text.split(/\n\s*\n/)
         .map(function (s) { return s.replace(/\s*\n\s*/g, ' ').trim(); })
         .filter(Boolean);
     }
-    var flat = text.replace(/\s*\n\s*/g, '');
-    var matched = flat.match(/[^。！？；!?;]+[。！？；!?;]?/g) || [];
+    var flat = text.replace(/\s*\n\s*/g, ' ');
+    var re = vi ? /[^。！？；.!?;]+[。！？；.!?;]?/g : /[^。！？；!?;]+[。！？；!?;]?/g;
+    var matched = flat.match(re) || [];
     return matched.map(function (s) { return s.trim(); }).filter(Boolean);
   }
 
@@ -194,9 +195,14 @@
         '<span class="mode"><button data-mode="para" class="' + (isPara ? 'on' : '') + '">成段（长文）</button>' +
         '<button data-mode="line" class="' + (!isPara ? 'on' : '') + '">逐句（短文）</button></span>' +
       '</h3>' +
-        '<textarea id="bulk-zh" placeholder="' + (isPara
-          ? '把整篇文章粘贴到这里，空一行分一段。然后点「拆分并生成拼音」。'
-          : '把短文粘贴到这里，会按句号、问号自动分句。') + '"></textarea>' +
+        '<div class="grid2">' +
+          '<div class="field"><label>中文正文</label><textarea id="bulk-zh" placeholder="' + (isPara
+            ? '把整篇文章粘贴到这里，空一行分一段。'
+            : '把短文粘贴到这里，会按句号、问号自动分句。') + '"></textarea></div>' +
+          '<div class="field"><label>越南语翻译（可空）</label><textarea id="bulk-vi" placeholder="' + (isPara
+            ? '越南语按同样的分段粘贴（空一行一段），拆分时自动对应到每段。'
+            : '越南语按句子粘贴，拆分时自动对应到每句。') + '"></textarea></div>' +
+        '</div>' +
         '<div class="bar" style="margin-top:.5rem;border:0;padding:0">' +
           '<button id="btn-split" class="primary">拆分并生成拼音</button>' +
           '<button id="btn-pinyin">重新生成全部拼音</button>' +
@@ -225,7 +231,7 @@
     var m = lessonArr(x), arr = m.arr, isPara = m.mode === 'para';
     var rows = $('#rows');
     if (!arr.length) {
-      rows.innerHTML = '<div class="hint">还没有内容。把中文粘贴到上面的框，点「拆分并生成拼音」。</div>';
+      rows.innerHTML = '<div class="hint">还没有内容。把中文粘到「中文正文」，越南语可选填右边，再点「拆分并生成拼音」。</div>';
       $('#row-info').textContent = '';
       return;
     }
@@ -236,9 +242,11 @@
         '<button data-act="down" data-i="' + i + '" class="ghost" style="padding:.05rem .4rem">下移</button>' +
         '<button data-act="del" data-i="' + i + '" class="ghost danger" style="padding:.05rem .4rem">删除</button></span></div>' +
         '<div class="mini">' +
-          '<textarea data-i="' + i + '" data-k="zh" placeholder="中文">' + esc(it.zh) + '</textarea>' +
+          '<div class="dual">' +
+            '<textarea data-i="' + i + '" data-k="zh" placeholder="中文">' + esc(it.zh) + '</textarea>' +
+            '<textarea data-i="' + i + '" data-k="vi" class="vix" placeholder="越南语（可空）">' + esc(it.vi) + '</textarea>' +
+          '</div>' +
           '<textarea data-i="' + i + '" data-k="p" class="py" placeholder="拼音（留空则自动生成）">' + esc(it.p) + '</textarea>' +
-          '<input data-i="' + i + '" data-k="vi" value="' + esc(it.vi) + '" placeholder="越南语（可空）">' +
         '</div></div>';
     }).join('');
     $('#row-info').textContent = (isPara ? '共 ' + arr.length + ' 段' : '共 ' + arr.length + ' 句');
@@ -298,33 +306,49 @@
       });
     });
 
-    var bulk = $('#bulk-zh');
-    if (bulk) {
-      bulk.addEventListener('input', function () {
-        try { localStorage.setItem('hsk_editor_bulk', bulk.value); } catch (e) {}
+    function bindBulk(id, key) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        try { localStorage.setItem(key, el.value); } catch (e) {}
       });
       try {
-        var keep = localStorage.getItem('hsk_editor_bulk');
-        if (keep) bulk.value = keep;
+        var keep = localStorage.getItem(key);
+        if (keep) el.value = keep;
       } catch (e) {}
     }
+    bindBulk('#bulk-zh', 'hsk_editor_bulk');
+    bindBulk('#bulk-vi', 'hsk_editor_bulk_vi');
 
     var btnSplit = $('#btn-split');
     if (btnSplit) btnSplit.addEventListener('click', function () {
       var x = currentLesson(); if (!x) return;
-      var text = ($('#bulk-zh').value || '').trim();
-      if (!text) { toast('先把中文粘贴到上面的框里', true); return; }
       var m = lessonArr(x);
-      var pieces = splitText(text, m.mode);
-      if (!pieces.length) { toast('没识别到内容', true); return; }
-      var next = pieces.map(function (zh) { return { zh: zh, p: makePinyin(zh), vi: '' }; });
+      var zhText = ($('#bulk-zh').value || '').trim();
+      var viText = ($('#bulk-vi') ? $('#bulk-vi').value || '' : '').trim();
+      if (!zhText) { toast('先把中文粘贴到左边的框里', true); return; }
+      var zhParts = splitText(zhText, m.mode, false);
+      if (!zhParts.length) { toast('没识别到中文内容', true); return; }
+      var viParts = viText ? splitText(viText, m.mode, true) : [];
+      var next = zhParts.map(function (zh, i) {
+        return { zh: zh, p: makePinyin(zh), vi: viParts[i] || '' };
+      });
       if (m.mode === 'para') x.paragraphs = next; else x.lines = next;
       saveDraftSoon();
       renderRows();
       renderPreview();
-      try { localStorage.removeItem('hsk_editor_bulk'); } catch (e) {}
+      try {
+        localStorage.removeItem('hsk_editor_bulk');
+        localStorage.removeItem('hsk_editor_bulk_vi');
+      } catch (e) {}
       $('#bulk-zh').value = '';
-      toast('已拆成 ' + pieces.length + (m.mode === 'para' ? ' 段' : ' 句') + '，并生成拼音');
+      if ($('#bulk-vi')) $('#bulk-vi').value = '';
+      var unit = m.mode === 'para' ? ' 段' : ' 句';
+      if (viText && viParts.length !== zhParts.length) {
+        toast('已拆成 ' + zhParts.length + unit + '，越南语是 ' + viParts.length + unit + '：按顺序对应，多出的留空，请检查', true);
+      } else {
+        toast('已拆成 ' + zhParts.length + unit + '，并生成拼音' + (viText ? '，中越已对应' : ''));
+      }
     });
 
     var btnPy = $('#btn-pinyin');
@@ -425,7 +449,7 @@
     };
     S.lessons.push(l);
     S.lessonIdx = S.lessons.length - 1;
-    try { localStorage.removeItem('hsk_editor_bulk'); } catch (e) {}
+    try { localStorage.removeItem('hsk_editor_bulk'); localStorage.removeItem('hsk_editor_bulk_vi'); } catch (e) {}
     saveDraft(); renderLessonList(); renderLessonEditor();
     toast('已新增 ' + l.id + '，填好内容后发布');
   }
