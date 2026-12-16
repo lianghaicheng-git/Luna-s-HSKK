@@ -1,6 +1,7 @@
-/* Luna · 行业语言学习（物流 / 海关 / 采购）· 加厚版
+/* Luna · 行业语言学习（物流 / 海关 / 采购）· V2
    依赖 window.LUNA_INDUSTRIES；暴露 window.LUNA_APP.render
-   密码门 · 3 行业 × 6 单元 × 5 步 · 中英并重+拼音/越语可切 · 小测(选择/填空/配对) · 贴士 · 速查词表 · 进度 */
+   3 行业 × 10 单元 × 5 步 · 中英并重 + 拼音/越南语可切 · 中文/英文/越南语朗读
+   英文句子点开翻卡：三语对照 + 中文/英文/越南语详解 + 关键词对照 · 行业洞察 · 进度 */
 (function () {
   'use strict';
 
@@ -18,10 +19,11 @@
 
   var state = {
     view: 'gate', indId: null, unitId: null, step: 'vocab',
-    ans: {}, rans: {}, mSel: null, mOrder: {}, matched: {}, mErr: null, gq: ''
+    ans: {}, rans: {}, mSel: null, mOrder: {}, matched: {}, mErr: null, gq: '', flip: null
   };
   var disp = { py: true, vi: true };
   var rootEl = null, bound = false;
+  var flipReg = [], curInd = null, curUnit = null, viWarned = false;
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -68,24 +70,117 @@
     rootEl.classList.toggle('luna-off-vi', !disp.vi);
   }
 
-  /* ---------- 朗读（中/英） ---------- */
+  /* ---------- 轻提示 ---------- */
+  function toast(msg) {
+    if (!rootEl) return;
+    var t = document.getElementById('luna-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'luna-toast'; t.className = 'luna-toast'; rootEl.appendChild(t); }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { if (t) t.classList.remove('on'); }, 3200);
+  }
+
+  /* ---------- 朗读（中 / 英 / 越南语） ---------- */
+  function langTag(lang) { return lang === 'en' ? 'en-US' : (lang === 'vi' ? 'vi-VN' : 'zh-CN'); }
+  function pickVoice(lang) {
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+    if (lang === 'en') return vs.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
+    if (lang === 'vi') return vs.filter(function (x) { return /^vi/i.test(x.lang); })[0] || null;
+    return vs.filter(function (x) { return /^zh-(cn|hans)\b/i.test(x.lang); })[0] || vs.filter(function (x) { return /^zh/i.test(x.lang); })[0] || null;
+  }
   function say(text, lang) {
     try {
-      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { toast('这个浏览器不支持语音朗读'); return; }
       var u = new SpeechSynthesisUtterance(String(text || ''));
-      u.lang = lang === 'en' ? 'en-US' : 'zh-CN';
-      u.rate = 0.9;
-      var vs = window.speechSynthesis.getVoices() || [];
-      var v = lang === 'en'
-        ? vs.filter(function (x) { return /^en/i.test(x.lang); })[0]
-        : (vs.filter(function (x) { return /^zh-(cn|hans)\b/i.test(x.lang); })[0] || vs.filter(function (x) { return /^zh/i.test(x.lang); })[0]);
+      u.lang = langTag(lang);
+      u.rate = lang === 'en' ? 0.92 : 0.88;
+      var v = pickVoice(lang);
       if (v) u.voice = v;
+      if (lang === 'vi' && !v && !viWarned) {
+        viWarned = true;
+        toast('未检测到越南语语音包，朗读可能无声（可在系统“语音/语言”设置里安装 Tiếng Việt）');
+      }
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(u);
-    } catch (e) {}
+    } catch (e) { toast('朗读未能播放'); }
   }
   function sayBtn(text, lang) {
-    return '<button type="button" class="luna-say" data-luna="say" data-lang="' + (lang === 'en' ? 'en' : 'zh') + '" data-text="' + esc(text) + '" title="' + (lang === 'en' ? 'Listen in English' : '朗读中文') + '">▶</button>';
+    var l = lang === 'en' ? 'en' : (lang === 'vi' ? 'vi' : 'zh');
+    var title = l === 'en' ? 'Listen in English' : (l === 'vi' ? 'Đọc tiếng Việt' : '朗读中文');
+    return '<button type="button" class="luna-say luna-say-' + l + '" data-luna="say" data-lang="' + l + '" data-text="' + esc(text) + '" title="' + title + '" aria-label="' + title + '">▶</button>';
+  }
+
+  /* ---------- 英文翻卡 ---------- */
+  function termsIn(zh, en) {
+    if (!zh && !en) return [];
+    var pool = [], seen = {};
+    function add(list) { (list || []).forEach(function (v) { if (v && v.zh && !seen[v.zh]) { seen[v.zh] = 1; pool.push(v); } }); }
+    if (curUnit) add(curUnit.vocab);
+    if (curInd) add(glossList(curInd));
+    var el = String(en || '').toLowerCase();
+    return pool.filter(function (v) {
+      return (zh && zh.indexOf(v.zh) >= 0) || (el && v.en && el.indexOf(String(v.en).toLowerCase()) >= 0);
+    }).slice(0, 6);
+  }
+  function regFlip(o) {
+    flipReg.push({
+      en: o.en || '', zh: o.zh || '', p: o.p || '', vi: o.vi || '',
+      d: o.d || null, terms: termsIn(o.zh || '', o.en || '')
+    });
+    return flipReg.length - 1;
+  }
+  function enFlip(o) {
+    var idx = regFlip(o);
+    return '<button type="button" class="luna-en luna-enflip" data-luna="flip" data-fi="' + idx + '" title="点击查看英文详解">' +
+      esc(o.en) + '<span class="luna-flip-ic">翻</span></button>';
+  }
+  function enRow(o) {
+    return '<div class="luna-en-row">' + enFlip(o) + sayBtn(o.en, 'en') + '</div>';
+  }
+  function viRow(vi) {
+    if (!vi) return '';
+    return '<div class="luna-vi-row"><span class="luna-vi" lang="vi">' + esc(vi) + '</span>' + sayBtn(vi, 'vi') + '</div>';
+  }
+  function flipItemHtml(it) {
+    var terms = (it.terms || []).map(function (v) {
+      return '<div class="luna-flip-term">' +
+        '<div class="luna-zh-row"><b>' + esc(v.zh) + '</b>' + (v.p ? '<i>' + esc(v.p) + '</i>' : '') + sayBtn(v.zh, 'zh') + '</div>' +
+        '<div class="luna-en">' + esc(v.en) + ' ' + sayBtn(v.en, 'en') + '</div>' +
+        (v.vi ? viRow(v.vi) : '') + '</div>';
+    }).join('');
+    var d = it.d && (it.d.zh || it.d.en || it.d.vi) ? it.d : null;
+    var detail = d
+      ? '<div class="luna-flip-sec"><div class="luna-flip-h">中文详解</div><div>' + esc(d.zh || '') + '</div></div>' +
+        '<div class="luna-flip-sec"><div class="luna-flip-h">Explanation in English</div><div>' + esc(d.en || '') + '</div></div>' +
+        '<div class="luna-flip-sec"><div class="luna-flip-h">Giải thích bằng tiếng Việt</div><div lang="vi">' + esc(d.vi || '') + '</div></div>'
+      : '<div class="luna-flip-sec luna-flip-fallback"><div class="luna-flip-h">逐句详解</div><div>这条旧内容暂无逐条详解，已先给出三语对照和关键词；可对照朗读，再继续学习。</div></div>';
+    return '<div class="luna-flip-card" role="dialog" aria-modal="true" aria-label="英文详解">' +
+      '<div class="luna-flip-top"><span class="luna-flip-title">英文翻卡 · English · Tiếng Anh</span>' +
+      '<button type="button" class="luna-flip-x" data-luna="flip-close" aria-label="关闭">×</button></div>' +
+      '<div class="luna-flip-en"><span class="luna-flip-tag">EN</span><span>' + esc(it.en) + '</span>' + sayBtn(it.en, 'en') + '</div>' +
+      '<div class="luna-flip-zh"><span class="luna-flip-tag">中</span><span>' + esc(it.zh) + '</span>' + sayBtn(it.zh, 'zh') + '</div>' +
+      (it.p ? '<div class="luna-py luna-flip-py">' + esc(it.p) + '</div>' : '') +
+      (it.vi ? '<div class="luna-flip-vi"><span class="luna-flip-tag">VI</span><span class="luna-vi" lang="vi">' + esc(it.vi) + '</span>' + sayBtn(it.vi, 'vi') + '</div>' : '') +
+      detail +
+      (terms ? '<div class="luna-flip-sec"><div class="luna-flip-h">关键词对照</div><div class="luna-flip-terms">' + terms + '</div></div>' : '') +
+      '</div>';
+  }
+  function openFlip(i) {
+    var it = flipReg[i]; if (!it || !rootEl) return;
+    closeFlip();
+    var mask = document.createElement('div');
+    mask.className = 'luna-flip-mask'; mask.id = 'luna-flip-mask';
+    mask.setAttribute('data-luna', 'flip-close');
+    mask.innerHTML = flipItemHtml(it);
+    rootEl.appendChild(mask);
+    state.flip = i;
+    var x = mask.querySelector('.luna-flip-x'); if (x) x.focus();
+  }
+  function closeFlip() {
+    var m = document.getElementById('luna-flip-mask');
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+    state.flip = null;
   }
 
   /* ---------- 工具条 ---------- */
@@ -119,23 +214,22 @@
         '<div class="luna-ind-vi">' + esc(ind.vi) + '</div>' +
         '<div class="luna-ind-tag">' + esc(ind.tagline && ind.tagline.zh || '') + '</div>' +
         '<div class="luna-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="luna-ind-foot">已学 ' + n + ' / ' + tot + ' 单元</div>' +
+        '<div class="luna-ind-foot">已学 ' + n + ' / ' + tot + ' 单元 · 共 ' + (tot * 5) + ' 步</div>' +
         '</button>';
     }).join('');
     return '<div class="luna-head">' +
-      '<div class="luna-sub">总进度：已学 ' + totalDone() + ' / ' + totalUnits() + ' 单元</div>' +
+      '<div class="luna-sub">总进度：已学 ' + totalDone() + ' / ' + totalUnits() + ' 单元 · 点英文句子可翻卡看三语详解 · 支持中文 / 英文 / 越南语朗读</div>' +
       toolsHtml() + '</div>' +
       '<div class="luna-inds">' + cards + '</div>';
   }
 
   /* ---------- 单元列表 ---------- */
   function industryHtml(ind) {
+    var tot = (ind.units || []).length;
     var cards = (ind.units || []).map(function (u, idx) {
       var n = unitDoneCount(u.id);
-      var dots = STEPS.map(function (s) {
-        var d = doneMap()[u.id] || {};
-        return '<i class="' + (d[s.k] ? 'on' : '') + '"></i>';
-      }).join('');
+      var d = doneMap()[u.id] || {};
+      var dots = STEPS.map(function (s) { return '<i class="' + (d[s.k] ? 'on' : '') + '"></i>'; }).join('');
       return '<button type="button" class="luna-unit" data-luna="unit" data-id="' + esc(u.id) + '">' +
         '<div class="luna-unit-top"><span class="luna-unit-no">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + '</span>' +
         '<span class="luna-unit-zh">' + esc(u.zh) + '</span></div>' +
@@ -147,7 +241,8 @@
     return '<div class="luna-head">' +
       '<button type="button" class="luna-back" data-luna="back-home">← 返回</button>' +
       '<div class="luna-head-mid"><div class="luna-title">' + esc(ind.zh) + ' · ' + esc(ind.en) + '</div>' +
-      '<div class="luna-sub">' + esc(ind.tagline && ind.tagline.zh || '') + '</div></div>' +
+      '<div class="luna-sub">' + esc(ind.tagline && ind.tagline.zh || '') + '</div>' +
+      '<div class="luna-sub">共 ' + tot + ' 单元 · ' + (tot * 5) + ' 个学习步 · 建议每天 1–2 步，可学 1 个月以上</div></div>' +
       '<button type="button" class="luna-btn" data-luna="glossary">术语速查</button>' +
       toolsHtml() + '</div>' +
       '<div class="luna-units">' + cards + '</div>';
@@ -173,8 +268,8 @@
       return '<div class="luna-gitem">' +
         '<div class="luna-zh-row"><b class="luna-zh">' + esc(v.zh) + '</b>' + sayBtn(v.zh, 'zh') + '</div>' +
         (v.p ? '<div class="luna-py">' + esc(v.p) + '</div>' : '') +
-        '<div class="luna-en">' + esc(v.en) + ' ' + sayBtn(v.en, 'en') + '</div>' +
-        (v.vi ? '<div class="luna-vi">' + esc(v.vi) + '</div>' : '') +
+        enRow({ en: v.en, zh: v.zh, p: v.p || '', vi: v.vi || '', d: v.d || null }) +
+        viRow(v.vi) +
         '</div>';
     }).join('');
   }
@@ -183,13 +278,14 @@
     return '<div class="luna-head">' +
       '<button type="button" class="luna-back" data-luna="back-industry">← ' + esc(ind.zh) + '</button>' +
       '<div class="luna-head-mid"><div class="luna-title">术语速查 · ' + esc(ind.zh) + '</div>' +
-      '<div class="luna-sub">共 ' + list.length + ' 个术语，可搜中文 / 英文 / 越南语</div></div>' +
+      '<div class="luna-sub">共 ' + list.length + ' 个术语，可搜中文 / 英文 / 越南语 · 点英文可翻卡</div></div>' +
       toolsHtml() + '</div>' +
       '<input type="search" id="luna-gsearch" class="luna-gsearch" placeholder="搜索：仓库 / warehouse / kho" value="' + esc(state.gq) + '">' +
       '<div id="luna-glist" class="luna-glist">' + glossaryRows(list, state.gq) + '</div>';
   }
 
   /* ---------- 题目：选择 / 填空 / 配对 ---------- */
+  function optVi(o) { return o.vi ? '<span class="luna-opt-vi luna-vi" lang="vi">' + esc(o.vi) + '</span>' : ''; }
   function choiceHtml(q, qi, kind) {
     var store = kind === 'rans' ? state.rans : state.ans;
     var chosen = store[qi];
@@ -203,7 +299,7 @@
       return '<button type="button" class="' + cls + '" data-luna="' + (kind === 'rans' ? 'ropt' : 'opt') + '" data-qi="' + qi + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
         '<span class="luna-opt-zh">' + esc(o.zh) + '</span>' +
         '<span class="luna-opt-en">' + esc(o.en) + '</span>' +
-        '<span class="luna-opt-vi luna-vi">' + esc(o.vi || '') + '</span>' +
+        optVi(o) +
         '</button>';
     }).join('');
     var fb = '';
@@ -216,7 +312,7 @@
       '<div class="luna-q-title"><span class="luna-q-no">' + (qi + 1) + '</span>' +
       '<span class="luna-zh">' + esc(q.q.zh) + '</span></div>' +
       '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
-      '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
+      '<div class="luna-q-vi luna-vi" lang="vi">' + esc(q.q.vi || '') + '</div>' +
       '<div class="luna-opts">' + opts + '</div>' + fb + '</div>';
   }
 
@@ -234,7 +330,7 @@
       return '<button type="button" class="' + cls + '" data-luna="' + (kind === 'rans' ? 'ropt' : 'opt') + '" data-qi="' + qi + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
         '<span class="luna-opt-zh">' + esc(o.zh) + '</span>' +
         '<span class="luna-opt-en">' + esc(o.en) + '</span>' +
-        '<span class="luna-opt-vi luna-vi">' + esc(o.vi || '') + '</span>' +
+        optVi(o) +
         '</button>';
     }).join('');
     var fb = '';
@@ -247,7 +343,7 @@
       '<div class="luna-q-title"><span class="luna-q-no">' + (qi + 1) + '</span>' +
       '<span class="luna-zh">' + esc(q.q.zh) + '</span><span class="luna-badge">填空</span></div>' +
       '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
-      '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
+      '<div class="luna-q-vi luna-vi" lang="vi">' + esc(q.q.vi || '') + '</div>' +
       '<div class="luna-fill-sent">' + sent + '</div>' +
       '<div class="luna-opts">' + opts + '</div>' + fb + '</div>';
   }
@@ -285,7 +381,7 @@
       '<div class="luna-q-title"><span class="luna-q-no">' + (qi + 1) + '</span>' +
       '<span class="luna-zh">' + esc(q.q.zh) + '</span><span class="luna-badge">配对</span></div>' +
       '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
-      '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
+      '<div class="luna-q-vi luna-vi" lang="vi">' + esc(q.q.vi || '') + '</div>' +
       '<div class="luna-match"><div class="luna-mcol">' + left + '</div><div class="luna-mcol">' + right + '</div></div>' +
       tip + err + '</div>';
   }
@@ -298,34 +394,36 @@
 
   /* ---------- 五步内容 ---------- */
   function vocabHtml(u) {
-    return '<div class="luna-vocab">' + (u.vocab || []).map(function (v) {
+    return '<div class="luna-tipbar">点英文单词或例句 → 翻卡看中文 / 英文 / 越南语三语详解；▶ 可朗读中文、英文、越南语。</div>' +
+      '<div class="luna-vocab">' + (u.vocab || []).map(function (v) {
       var ex = '';
       if (v.ex && v.ex.zh) {
         ex = '<div class="luna-ex">' +
           '<div class="luna-zh-row"><span class="luna-ex-zh">' + esc(v.ex.zh) + '</span>' + sayBtn(v.ex.zh, 'zh') + '</div>' +
           (v.ex.p ? '<div class="luna-py">' + esc(v.ex.p) + '</div>' : '') +
-          (v.ex.en ? '<div class="luna-en">' + esc(v.ex.en) + '</div>' : '') +
-          (v.ex.vi ? '<div class="luna-vi">' + esc(v.ex.vi) + '</div>' : '') +
+          (v.ex.en ? enRow({ en: v.ex.en, zh: v.ex.zh, p: v.ex.p || '', vi: v.ex.vi || '', d: v.d || null }) : '') +
+          viRow(v.ex.vi) +
           '</div>';
       }
       return '<div class="luna-card">' +
         '<div class="luna-zh-row"><b class="luna-zh">' + esc(v.zh) + '</b>' + sayBtn(v.zh, 'zh') + '</div>' +
         (v.p ? '<div class="luna-py">' + esc(v.p) + '</div>' : '') +
-        '<div class="luna-en">' + esc(v.en) + ' ' + sayBtn(v.en, 'en') + '</div>' +
-        (v.vi ? '<div class="luna-vi">' + esc(v.vi) + '</div>' : '') +
+        enRow({ en: v.en, zh: v.zh, p: v.p || '', vi: v.vi || '', d: v.d || null }) +
+        viRow(v.vi) +
         ex + '</div>';
     }).join('') + '</div>';
   }
 
   function patternsHtml(u) {
-    return (u.patterns || []).map(function (p, i) {
-      return '<div class="luna-card luna-line">' +
-        '<div class="luna-zh-row"><span class="luna-line-no">' + (i + 1) + '</span><b class="luna-zh">' + esc(p.zh) + '</b>' + sayBtn(p.zh, 'zh') + '</div>' +
-        (p.p ? '<div class="luna-py">' + esc(p.p) + '</div>' : '') +
-        '<div class="luna-en">' + esc(p.en) + ' ' + sayBtn(p.en, 'en') + '</div>' +
-        (p.vi ? '<div class="luna-vi">' + esc(p.vi) + '</div>' : '') +
-        '</div>';
-    }).join('');
+    return '<div class="luna-tipbar">常用句型 · 点英文翻卡看三语详解（中文解释 / English / Tiếng Việt）。</div>' +
+      (u.patterns || []).map(function (p, i) {
+        return '<div class="luna-card luna-line">' +
+          '<div class="luna-zh-row"><span class="luna-line-no">' + (i + 1) + '</span><b class="luna-zh">' + esc(p.zh) + '</b>' + sayBtn(p.zh, 'zh') + '</div>' +
+          (p.p ? '<div class="luna-py">' + esc(p.p) + '</div>' : '') +
+          enRow({ en: p.en, zh: p.zh, p: p.p || '', vi: p.vi || '', d: p.d || null }) +
+          viRow(p.vi) +
+          '</div>';
+      }).join('');
   }
 
   function dialogueHtml(u) {
@@ -337,13 +435,14 @@
         '<div class="luna-dlg-body">' +
           '<div class="luna-zh-row"><span class="luna-zh">' + esc(l.zh) + '</span>' + sayBtn(l.zh, 'zh') + '</div>' +
           (l.p ? '<div class="luna-py">' + esc(l.p) + '</div>' : '') +
-          '<div class="luna-en">' + esc(l.en) + ' ' + sayBtn(l.en, 'en') + '</div>' +
-          (l.vi ? '<div class="luna-vi">' + esc(l.vi) + '</div>' : '') +
+          enRow({ en: l.en, zh: l.zh, p: l.p || '', vi: l.vi || '', d: l.d || null }) +
+          viRow(l.vi) +
         '</div></div>';
     }).join('');
-    return '<div class="luna-scene"><span class="luna-zh">' + esc(sc.zh || '') + '</span>' +
-      '<span class="luna-en">' + esc(sc.en || '') + '</span>' +
-      '<span class="luna-vi">' + esc(sc.vi || '') + '</span></div>' +
+    return '<div class="luna-tipbar">情景对话 · 点英文翻卡看详解；▶ 分别朗读中文、英文、越南语。</div>' +
+      '<div class="luna-scene"><span class="luna-zh">' + esc(sc.zh || '') + '</span>' +
+      (sc.en ? enRow({ en: sc.en, zh: sc.zh || '', p: '', vi: sc.vi || '', d: null }) : '') +
+      viRow(sc.vi) + '</div>' +
       '<div class="luna-dlg">' + rows + '</div>';
   }
 
@@ -354,15 +453,16 @@
       return '<div class="luna-card luna-para">' +
         '<div class="luna-zh-row"><span class="luna-zh">' + esc(p.zh) + '</span>' + sayBtn(p.zh, 'zh') + '</div>' +
         (p.p ? '<div class="luna-py">' + esc(p.p) + '</div>' : '') +
-        '<div class="luna-en">' + esc(p.en) + ' ' + sayBtn(p.en, 'en') + '</div>' +
-        (p.vi ? '<div class="luna-vi">' + esc(p.vi) + '</div>' : '') +
+        enRow({ en: p.en, zh: p.zh, p: p.p || '', vi: p.vi || '', d: p.d || null }) +
+        viRow(p.vi) +
         '</div>';
     }).join('');
     var qs = (r.quiz || []).map(function (q, qi) { return questionHtml(q, qi, 'rans'); }).join('');
-    return '<div class="luna-read-head">' +
-      '<div class="luna-zh"><b>' + esc(t.zh || '') + '</b></div>' +
-      (t.en ? '<div class="luna-en">' + esc(t.en) + '</div>' : '') +
-      (t.vi ? '<div class="luna-vi">' + esc(t.vi) + '</div>' : '') +
+    return '<div class="luna-tipbar">行业阅读 · 点英文段落翻卡看逐段详解。</div>' +
+      '<div class="luna-read-head">' +
+      '<div class="luna-zh-row"><b class="luna-zh">' + esc(t.zh || '') + '</b>' + sayBtn(t.zh || '', 'zh') + '</div>' +
+      (t.en ? enRow({ en: t.en, zh: t.zh || '', p: '', vi: t.vi || '', d: null }) : '') +
+      viRow(t.vi) +
       '</div>' + paras +
       '<div class="luna-subhead">阅读理解</div>' + qs;
   }
@@ -391,10 +491,21 @@
       u.tips.map(function (t) {
         return '<div class="luna-tip">' +
           '<div class="luna-zh-row"><span class="luna-zh">' + esc(t.zh) + '</span>' + sayBtn(t.zh, 'zh') + '</div>' +
-          (t.en ? '<div class="luna-en">' + esc(t.en) + '</div>' : '') +
-          (t.vi ? '<div class="luna-vi">' + esc(t.vi) + '</div>' : '') +
+          (t.en ? enRow({ en: t.en, zh: t.zh || '', p: '', vi: t.vi || '', d: null }) : '') +
+          viRow(t.vi) +
           '</div>';
       }).join('') + '</details>';
+  }
+
+  function insightHtml(u) {
+    var ins = u.insight;
+    if (!ins || !ins.zh) return '';
+    return '<div class="luna-insight">' +
+      '<div class="luna-insight-h">行业洞察 · Industry Insight · Góc nhìn ngành</div>' +
+      '<div class="luna-zh-row"><span class="luna-zh">' + esc(ins.zh) + '</span>' + sayBtn(ins.zh, 'zh') + '</div>' +
+      (ins.en ? enRow({ en: ins.en, zh: ins.zh, p: '', vi: ins.vi || '', d: null }) : '') +
+      viRow(ins.vi) +
+      '</div>';
   }
 
   /* ---------- 单元内页 ---------- */
@@ -419,10 +530,13 @@
       '<div class="luna-head-mid"><div class="luna-title">' + esc(u.zh) + '</div>' +
       '<div class="luna-sub">' + esc(u.en) + ' · <span lang="vi">' + esc(u.vi) + '</span></div></div>' +
       toolsHtml() + '</div>' +
-      (u.intro ? '<div class="luna-intro"><span class="luna-zh">' + esc(u.intro.zh) + '</span><span class="luna-en">' + esc(u.intro.en) + '</span><span class="luna-vi">' + esc(u.intro.vi) + '</span></div>' : '') +
+      (u.intro ? '<div class="luna-intro"><span class="luna-zh">' + esc(u.intro.zh) + '</span>' +
+        (u.intro.en ? enRow({ en: u.intro.en, zh: u.intro.zh, p: '', vi: u.intro.vi || '', d: null }) : '') +
+        viRow(u.intro.vi) + '</div>' : '') +
       tipsHtml(u) +
       '<div class="luna-steps">' + tabs + '</div>' +
       '<div class="luna-body">' + body + '</div>' +
+      insightHtml(u) +
       '<div class="luna-foot">' +
         '<button type="button" class="luna-btn' + (done ? ' done' : ' primary') + '" data-luna="done-step">' + (done ? '✓ 这一步已学完' : '学完这一步 ✓') + '</button>' +
         '<button type="button" class="luna-btn" data-luna="next-step">下一步 →</button>' +
@@ -441,18 +555,20 @@
     if (!rootEl) return;
     if (!unlocked()) state.view = 'gate';
     if (state.view === 'gate' && unlocked()) state.view = 'home';
+    closeFlip();
+    flipReg = []; curInd = null; curUnit = null;
     var html = '';
     if (state.view === 'gate') html = gateHtml();
     else if (state.view === 'home') html = homeHtml();
     else if (state.view === 'industry') {
       var ind = findInd(state.indId);
-      html = ind ? industryHtml(ind) : homeHtml();
+      if (ind) { curInd = ind; html = industryHtml(ind); } else html = homeHtml();
     } else if (state.view === 'glossary') {
       var ind2 = findInd(state.indId);
-      html = ind2 ? glossaryHtml(ind2) : homeHtml();
+      if (ind2) { curInd = ind2; html = glossaryHtml(ind2); } else html = homeHtml();
     } else if (state.view === 'unit') {
       var hit = findUnit(state.unitId);
-      html = hit ? unitHtml(hit) : homeHtml();
+      if (hit) { curInd = hit.ind; curUnit = hit.unit; html = unitHtml(hit); } else html = homeHtml();
     }
     rootEl.innerHTML = html;
     applyDisp();
@@ -479,6 +595,11 @@
     var act = b.getAttribute('data-luna');
     if (act === 'unlock') { tryUnlock(); return; }
     if (act === 'say') { say(b.getAttribute('data-text'), b.getAttribute('data-lang')); return; }
+    if (act === 'flip') { openFlip(+b.getAttribute('data-fi')); return; }
+    if (act === 'flip-close') {
+      if (b.classList && b.classList.contains('luna-flip-mask') && e.target !== b) return;
+      closeFlip(); return;
+    }
     if (act === 'toggle') {
       var k = b.getAttribute('data-k');
       if (k === 'py' || k === 'vi') { disp[k] = !disp[k]; saveDisp(); }
@@ -504,7 +625,7 @@
     }
     if (act === 'glossary') {
       state.view = 'glossary'; state.gq = '';
-      var u0 = findUnit(state.unitId); if (!state.indId && u0) state.indId = u0.ind.id;
+      if (!state.indId) { var h0 = findUnit(state.unitId); if (h0) state.indId = h0.ind.id; }
       render(); return;
     }
     if (act === 'step') {
@@ -562,6 +683,7 @@
   }
 
   function onKey(e) {
+    if (e.key === 'Escape' && state.flip !== null) { closeFlip(); return; }
     if (e.key === 'Enter' && e.target && e.target.id === 'luna-pass-input') { e.preventDefault(); tryUnlock(); }
   }
 
@@ -588,5 +710,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  window.LUNA_APP = { render: function () { bind(); render(); }, say: say, state: state, disp: disp };
+  window.LUNA_APP = {
+    render: function () { bind(); render(); },
+    say: say, openFlip: openFlip, closeFlip: closeFlip,
+    getFlip: function (i) { return flipReg[i]; },
+    flipCount: function () { return flipReg.length; },
+    state: state, disp: disp
+  };
 })();
