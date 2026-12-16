@@ -524,7 +524,7 @@
   function changeView(next){
     view=next;
     document.documentElement.dataset.view=view;
-    ['home','words','grammar','practice','speak','hskk','translate','lesson','exam','me'].forEach(id=>{const el=$(id);if(el)el.hidden=id!==view;});
+    ['home','words','grammar','practice','speak','hskk','translate','lesson','exam','me','luna'].forEach(id=>{const el=$(id);if(el)el.hidden=id!==view;});
     $('nav').querySelectorAll('[data-view]').forEach(btn=>{
       const is=btn.dataset.view===view;
       btn.classList.toggle('active',is);
@@ -533,6 +533,7 @@
     });
     document.body.classList.remove('nav-open');
     if(view==='me')renderMe();
+    if(view==='luna'&&window.LUNA_APP)window.LUNA_APP.render();
     if(view==='speak')renderSpeak();
     if(view==='hskk')renderHskk();
     if(view==='translate')renderTranslate();

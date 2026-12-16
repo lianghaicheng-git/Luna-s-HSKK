@@ -4,7 +4,7 @@
    - 音频（official/audio/*.mp3，约 350MB）运行时缓存 → 听过一次后离线可听
    - 视频/音频请求支持 HTTP Range（206），保证拖动进度条正常
 */
-const CACHE_VERSION = 'hsk-v6';
+const CACHE_VERSION = 'hsk-v7';
 const STATIC_CACHE = 'hsk-static-' + CACHE_VERSION;
 const MEDIA_CACHE  = 'hsk-media-'  + CACHE_VERSION;
 
@@ -28,6 +28,11 @@ const PRECACHE = [
   "hsk_data.js",
   "hskk.js",
   "lesson-text.js",
+  "luna.css",
+  "luna.js",
+  "luna-logistics.js",
+  "luna-customs.js",
+  "luna-procurement.js",
   "new-modules.js",
   "official-data.js",
   "official-text.js",
