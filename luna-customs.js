@@ -1,4 +1,4 @@
-/* Luna · 海关行业（6 单元）· 拼音已生成 */
+/* Luna · 海关行业（6 单元，已加厚）· 拼音已生成 */
 (window.LUNA_INDUSTRIES = window.LUNA_INDUSTRIES || []).push({
   "id": "customs",
   "zh": "海关",
@@ -27,7 +27,8 @@
           "vi": "khai hải quan",
           "ex": {
             "zh": "这批货要报关。",
-            "en": "This batch needs a customs declaration."
+            "en": "This batch needs a customs declaration.",
+            "p": "Zhè pī huò yào bào guān。"
           },
           "p": "Bào guān"
         },
@@ -37,7 +38,8 @@
           "vi": "hải quan",
           "ex": {
             "zh": "海关检查了单据。",
-            "en": "Customs checked the documents."
+            "en": "Customs checked the documents.",
+            "p": "Hǎi guān jiǎn chá le dān jù。"
           },
           "p": "Hǎi guān"
         },
@@ -47,7 +49,8 @@
           "vi": "tờ khai hải quan",
           "ex": {
             "zh": "请填好报关单。",
-            "en": "Please fill in the declaration form."
+            "en": "Please fill in the declaration form.",
+            "p": "Qǐng tián hǎo bào guān dān。"
           },
           "p": "Bào guān dān"
         },
@@ -57,7 +60,8 @@
           "vi": "khai báo",
           "ex": {
             "zh": "向海关申报货物。",
-            "en": "Declare the goods to customs."
+            "en": "Declare the goods to customs.",
+            "p": "Xiàng hǎi guān shēn bào huò wù。"
           },
           "p": "Shēn bào"
         },
@@ -67,7 +71,8 @@
           "vi": "nhập khẩu",
           "ex": {
             "zh": "这批货是进口的。",
-            "en": "These goods are imported."
+            "en": "These goods are imported.",
+            "p": "Zhè pī huò shì jìn kǒu de。"
           },
           "p": "Jìn kǒu"
         },
@@ -77,7 +82,8 @@
           "vi": "xuất khẩu",
           "ex": {
             "zh": "他们主要做出口。",
-            "en": "They mainly do exports."
+            "en": "They mainly do exports.",
+            "p": "Tā men zhǔ yào zuò chū kǒu。"
           },
           "p": "Chū kǒu"
         },
@@ -87,7 +93,8 @@
           "vi": "cho thông quan",
           "ex": {
             "zh": "海关已经放行了。",
-            "en": "Customs has released the goods."
+            "en": "Customs has released the goods.",
+            "p": "Hǎi guān yǐ jīng fàng xíng le。"
           },
           "p": "Fàng xíng"
         },
@@ -97,9 +104,76 @@
           "vi": "chủ hàng",
           "ex": {
             "zh": "货主可以委托报关行。",
-            "en": "The cargo owner can authorize a broker."
+            "en": "The cargo owner can authorize a broker.",
+            "p": "Huò zhǔ kě yǐ wěi tuō bào guān xíng。"
           },
           "p": "Huò zhǔ"
+        },
+        {
+          "zh": "报关行",
+          "en": "customs broker",
+          "vi": "đại lý hải quan",
+          "ex": {
+            "zh": "第一次报关可以找报关行。",
+            "en": "For a first declaration you can use a customs broker.",
+            "p": "Dì yī cì bào guān kě yǐ zhǎo bào guān xíng。"
+          },
+          "p": "Bào guān xíng"
+        },
+        {
+          "zh": "申报要素",
+          "en": "declaration elements",
+          "vi": "yếu tố khai báo",
+          "ex": {
+            "zh": "申报要素要填完整。",
+            "en": "The declaration elements must be complete.",
+            "p": "Shēn bào yào sù yào tián wán zhěng。"
+          },
+          "p": "Shēn bào yào sù"
+        },
+        {
+          "zh": "贸易方式",
+          "en": "trade mode",
+          "vi": "loại hình giao dịch",
+          "ex": {
+            "zh": "贸易方式选一般贸易。",
+            "en": "Choose general trade as the trade mode.",
+            "p": "Mào yì fāng shì xuǎn yì bān mào yì。"
+          },
+          "p": "Mào yì fāng shì"
+        },
+        {
+          "zh": "监管条件",
+          "en": "regulatory conditions",
+          "vi": "điều kiện quản lý",
+          "ex": {
+            "zh": "看看有没有监管条件。",
+            "en": "Check whether there are regulatory conditions.",
+            "p": "Kàn kàn yǒu méi yǒu jiān guǎn tiáo jiàn。"
+          },
+          "p": "Jiān guǎn tiáo jiàn"
+        },
+        {
+          "zh": "电子口岸",
+          "en": "e-port",
+          "vi": "cảng điện tử",
+          "ex": {
+            "zh": "在电子口岸提交申报。",
+            "en": "Submit the declaration on the e-port.",
+            "p": "Zài diàn zǐ kǒu àn tí jiāo shēn bào。"
+          },
+          "p": "Diàn zǐ kǒu àn"
+        },
+        {
+          "zh": "单证",
+          "en": "documents",
+          "vi": "chứng từ",
+          "ex": {
+            "zh": "单证要带齐。",
+            "en": "Bring all the documents.",
+            "p": "Dān zhèng yào dài qí。"
+          },
+          "p": "Dān zhèng"
         }
       ],
       "patterns": [
@@ -132,6 +206,30 @@
           "en": "How do I check the HS code?",
           "vi": "Tra mã HS thế nào?",
           "p": "H S biān mǎ zěn me chá？"
+        },
+        {
+          "zh": "这批货的监管条件是什么？",
+          "en": "What are the regulatory conditions for this batch?",
+          "vi": "Lô này có điều kiện quản lý gì?",
+          "p": "Zhè pī huò de jiān guǎn tiáo jiàn shì shén me？"
+        },
+        {
+          "zh": "报关行可以代办吗？",
+          "en": "Can a customs broker handle it for us?",
+          "vi": "Đại lý hải quan làm thay được không?",
+          "p": "Bào guān xíng kě yǐ dài bàn ma？"
+        },
+        {
+          "zh": "贸易方式选一般贸易。",
+          "en": "Choose general trade as the trade mode.",
+          "vi": "Chọn thương mại thông thường cho loại hình giao dịch.",
+          "p": "Mào yì fāng shì xuǎn yì bān mào yì。"
+        },
+        {
+          "zh": "电子口岸提交以后多久能审核完？",
+          "en": "How long does review take after submitting on the e-port?",
+          "vi": "Nộp trên cảng điện tử xong bao lâu thì duyệt xong?",
+          "p": "Diàn zǐ kǒu àn tí jiāo yǐ hòu duō jiǔ néng shěn hé wán？"
         }
       ],
       "dialogue": {
@@ -182,6 +280,34 @@
             "en": "OK, I will submit the declaration now.",
             "vi": "Vâng, tôi nộp khai báo bây giờ.",
             "p": "Hǎo， wǒ xiàn zài tí jiāo shēn bào。"
+          },
+          {
+            "who": "A",
+            "zh": "贸易方式选哪个？",
+            "en": "Which trade mode should we choose?",
+            "vi": "Loại hình giao dịch chọn cái nào?",
+            "p": "Mào yì fāng shì xuǎn nǎ gè？"
+          },
+          {
+            "who": "B",
+            "zh": "一般贸易。",
+            "en": "General trade.",
+            "vi": "Thương mại thông thường.",
+            "p": "Yì bān mào yì。"
+          },
+          {
+            "who": "A",
+            "zh": "需要什么监管条件？",
+            "en": "What regulatory conditions are needed?",
+            "vi": "Cần điều kiện quản lý gì?",
+            "p": "Xū yào shén me jiān guǎn tiáo jiàn？"
+          },
+          {
+            "who": "B",
+            "zh": "这里显示要许可证。",
+            "en": "It shows a license is required.",
+            "vi": "Ở đây hiện cần giấy phép.",
+            "p": "Zhè lǐ xiǎn shì yào xǔ kě zhèng。"
           }
         ]
       },
@@ -203,6 +329,12 @@
             "en": "After review, customs decides whether to inspect and whether to release. The HS code on the form is important because it sets the tax rate and regulatory conditions.",
             "vi": "Hải quan xem xét xong sẽ quyết định có kiểm tra, có cho thông quan không. Mã HS trên tờ khai rất quan trọng vì nó quyết định thuế suất và điều kiện quản lý.",
             "p": "Hǎi guān shěn hé hòu jué dìng shì fǒu chá yàn、 shì fǒu fàng xíng。 Bào guān dān shàng de H S biān mǎ hěn zhòng yào， yīn wèi tā jué dìng le shuì lǜ hé jiān guǎn tiáo jiàn。"
+          },
+          {
+            "zh": "很多公司第一次报关会找报关行。报关行熟悉商品编码和申报要素，能帮忙把单子填对。但记住：申报内容真实，货主还是要负责。所以给报关行的资料一定要准确。",
+            "en": "Many companies use a customs broker for their first declaration. Brokers know the product codes and declaration elements and can help fill the forms correctly. But remember: the declaration must be true, and the cargo owner is still responsible. So the information given to the broker must be accurate.",
+            "vi": "Nhiều công ty lần đầu khai hải quan sẽ tìm đại lý hải quan. Đại lý quen mã hàng và yếu tố khai báo, giúp điền tờ khai đúng. Nhưng nhớ rằng: nội dung khai báo phải trung thực, chủ hàng vẫn phải chịu trách nhiệm. Vì vậy tài liệu đưa cho đại lý nhất định phải chính xác.",
+            "p": "Hěn duō gōng sī dì yī cì bào guān huì zhǎo bào guān xíng。 Bào guān xíng shú xī shāng pǐn biān mǎ hé shēn bào yào sù， néng bāng máng bǎ dān zi tián duì。 Dàn jì zhù： shēn bào nèi róng zhēn shí， huò zhǔ hái shì yào fù zé。 Suǒ yǐ gěi bào guān xíng de zī liào yí dìng yào zhǔn què。"
           }
         ],
         "quiz": [
@@ -252,6 +384,31 @@
                 "zh": "决定运费",
                 "en": "it sets the freight",
                 "vi": "quyết định cước vận chuyển"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "找报关行有什么好处？",
+              "en": "What is the benefit of using a customs broker?",
+              "vi": "Thuê đại lý hải quan có lợi gì?"
+            },
+            "options": [
+              {
+                "zh": "熟悉编码和申报要素，单子填得更准",
+                "en": "they know codes and declaration elements, so forms are more accurate",
+                "vi": "quen mã hàng và yếu tố khai báo, điền tờ khai chuẩn hơn"
+              },
+              {
+                "zh": "可以不用交税",
+                "en": "you do not need to pay tax",
+                "vi": "không cần nộp thuế"
+              },
+              {
+                "zh": "货主不用负责",
+                "en": "the cargo owner is not responsible",
+                "vi": "chủ hàng không phải chịu trách nhiệm"
               }
             ],
             "answer": 0
@@ -358,6 +515,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：第一次报关可以找___。",
+            "en": "Fill in: For a first declaration, you can use a ___.",
+            "vi": "Điền từ: Lần đầu khai hải quan có thể tìm ___."
+          },
+          "sentence": "第一次报关可以找___。",
+          "options": [
+            {
+              "zh": "报关行",
+              "en": "customs broker",
+              "vi": "đại lý hải quan"
+            },
+            {
+              "zh": "货架",
+              "en": "shelf",
+              "vi": "kệ"
+            },
+            {
+              "zh": "仓库",
+              "en": "warehouse",
+              "vi": "kho"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "报关",
+              "en": "customs declaration",
+              "vi": "khai hải quan",
+              "p": "Bào guān"
+            },
+            {
+              "zh": "海关",
+              "en": "customs",
+              "vi": "hải quan",
+              "p": "Hǎi guān"
+            },
+            {
+              "zh": "报关单",
+              "en": "declaration form",
+              "vi": "tờ khai hải quan",
+              "p": "Bào guān dān"
+            },
+            {
+              "zh": "申报",
+              "en": "declare",
+              "vi": "khai báo",
+              "p": "Shēn bào"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "HS 编码按“商品本身”归类，不是按用途或名字随便选。",
+          "en": "Classify by the goods themselves, not by their use or name.",
+          "vi": "Mã HS phân loại theo bản thân hàng hóa, không phải theo công dụng hay tên gọi."
+        },
+        {
+          "zh": "报关单上的品名、数量、金额和发票保持一致，能省掉大部分退单。",
+          "en": "Keep name, quantity and amount on the declaration consistent with the invoice to avoid most rejections.",
+          "vi": "Tên hàng, số lượng, số tiền trên tờ khai khớp với hóa đơn sẽ tránh phần lớn việc trả hồ sơ."
         }
       ]
     },
@@ -378,7 +608,8 @@
           "vi": "hóa đơn",
           "ex": {
             "zh": "请发一下发票。",
-            "en": "Please send the invoice."
+            "en": "Please send the invoice.",
+            "p": "Qǐng fā yí xià fā piào。"
           },
           "p": "Fā piào"
         },
@@ -388,7 +619,8 @@
           "vi": "phiếu đóng gói",
           "ex": {
             "zh": "装箱单上有箱数。",
-            "en": "The packing list shows the carton count."
+            "en": "The packing list shows the carton count.",
+            "p": "Zhuāng xiāng dān shàng yǒu xiāng shù。"
           },
           "p": "Zhuāng xiāng dān"
         },
@@ -398,7 +630,8 @@
           "vi": "hợp đồng",
           "ex": {
             "zh": "金额和合同一致。",
-            "en": "The amount matches the contract."
+            "en": "The amount matches the contract.",
+            "p": "Jīn é hé hé tong yí zhì。"
           },
           "p": "Hé tong"
         },
@@ -408,7 +641,8 @@
           "vi": "vận đơn",
           "ex": {
             "zh": "提单要正本。",
-            "en": "The bill of lading must be the original."
+            "en": "The bill of lading must be the original.",
+            "p": "Tí dān yào zhèng běn。"
           },
           "p": "Tí dān"
         },
@@ -418,7 +652,8 @@
           "vi": "giấy chứng nhận xuất xứ",
           "ex": {
             "zh": "原产地证可以享优惠。",
-            "en": "A certificate of origin can bring a preferential rate."
+            "en": "A certificate of origin can bring a preferential rate.",
+            "p": "Yuán chǎn dì zhèng kě yǐ xiǎng yōu huì。"
           },
           "p": "Yuán chǎn dì zhèng"
         },
@@ -428,7 +663,8 @@
           "vi": "chứng từ",
           "ex": {
             "zh": "单据要准备齐全。",
-            "en": "The documents must be complete."
+            "en": "The documents must be complete.",
+            "p": "Dān jù yào zhǔn bèi qí quán。"
           },
           "p": "Dān jù"
         },
@@ -438,7 +674,8 @@
           "vi": "đóng dấu",
           "ex": {
             "zh": "这里需要盖章。",
-            "en": "This needs a stamp."
+            "en": "This needs a stamp.",
+            "p": "Zhè lǐ xū yào gài zhāng。"
           },
           "p": "Gài zhāng"
         },
@@ -448,9 +685,76 @@
           "vi": "khớp nhau",
           "ex": {
             "zh": "三张单据要一致。",
-            "en": "The three documents must be consistent."
+            "en": "The three documents must be consistent.",
+            "p": "Sān zhāng dān jù yào yí zhì。"
           },
           "p": "Yí zhì"
+        },
+        {
+          "zh": "商业发票",
+          "en": "commercial invoice",
+          "vi": "hóa đơn thương mại",
+          "ex": {
+            "zh": "商业发票要盖章。",
+            "en": "The commercial invoice needs a stamp.",
+            "p": "Shāng yè fā piào yào gài zhāng。"
+          },
+          "p": "Shāng yè fā piào"
+        },
+        {
+          "zh": "形式发票",
+          "en": "proforma invoice",
+          "vi": "hóa đơn chiếu lệ",
+          "ex": {
+            "zh": "形式发票先给客户看。",
+            "en": "Show the proforma invoice to the client first.",
+            "p": "Xíng shì fā piào xiān gěi kè hù kàn。"
+          },
+          "p": "Xíng shì fā piào"
+        },
+        {
+          "zh": "唛头",
+          "en": "shipping mark",
+          "vi": "ký hiệu hàng",
+          "ex": {
+            "zh": "唛头要写在箱子上。",
+            "en": "The shipping mark goes on the cartons.",
+            "p": "Mài tóu yào xiě zài xiāng zǐ shàng。"
+          },
+          "p": "Mài tóu"
+        },
+        {
+          "zh": "提单确认件",
+          "en": "draft bill of lading",
+          "vi": "bản nháp vận đơn",
+          "ex": {
+            "zh": "请确认提单草稿。",
+            "en": "Please confirm the draft bill of lading.",
+            "p": "Qǐng què rèn tí dān cǎo gǎo。"
+          },
+          "p": "Tí dān què rèn jiàn"
+        },
+        {
+          "zh": "电放",
+          "en": "telex release",
+          "vi": "điện giải phóng",
+          "ex": {
+            "zh": "客户要电放提单。",
+            "en": "The client wants a telex release.",
+            "p": "Kè hù yào diàn fàng tí dān。"
+          },
+          "p": "Diàn fàng"
+        },
+        {
+          "zh": "签章",
+          "en": "signature and stamp",
+          "vi": "chữ ký và đóng dấu",
+          "ex": {
+            "zh": "单据要有签章。",
+            "en": "Documents need a signature and stamp.",
+            "p": "Dān jù yào yǒu qiān zhāng。"
+          },
+          "p": "Qiān zhāng"
         }
       ],
       "patterns": [
@@ -483,6 +787,30 @@
           "en": "The product names on the documents must match.",
           "vi": "Tên hàng trên chứng từ phải khớp nhau.",
           "p": "Dān jù shàng de pǐn míng yào yí zhì。"
+        },
+        {
+          "zh": "唛头要写在箱子上。",
+          "en": "The shipping mark goes on the cartons.",
+          "vi": "Ký hiệu hàng phải ghi trên thùng.",
+          "p": "Mài tóu yào xiě zài xiāng zǐ shàng。"
+        },
+        {
+          "zh": "请确认提单草稿。",
+          "en": "Please confirm the draft bill of lading.",
+          "vi": "Xin xác nhận bản nháp vận đơn.",
+          "p": "Qǐng què rèn tí dān cǎo gǎo。"
+        },
+        {
+          "zh": "形式发票先给客户看。",
+          "en": "Show the proforma invoice to the client first.",
+          "vi": "Hóa đơn chiếu lệ cho khách xem trước.",
+          "p": "Xíng shì fā piào xiān gěi kè hù kàn。"
+        },
+        {
+          "zh": "单据之间要能对得上。",
+          "en": "The documents must match each other.",
+          "vi": "Các chứng từ phải khớp nhau.",
+          "p": "Dān jù zhī jiān yào néng duì dé shàng。"
         }
       ],
       "dialogue": {
@@ -533,6 +861,34 @@
             "en": "Remember to stamp them and check the amounts.",
             "vi": "Nhớ đóng dấu, số tiền phải khớp.",
             "p": "Jì de gài zhāng， jīn é yào duì。"
+          },
+          {
+            "who": "A",
+            "zh": "唛头怎么写？",
+            "en": "How should we write the shipping mark?",
+            "vi": "Ký hiệu hàng ghi thế nào?",
+            "p": "Mài tóu zěn me xiě？"
+          },
+          {
+            "who": "B",
+            "zh": "写目的港和箱号。",
+            "en": "Destination port and carton number.",
+            "vi": "Ghi cảng đến và số thùng.",
+            "p": "Xiě mù dì gǎng hé xiāng hào。"
+          },
+          {
+            "who": "A",
+            "zh": "提单草稿发我看看。",
+            "en": "Send me the draft B/L.",
+            "vi": "Gửi tôi xem bản nháp vận đơn.",
+            "p": "Tí dān cǎo gǎo fā wǒ kàn kàn。"
+          },
+          {
+            "who": "B",
+            "zh": "好的，重点是品名和数量。",
+            "en": "OK, focus on the goods name and quantity.",
+            "vi": "Vâng, trọng điểm là tên hàng và số lượng.",
+            "p": "Hǎo de， zhòng diǎn shì pǐn míng hé shù liàng。"
           }
         ]
       },
@@ -554,6 +910,12 @@
             "en": "So before declaring, check everything against the contract: English product names, units and amounts.",
             "vi": "Vì vậy trước khi khai báo nên đối chiếu hợp đồng một lượt: tên hàng tiếng Anh, đơn vị, số tiền phải đúng.",
             "p": "Suǒ yǐ bào guān qián zuì hǎo duì zhào hé tong hé duì yí biàn， què rèn yīng wén pǐn míng、 dān wèi、 jīn é dōu duì。"
+          },
+          {
+            "zh": "单据出错最常见的有三种：品名用词不一致、数量和重量写反、金额写错。一个字母的差别，海关就可能要求改单，一改单就耽误时间。所以出单前用一张“对单表”一项一项核对，比出事后再改省事得多。",
+            "en": "Three common document mistakes: inconsistent product names, quantity and weight swapped, wrong amounts. Even one letter difference can make customs require a correction, which wastes time. Check item by item against a checklist before issuing documents; it is far easier than fixing later.",
+            "vi": "Ba lỗi chứng từ phổ biến nhất: tên hàng không thống nhất, ghi ngược số lượng và trọng lượng, sai số tiền. Khác một chữ cái hải quan cũng có thể yêu cầu sửa tờ khai, sửa là mất thời gian. Vì vậy trước khi ra chứng từ nên đối chiếu từng mục theo bảng kiểm tra, đỡ hơn nhiều so với sửa sau.",
+            "p": "Dān jù chū cuò zuì cháng jiàn de yǒu sān zhǒng： pǐn míng yòng cí bù yí zhì、 shù liàng hé zhòng liàng xiě fǎn、 jīn é xiě cuò。 Yí gè zì mǔ de chā bié， hǎi guān jiù kě néng yāo qiú gǎi dān， yì gǎi dān jiù dān wù shí jiān。 Suǒ yǐ chū dān qián yòng yì zhāng “Duì dān biǎo”yí xiàng yi xiàng hé duì， bǐ chū shì hòu zài gǎi shěng shì dé duō。"
           }
         ],
         "quiz": [
@@ -603,6 +965,31 @@
                 "zh": "自动通过",
                 "en": "auto-approved",
                 "vi": "tự động thông qua"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "单据出错最常见的影响是什么？",
+              "en": "What is the most common effect of a document mistake?",
+              "vi": "Ảnh hưởng phổ biến nhất của chứng từ sai?"
+            },
+            "options": [
+              {
+                "zh": "改单耽误时间",
+                "en": "correction wastes time",
+                "vi": "sửa tờ khai mất thời gian"
+              },
+              {
+                "zh": "没有任何影响",
+                "en": "no effect",
+                "vi": "không ảnh hưởng gì"
+              },
+              {
+                "zh": "货自动放行",
+                "en": "cargo is released automatically",
+                "vi": "hàng tự thông quan"
               }
             ],
             "answer": 0
@@ -709,6 +1096,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：唛头要写在___上。",
+            "en": "Fill in: The shipping mark goes on the ___.",
+            "vi": "Điền từ: Ký hiệu hàng ghi trên ___."
+          },
+          "sentence": "唛头要写在___上。",
+          "options": [
+            {
+              "zh": "箱子",
+              "en": "carton",
+              "vi": "thùng"
+            },
+            {
+              "zh": "发票",
+              "en": "invoice",
+              "vi": "hóa đơn"
+            },
+            {
+              "zh": "合同",
+              "en": "contract",
+              "vi": "hợp đồng"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "发票",
+              "en": "invoice",
+              "vi": "hóa đơn",
+              "p": "Fā piào"
+            },
+            {
+              "zh": "装箱单",
+              "en": "packing list",
+              "vi": "phiếu đóng gói",
+              "p": "Zhuāng xiāng dān"
+            },
+            {
+              "zh": "合同",
+              "en": "contract",
+              "vi": "hợp đồng",
+              "p": "Hé tong"
+            },
+            {
+              "zh": "提单",
+              "en": "bill of lading",
+              "vi": "vận đơn",
+              "p": "Tí dān"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "发票日期不要早于合同日期，这是最常见的细节错误。",
+          "en": "The invoice date should not be earlier than the contract date; it is a common detail error.",
+          "vi": "Ngày hóa đơn không nên sớm hơn ngày hợp đồng, đây là lỗi chi tiết phổ biến."
+        },
+        {
+          "zh": "英文品名照抄合同，别自己改词。",
+          "en": "Copy the English product name from the contract; do not reword it.",
+          "vi": "Tên hàng tiếng Anh chép theo hợp đồng, đừng tự đổi từ."
         }
       ]
     },
@@ -729,7 +1189,8 @@
           "vi": "thuế quan",
           "ex": {
             "zh": "这批货的关税是多少？",
-            "en": "How much is the duty on this batch?"
+            "en": "How much is the duty on this batch?",
+            "p": "Zhè pī huò de guān shuì shì duō shǎo？"
           },
           "p": "Guān shuì"
         },
@@ -739,7 +1200,8 @@
           "vi": "thuế giá trị gia tăng",
           "ex": {
             "zh": "进口要交增值税。",
-            "en": "Imports must pay VAT."
+            "en": "Imports must pay VAT.",
+            "p": "Jìn kǒu yào jiāo zēng zhí shuì。"
           },
           "p": "Zēng zhí shuì"
         },
@@ -749,7 +1211,8 @@
           "vi": "thuế suất",
           "ex": {
             "zh": "这个税率比较高。",
-            "en": "This tax rate is rather high."
+            "en": "This tax rate is rather high.",
+            "p": "Zhè ge shuì lǜ bǐ jiào gāo。"
           },
           "p": "Shuì lǜ"
         },
@@ -759,7 +1222,8 @@
           "vi": "trị giá tính thuế",
           "ex": {
             "zh": "完税价格包括运费和保险。",
-            "en": "The dutiable value includes freight and insurance."
+            "en": "The dutiable value includes freight and insurance.",
+            "p": "Wán shuì jià gé bāo kuò yùn fèi hé bǎo xiǎn。"
           },
           "p": "Wán shuì jià gé"
         },
@@ -769,7 +1233,8 @@
           "vi": "nộp thuế",
           "ex": {
             "zh": "请在下周前缴税。",
-            "en": "Please pay the tax before next week."
+            "en": "Please pay the tax before next week.",
+            "p": "Qǐng zài xià zhōu qián jiǎo shuì。"
           },
           "p": "Jiǎo shuì"
         },
@@ -779,7 +1244,8 @@
           "vi": "miễn thuế",
           "ex": {
             "zh": "样品可能免税。",
-            "en": "Samples may be tax-free."
+            "en": "Samples may be tax-free.",
+            "p": "Yàng pǐn kě néng miǎn shuì。"
           },
           "p": "Miǎn shuì"
         },
@@ -789,7 +1255,8 @@
           "vi": "hoàn thuế",
           "ex": {
             "zh": "多缴的税可以退。",
-            "en": "Overpaid tax can be refunded."
+            "en": "Overpaid tax can be refunded.",
+            "p": "Duō jiǎo de shuì kě yǐ tuì。"
           },
           "p": "Tuì shuì"
         },
@@ -799,9 +1266,76 @@
           "vi": "phí chậm nộp",
           "ex": {
             "zh": "逾期会有滞纳金。",
-            "en": "Late payment brings a late fee."
+            "en": "Late payment brings a late fee.",
+            "p": "Yú qī huì yǒu zhì nà jīn。"
           },
           "p": "Zhì nà jīn"
+        },
+        {
+          "zh": "最惠国税率",
+          "en": "MFN rate",
+          "vi": "thuế suất MFN",
+          "ex": {
+            "zh": "适用最惠国税率。",
+            "en": "The MFN rate applies.",
+            "p": "Shì yòng zuì huì guó shuì lǜ。"
+          },
+          "p": "Zuì huì guó shuì lǜ"
+        },
+        {
+          "zh": "协定税率",
+          "en": "FTA rate",
+          "vi": "thuế suất FTA",
+          "ex": {
+            "zh": "有原产地证可享协定税率。",
+            "en": "With a certificate of origin you can get the FTA rate.",
+            "p": "Yǒu yuán chǎn dì zhèng kě xiǎng xié dìng shuì lǜ。"
+          },
+          "p": "Xié dìng shuì lǜ"
+        },
+        {
+          "zh": "反倾销税",
+          "en": "anti-dumping duty",
+          "vi": "thuế chống bán phá giá",
+          "ex": {
+            "zh": "这类产品可能被征反倾销税。",
+            "en": "This type of product may face anti-dumping duty.",
+            "p": "Zhè lèi chǎn pǐn kě néng bèi zhēng fǎn qīng xiāo shuì。"
+          },
+          "p": "Fǎn qīng xiāo shuì"
+        },
+        {
+          "zh": "消费税",
+          "en": "consumption tax",
+          "vi": "thuế tiêu thụ đặc biệt",
+          "ex": {
+            "zh": "部分商品要交消费税。",
+            "en": "Some goods pay consumption tax.",
+            "p": "Bù fen shāng pǐn yào jiāo xiāo fèi shuì。"
+          },
+          "p": "Xiāo fèi shuì"
+        },
+        {
+          "zh": "完税凭证",
+          "en": "tax payment certificate",
+          "vi": "chứng từ nộp thuế",
+          "ex": {
+            "zh": "缴税后有完税凭证。",
+            "en": "After payment you get a tax payment certificate.",
+            "p": "Jiǎo shuì hòu yǒu wán shuì píng zhèng。"
+          },
+          "p": "Wán shuì píng zhèng"
+        },
+        {
+          "zh": "综合税负",
+          "en": "total tax burden",
+          "vi": "tổng gánh nặng thuế",
+          "ex": {
+            "zh": "进口前先算综合税负。",
+            "en": "Calculate the total tax burden before importing.",
+            "p": "Jìn kǒu qián xiān suàn zōng hé shuì fù。"
+          },
+          "p": "Zōng hé shuì fù"
         }
       ],
       "patterns": [
@@ -834,6 +1368,30 @@
           "en": "Late payment incurs a late fee.",
           "vi": "Quá hạn không nộp sẽ bị phí chậm nộp.",
           "p": "Yú qī bù jiǎo yào shōu zhì nà jīn。"
+        },
+        {
+          "zh": "这个税号适用什么税率？",
+          "en": "Which rate applies to this HS code?",
+          "vi": "Mã hàng này áp dụng thuế suất nào?",
+          "p": "Zhè ge shuì hào shì yòng shén me shuì lǜ？"
+        },
+        {
+          "zh": "能适用协定税率吗？",
+          "en": "Can the FTA rate apply?",
+          "vi": "Có áp dụng được thuế suất FTA không?",
+          "p": "Néng shì yòng xié dìng shuì lǜ ma？"
+        },
+        {
+          "zh": "消费税怎么算？",
+          "en": "How is consumption tax calculated?",
+          "vi": "Thuế tiêu thụ đặc biệt tính thế nào?",
+          "p": "Xiāo fèi shuì zěn me suàn？"
+        },
+        {
+          "zh": "缴税以后有凭证吗？",
+          "en": "Is there a certificate after paying tax?",
+          "vi": "Nộp thuế xong có chứng từ không?",
+          "p": "Jiǎo shuì yǐ hòu yǒu píng zhèng ma？"
         }
       ],
       "dialogue": {
@@ -884,6 +1442,34 @@
             "en": "Pay online; release only after payment.",
             "vi": "Nộp trực tuyến, nộp xong mới được thông quan.",
             "p": "Wǎng shàng jiǎo， jiǎo wán cái néng fàng xíng。"
+          },
+          {
+            "who": "A",
+            "zh": "这个产品税率怎么查？",
+            "en": "How do I check the tax rate for this product?",
+            "vi": "Tra thuế suất sản phẩm này thế nào?",
+            "p": "Zhè ge chǎn pǐn shuì lǜ zěn me chá？"
+          },
+          {
+            "who": "B",
+            "zh": "看税号和原产地。",
+            "en": "Look at the HS code and the origin.",
+            "vi": "Xem mã hàng và xuất xứ.",
+            "p": "Kàn shuì hào hé yuán chǎn dì。"
+          },
+          {
+            "who": "A",
+            "zh": "从东盟进口有优惠吗？",
+            "en": "Is there a preference when importing from ASEAN?",
+            "vi": "Nhập từ ASEAN có ưu đãi không?",
+            "p": "Cóng dōng méng jìn kǒu yǒu yōu huì ma？"
+          },
+          {
+            "who": "B",
+            "zh": "有，要提供原产地证。",
+            "en": "Yes, you need to provide a certificate of origin.",
+            "vi": "Có, cần cung cấp giấy chứng nhận xuất xứ.",
+            "p": "Yǒu， yào tí gōng yuán chǎn dì zhèng。"
           }
         ]
       },
@@ -905,6 +1491,12 @@
             "en": "Some countries have free trade agreements, so goods meeting the rules of origin can enjoy a lower rate. If you overpaid, you can apply for a refund as required.",
             "vi": "Một số nước có hiệp định thương mại tự do, hàng đáp ứng quy tắc xuất xứ được hưởng thuế suất thấp hơn. Nếu nộp thừa thì có thể xin hoàn theo quy định.",
             "p": "Yǒu de guó jiā zhī jiān qiān le zì mào xié dìng， fú hé yuán chǎn dì guī zé de huò wù kě yǐ xiǎng shòu jiào dī shuì lǜ。 Rú guǒ duō jiǎo le shuì， kě yǐ àn guī dìng shēn qǐng tuì shuì。"
+          },
+          {
+            "zh": "同一个商品，从不同国家进口，适用的税率可能差很多，因为有最惠国税率、自贸协定税率和普通税率。要享受协定税率，必须符合原产地规则并提交原产地证。所以询价时一定要问清楚：含税还是不含税，按什么税率算。",
+            "en": "The same product imported from different countries can face very different rates: MFN, FTA and general rates. To get an FTA rate you must meet the rules of origin and submit a certificate of origin. So when asking for prices, always clarify: tax included or not, and which rate is used.",
+            "vi": "Cùng một mặt hàng nhập từ các nước khác nhau, thuế suất có thể chênh rất nhiều vì có thuế MFN, thuế FTA và thuế thông thường. Muốn hưởng thuế FTA phải đáp ứng quy tắc xuất xứ và nộp giấy chứng nhận xuất xứ. Vì vậy khi hỏi giá nhất định phải hỏi rõ: đã gồm thuế chưa, tính theo thuế suất nào.",
+            "p": "Tóng yí gè shāng pǐn， cóng bù tóng guó jiā jìn kǒu， shì yòng de shuì lǜ kě néng chà hěn duō， yīn wèi yǒu zuì huì guó shuì lǜ、 zì mào xié dìng shuì lǜ hé pǔ tōng shuì lǜ。 Yào xiǎng shòu xié dìng shuì lǜ， bì xū fú hé yuán chǎn dì guī zé bìng tí jiāo yuán chǎn dì zhèng。 Suǒ yǐ xún jià shí yí dìng yào wèn qīng chǔ： hán shuì hái shì bù hán shuì， àn shén me shuì lǜ suàn。"
           }
         ],
         "quiz": [
@@ -954,6 +1546,31 @@
                 "zh": "直接抵扣工资",
                 "en": "deduct from salary",
                 "vi": "trừ vào lương"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "同样商品税率为什么不同？",
+              "en": "Why do rates differ for the same product?",
+              "vi": "Vì sao cùng mặt hàng lại khác thuế suất?"
+            },
+            "options": [
+              {
+                "zh": "原产地和适用协定不同",
+                "en": "different origin and agreements",
+                "vi": "xuất xứ và hiệp định áp dụng khác nhau"
+              },
+              {
+                "zh": "包装不同",
+                "en": "different packaging",
+                "vi": "đóng gói khác nhau"
+              },
+              {
+                "zh": "船公司不同",
+                "en": "different shipping lines",
+                "vi": "hãng tàu khác nhau"
               }
             ],
             "answer": 0
@@ -1060,6 +1677,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：要享受协定税率，必须提交___。",
+            "en": "Fill in: To get the FTA rate, a ___ must be submitted.",
+            "vi": "Điền từ: Muốn hưởng thuế FTA phải nộp ___."
+          },
+          "sentence": "要享受协定税率，必须提交___。",
+          "options": [
+            {
+              "zh": "原产地证",
+              "en": "certificate of origin",
+              "vi": "giấy chứng nhận xuất xứ"
+            },
+            {
+              "zh": "驾驶证",
+              "en": "driver license",
+              "vi": "bằng lái"
+            },
+            {
+              "zh": "名片",
+              "en": "business card",
+              "vi": "danh thiếp"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "关税",
+              "en": "duty",
+              "vi": "thuế quan",
+              "p": "Guān shuì"
+            },
+            {
+              "zh": "增值税",
+              "en": "VAT",
+              "vi": "thuế giá trị gia tăng",
+              "p": "Zēng zhí shuì"
+            },
+            {
+              "zh": "税率",
+              "en": "tax rate",
+              "vi": "thuế suất",
+              "p": "Shuì lǜ"
+            },
+            {
+              "zh": "退税",
+              "en": "tax refund",
+              "vi": "hoàn thuế",
+              "p": "Tuì shuì"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "报价时写清楚“含税/不含税”，否则很容易亏在税上。",
+          "en": "State “tax included / excluded” clearly in quotes, or tax can eat your margin.",
+          "vi": "Báo giá phải ghi rõ “gồm thuế / chưa gồm thuế”, nếu không rất dễ lỗ vì thuế."
+        },
+        {
+          "zh": "进口前先算综合税负（关税+增值税+消费税），别只看关税。",
+          "en": "Calculate total tax burden (duty + VAT + consumption tax) before importing; do not look only at duty.",
+          "vi": "Trước khi nhập tính tổng thuế (quan + VAT + tiêu thụ đặc biệt), đừng chỉ xem thuế quan."
         }
       ]
     },
@@ -1080,7 +1770,8 @@
           "vi": "kiểm tra",
           "ex": {
             "zh": "海关通知要查验。",
-            "en": "Customs notified us of an inspection."
+            "en": "Customs notified us of an inspection.",
+            "p": "Hǎi guān tōng zhī yào chá yàn。"
           },
           "p": "Chá yàn"
         },
@@ -1090,7 +1781,8 @@
           "vi": "thông quan",
           "ex": {
             "zh": "查验后可以放行。",
-            "en": "Release is possible after inspection."
+            "en": "Release is possible after inspection.",
+            "p": "Chá yàn hòu kě yǐ fàng xíng。"
           },
           "p": "Fàng xíng"
         },
@@ -1100,7 +1792,8 @@
           "vi": "lấy mẫu",
           "ex": {
             "zh": "海关抽样检查。",
-            "en": "Customs takes samples to check."
+            "en": "Customs takes samples to check.",
+            "p": "Hǎi guān chōu yàng jiǎn chá。"
           },
           "p": "Chōu yàng"
         },
@@ -1110,7 +1803,8 @@
           "vi": "mở thùng",
           "ex": {
             "zh": "请配合开箱检查。",
-            "en": "Please cooperate and open the cartons."
+            "en": "Please cooperate and open the cartons.",
+            "p": "Qǐng pèi hé kāi xiāng jiǎn chá。"
           },
           "p": "Kāi xiāng"
         },
@@ -1120,7 +1814,8 @@
           "vi": "chỉ định kiểm tra",
           "ex": {
             "zh": "这批货被布控了。",
-            "en": "This batch was marked for inspection."
+            "en": "This batch was marked for inspection.",
+            "p": "Zhè pī huò bèi bù kòng le。"
           },
           "p": "Bù kòng"
         },
@@ -1130,7 +1825,8 @@
           "vi": "rủi ro",
           "ex": {
             "zh": "风险高的货更容易被查。",
-            "en": "High-risk goods are more likely to be inspected."
+            "en": "High-risk goods are more likely to be inspected.",
+            "p": "Fēng xiǎn gāo de huò gèng róng yì bèi chá。"
           },
           "p": "Fēng xiǎn"
         },
@@ -1140,7 +1836,8 @@
           "vi": "nhận hàng",
           "ex": {
             "zh": "放行后可以提货。",
-            "en": "Goods can be picked up after release."
+            "en": "Goods can be picked up after release.",
+            "p": "Fàng xíng hòu kě yǐ tí huò。"
           },
           "p": "Tí huò"
         },
@@ -1150,9 +1847,76 @@
           "vi": "không khớp",
           "ex": {
             "zh": "货物和单据不符。",
-            "en": "The goods do not match the documents."
+            "en": "The goods do not match the documents.",
+            "p": "Huò wù hé dān jù bù fú。"
           },
           "p": "Bù fú"
+        },
+        {
+          "zh": "机检查验",
+          "en": "X-ray inspection",
+          "vi": "kiểm tra bằng máy",
+          "ex": {
+            "zh": "先过机检查验。",
+            "en": "First pass X-ray inspection.",
+            "p": "Xiān guò jī jiǎn chá yàn。"
+          },
+          "p": "Jī jiǎn chá yàn"
+        },
+        {
+          "zh": "人工查验",
+          "en": "manual inspection",
+          "vi": "kiểm tra thủ công",
+          "ex": {
+            "zh": "海关要人工查验。",
+            "en": "Customs wants a manual inspection.",
+            "p": "Hǎi guān yào rén gōng chá yàn。"
+          },
+          "p": "Rén gōng chá yàn"
+        },
+        {
+          "zh": "抽样送检",
+          "en": "send a sample for testing",
+          "vi": "gửi mẫu kiểm nghiệm",
+          "ex": {
+            "zh": "需要抽样送检。",
+            "en": "A sample must be sent for testing.",
+            "p": "Xū yào chōu yàng sòng jiǎn。"
+          },
+          "p": "Chōu yàng sòng jiǎn"
+        },
+        {
+          "zh": "查验通知",
+          "en": "inspection notice",
+          "vi": "thông báo kiểm tra",
+          "ex": {
+            "zh": "收到查验通知了。",
+            "en": "We received the inspection notice.",
+            "p": "Shōu dào chá yàn tōng zhī liǎo。"
+          },
+          "p": "Chá yàn tōng zhī"
+        },
+        {
+          "zh": "吊柜",
+          "en": "lift the container",
+          "vi": "nâng container",
+          "ex": {
+            "zh": "查验前要先吊柜。",
+            "en": "Lift the container before inspection.",
+            "p": "Chá yàn qián yào xiān diào guì。"
+          },
+          "p": "Diào guì"
+        },
+        {
+          "zh": "滞港费",
+          "en": "demurrage",
+          "vi": "phí lưu cảng",
+          "ex": {
+            "zh": "货压在港口会产生滞港费。",
+            "en": "Cargo sitting at port incurs demurrage.",
+            "p": "Huò yā zài gǎng kǒu huì chǎn shēng zhì gǎng fèi。"
+          },
+          "p": "Zhì gǎng fèi"
         }
       ],
       "patterns": [
@@ -1185,6 +1949,30 @@
           "en": "When can we pick up after inspection?",
           "vi": "Kiểm tra xong khi nào nhận hàng?",
           "p": "Chá yàn hòu shén me shí hòu néng tí huò？"
+        },
+        {
+          "zh": "海关布控了，要查验。",
+          "en": "Customs flagged it for inspection.",
+          "vi": "Hải quan chỉ định kiểm tra rồi.",
+          "p": "Hǎi guān bù kòng le， yào chá yàn。"
+        },
+        {
+          "zh": "需要开几个箱？",
+          "en": "How many cartons need to be opened?",
+          "vi": "Cần mở mấy thùng?",
+          "p": "Xū yào kāi jǐ gè xiāng？"
+        },
+        {
+          "zh": "查验费用谁来出？",
+          "en": "Who pays the inspection cost?",
+          "vi": "Chi phí kiểm tra ai trả?",
+          "p": "Chá yàn fèi yòng shuí lái chū？"
+        },
+        {
+          "zh": "查验完了多久放行？",
+          "en": "How long until release after inspection?",
+          "vi": "Kiểm tra xong bao lâu thì thông quan?",
+          "p": "Chá yàn wán le duō jiǔ fàng xíng？"
         }
       ],
       "dialogue": {
@@ -1235,6 +2023,34 @@
             "en": "OK, cooperate; talk promptly if any issue comes up.",
             "vi": "Vâng, phối hợp kiểm tra, có vấn đề trao đổi kịp thời.",
             "p": "Hǎo， pèi hé chá yàn， yǒu wèn tí jí shí gōu tōng。"
+          },
+          {
+            "who": "A",
+            "zh": "海关通知要人工查验。",
+            "en": "Customs notified a manual inspection.",
+            "vi": "Hải quan thông báo kiểm tra thủ công.",
+            "p": "Hǎi guān tōng zhī yào rén gōng chá yàn。"
+          },
+          {
+            "who": "B",
+            "zh": "要吊柜吗？",
+            "en": "Do we need to lift the container?",
+            "vi": "Có cần nâng container không?",
+            "p": "Yào diào guì ma？"
+          },
+          {
+            "who": "A",
+            "zh": "要的，先安排吊柜。",
+            "en": "Yes, arrange lifting first.",
+            "vi": "Cần, sắp xếp nâng trước.",
+            "p": "Yào de， xiān ān pái diào guì。"
+          },
+          {
+            "who": "B",
+            "zh": "查验费和时间要提前跟客户说。",
+            "en": "Tell the customer the cost and time in advance.",
+            "vi": "Phí và thời gian kiểm tra phải báo khách trước.",
+            "p": "Chá yàn fèi hé shí jiān yào tí qián gēn kè hù shuō。"
           }
         ]
       },
@@ -1256,6 +2072,12 @@
             "en": "Inspection mainly verifies that the goods match the documents. If documents are complete and you cooperate, inspection goes much more smoothly.",
             "vi": "Kiểm tra chủ yếu đối chiếu hàng với chứng từ. Bình thường chuẩn bị đủ chứng từ, phối hợp kiểm tra thì sẽ suôn sẻ hơn nhiều.",
             "p": "Chá yàn zhǔ yào shi hé duì huò wù hé dān jù shì fǒu yí zhì。 Píng shí bǎ dān jù zhǔn bèi qí quán， pèi hé jiǎn chá， chá yàn jiù huì shùn lì hěn duō。"
+          },
+          {
+            "zh": "查验会产生吊柜费、开箱费和人工费，还可能因为排队等上一天。为了少被查验，关键是申报准确、单据一致、货物与申报相符。被布控后，配合得越快，放行越快。",
+            "en": "Inspection brings lifting, opening and labor fees, and waiting in line may take a day. To be inspected less, declare accurately, keep documents consistent and make sure goods match the declaration. Once flagged, the faster you cooperate, the faster the release.",
+            "vi": "Kiểm tra phát sinh phí nâng container, phí mở thùng và phí nhân công, còn có thể xếp hàng đợi cả ngày. Muốn ít bị kiểm tra, điều then chốt là khai báo chính xác, chứng từ khớp nhau, hàng đúng như khai. Bị chỉ định rồi, phối hợp càng nhanh thì thông quan càng nhanh.",
+            "p": "Chá yàn huì chǎn shēng diào guì fèi、 kāi xiāng fèi hé rén gōng fèi， hái kě néng yīn wèi pái duì děng shàng yì tiān。 Wèi le shǎo bèi chá yàn， guān jiàn shì shēn bào zhǔn què、 dān jù yí zhì、 huò wù yǔ shēn bào xiāng fú。 Bèi bù kòng hòu， pèi hé dé yuè kuài， fàng xíng yuè kuài。"
           }
         ],
         "quiz": [
@@ -1305,6 +2127,31 @@
                 "zh": "当天到达的",
                 "en": "goods arriving today",
                 "vi": "hàng đến trong ngày"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "怎么减少被查验？",
+              "en": "How to reduce inspections?",
+              "vi": "Làm sao giảm bị kiểm tra?"
+            },
+            "options": [
+              {
+                "zh": "申报准确、单据一致、货证相符",
+                "en": "accurate declaration, consistent documents, goods matching",
+                "vi": "khai chính xác, chứng từ khớp, hàng khớp khai báo"
+              },
+              {
+                "zh": "多送礼物",
+                "en": "send gifts",
+                "vi": "tặng quà"
+              },
+              {
+                "zh": "晚上报关",
+                "en": "declare at night",
+                "vi": "khai ban đêm"
               }
             ],
             "answer": 0
@@ -1411,6 +2258,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：人工查验前要先___。",
+            "en": "Fill in: Before a manual inspection, the container must be ___.",
+            "vi": "Điền từ: Trước khi kiểm tra thủ công phải ___ container."
+          },
+          "sentence": "人工查验前要先___。",
+          "options": [
+            {
+              "zh": "吊柜",
+              "en": "lifted",
+              "vi": "nâng"
+            },
+            {
+              "zh": "清洗",
+              "en": "washed",
+              "vi": "rửa"
+            },
+            {
+              "zh": "装车",
+              "en": "loaded",
+              "vi": "lên xe"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "查验",
+              "en": "inspection",
+              "vi": "kiểm tra",
+              "p": "Chá yàn"
+            },
+            {
+              "zh": "放行",
+              "en": "release",
+              "vi": "thông quan",
+              "p": "Fàng xíng"
+            },
+            {
+              "zh": "抽样",
+              "en": "sampling",
+              "vi": "lấy mẫu",
+              "p": "Chōu yàng"
+            },
+            {
+              "zh": "提货",
+              "en": "pick up",
+              "vi": "nhận hàng",
+              "p": "Tí huò"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "查验时带齐单据：发票、装箱单、合同、授权书。",
+          "en": "Bring all documents to inspection: invoice, packing list, contract, authorization letter.",
+          "vi": "Khi kiểm tra mang đủ chứng từ: hóa đơn, phiếu đóng gói, hợp đồng, giấy ủy quyền."
+        },
+        {
+          "zh": "开箱后把货恢复原样，避免二次问题。",
+          "en": "Restore the goods after opening cartons to avoid further issues.",
+          "vi": "Mở thùng xong xếp lại như cũ để tránh rắc rối thêm."
         }
       ]
     },
@@ -1431,7 +2351,8 @@
           "vi": "xuất xứ",
           "ex": {
             "zh": "原产地是越南。",
-            "en": "The origin is Vietnam."
+            "en": "The origin is Vietnam.",
+            "p": "Yuán chǎn dì shì yuè nán。"
           },
           "p": "Yuán chǎn dì"
         },
@@ -1441,7 +2362,8 @@
           "vi": "giấy chứng nhận xuất xứ",
           "ex": {
             "zh": "要申请原产地证。",
-            "en": "We need to apply for a certificate of origin."
+            "en": "We need to apply for a certificate of origin.",
+            "p": "Yào shēn qǐng yuán chǎn dì zhèng。"
           },
           "p": "Yuán chǎn dì zhèng"
         },
@@ -1451,7 +2373,8 @@
           "vi": "hiệp định thương mại tự do",
           "ex": {
             "zh": "两国签了自贸协定。",
-            "en": "The two countries signed a free trade agreement."
+            "en": "The two countries signed a free trade agreement.",
+            "p": "Liǎng guó qiān le zì mào xié dìng。"
           },
           "p": "Zì mào xié dìng"
         },
@@ -1461,7 +2384,8 @@
           "vi": "thuế suất ưu đãi",
           "ex": {
             "zh": "符合条件可以享受优惠税率。",
-            "en": "If eligible, you can enjoy the preferential rate."
+            "en": "If eligible, you can enjoy the preferential rate.",
+            "p": "Fú hé tiáo jiàn kě yǐ xiǎng shòu yōu huì shuì lǜ。"
           },
           "p": "Yōu huì shuì lǜ"
         },
@@ -1471,7 +2395,8 @@
           "vi": "được sản xuất hoàn toàn",
           "ex": {
             "zh": "农产品属于完全获得。",
-            "en": "Farm products count as wholly obtained."
+            "en": "Farm products count as wholly obtained.",
+            "p": "Nóng chǎn pǐn shǔ yú wán quán huò dé。"
           },
           "p": "Wán quán huò dé"
         },
@@ -1481,7 +2406,8 @@
           "vi": "thay đổi cơ bản",
           "ex": {
             "zh": "加工后税号变了，算实质性改变。",
-            "en": "If the HS code changes after processing, it counts as substantial transformation."
+            "en": "If the HS code changes after processing, it counts as substantial transformation.",
+            "p": "Jiā gōng hòu shuì hào biàn le， suàn shí zhì xìng gǎi biàn。"
           },
           "p": "Shí zhì xìng gǎi biàn"
         },
@@ -1491,7 +2417,8 @@
           "vi": "giá trị khu vực",
           "ex": {
             "zh": "区域价值要达到一定比例。",
-            "en": "Regional value must reach a certain ratio."
+            "en": "Regional value must reach a certain ratio.",
+            "p": "Qū yù jià zhí yào dá dào yí dìng bǐ lì。"
           },
           "p": "Qū yù jià zhí"
         },
@@ -1501,9 +2428,76 @@
           "vi": "quy tắc vận chuyển trực tiếp",
           "ex": {
             "zh": "要符合直运规则。",
-            "en": "The direct transport rule must be met."
+            "en": "The direct transport rule must be met.",
+            "p": "Yào fú hé zhí yùn guī zé。"
           },
           "p": "Zhí yùn guī zé"
+        },
+        {
+          "zh": "区域价值成分",
+          "en": "regional value content",
+          "vi": "hàm lượng giá trị khu vực",
+          "ex": {
+            "zh": "区域价值成分要达标。",
+            "en": "The regional value content must meet the standard.",
+            "p": "Qū yù jià zhí chéng fèn yào dá biāo。"
+          },
+          "p": "Qū yù jià zhí chéng fèn"
+        },
+        {
+          "zh": "税则归类改变",
+          "en": "change in tariff classification",
+          "vi": "thay đổi mã số hàng hóa",
+          "ex": {
+            "zh": "加工后税则归类改变了。",
+            "en": "The tariff classification changed after processing.",
+            "p": "Jiā gōng hòu shuì zé guī lèi gǎi biàn le。"
+          },
+          "p": "Shuì zé guī lèi gǎi biàn"
+        },
+        {
+          "zh": "原产地声明",
+          "en": "origin declaration",
+          "vi": "tự chứng nhận xuất xứ",
+          "ex": {
+            "zh": "有些企业可以自己做原产地声明。",
+            "en": "Some companies can make an origin declaration themselves.",
+            "p": "Yǒu xiē qǐ yè kě yǐ zì jǐ zuò yuán chǎn dì shēng míng。"
+          },
+          "p": "Yuán chǎn dì shēng míng"
+        },
+        {
+          "zh": "累积规则",
+          "en": "accumulation rule",
+          "vi": "quy tắc cộng gộp",
+          "ex": {
+            "zh": "累积规则可以把成员国的原料算进去。",
+            "en": "The accumulation rule counts materials from member countries.",
+            "p": "Lěi jī guī zé kě yǐ bǎ chéng yuán guó de yuán liào suàn jìn qù。"
+          },
+          "p": "Lěi jī guī zé"
+        },
+        {
+          "zh": "核查",
+          "en": "verification",
+          "vi": "kiểm tra xác minh",
+          "ex": {
+            "zh": "海关可能会核查原产地。",
+            "en": "Customs may verify the origin.",
+            "p": "Hǎi guān kě néng huì hé chá yuán chǎn dì。"
+          },
+          "p": "Hé chá"
+        },
+        {
+          "zh": "背对背原产地证",
+          "en": "back-to-back certificate",
+          "vi": "giấy chứng nhận xuất xứ giáp lưng",
+          "ex": {
+            "zh": "中转时可以申请背对背原产地证。",
+            "en": "A back-to-back certificate can be applied for during transit.",
+            "p": "Zhōng zhuǎn shí kě yǐ shēn qǐng bèi duì bèi yuán chǎn dì zhèng。"
+          },
+          "p": "Bèi duì bèi yuán chǎn dì zhèng"
         }
       ],
       "patterns": [
@@ -1536,6 +2530,30 @@
           "en": "The HS code changed, so it counts as substantial transformation.",
           "vi": "Mã hàng thay đổi, coi như thay đổi cơ bản.",
           "p": "Zhè pī huò de shuì hào biàn le， suàn shí zhì xìng gǎi biàn。"
+        },
+        {
+          "zh": "区域价值成分要达到多少？",
+          "en": "What percentage must the regional value content reach?",
+          "vi": "Hàm lượng giá trị khu vực phải đạt bao nhiêu?",
+          "p": "Qū yù jià zhí chéng fèn yào dá dào duō shǎo？"
+        },
+        {
+          "zh": "税号改变了吗？",
+          "en": "Has the HS code changed?",
+          "vi": "Mã hàng đã thay đổi chưa?",
+          "p": "Shuì hào gǎi biàn le ma？"
+        },
+        {
+          "zh": "可以做原产地声明吗？",
+          "en": "Can we make an origin declaration?",
+          "vi": "Có thể tự chứng nhận xuất xứ không?",
+          "p": "Kě yǐ zuò yuán chǎn dì shēng míng ma？"
+        },
+        {
+          "zh": "海关会来核查吗？",
+          "en": "Will customs come to verify?",
+          "vi": "Hải quan có đến xác minh không?",
+          "p": "Hǎi guān huì lái hé chá ma？"
         }
       ],
       "dialogue": {
@@ -1586,6 +2604,34 @@
             "en": "Then apply for the certificate, and check whether the destination recognizes it.",
             "vi": "Vậy có thể xin giấy chứng nhận xuất xứ, rồi xem nước đến có công nhận không.",
             "p": "Nà kě yǐ shēn qǐng yuán chǎn dì zhèng， zài kàn mù dì guó shì fǒu rèn kě。"
+          },
+          {
+            "who": "A",
+            "zh": "客户能自己出原产地声明吗？",
+            "en": "Can the client issue an origin declaration?",
+            "vi": "Khách tự khai xuất xứ được không?",
+            "p": "Kè hù néng zì jǐ chū yuán chǎn dì shēng míng ma？"
+          },
+          {
+            "who": "B",
+            "zh": "要看他有没有资质。",
+            "en": "Depends on whether they are qualified.",
+            "vi": "Tùy bên đó có đủ tư cách không.",
+            "p": "Yào kàn tā yǒu méi yǒu zī zhì。"
+          },
+          {
+            "who": "A",
+            "zh": "我们的产品用了进口原料。",
+            "en": "Our product uses imported materials.",
+            "vi": "Sản phẩm của chúng tôi dùng nguyên liệu nhập.",
+            "p": "Wǒ men de chǎn pǐn yòng le jìn kǒu yuán liào。"
+          },
+          {
+            "who": "B",
+            "zh": "要算区域价值成分有没有达标。",
+            "en": "Check whether the regional value content is met.",
+            "vi": "Cần tính hàm lượng giá trị khu vực có đạt không.",
+            "p": "Yào suàn qū yù jià zhí chéng fèn yǒu méi yǒu dá biāo。"
           }
         ]
       },
@@ -1607,6 +2653,12 @@
             "en": "Three common criteria: wholly obtained, substantial transformation, and regional value content. There is also the direct transport rule: goods must be shipped directly and cannot detour through unrelated countries.",
             "vi": "Ba tiêu chuẩn phổ biến: được sản xuất hoàn toàn, thay đổi cơ bản và hàm lượng giá trị khu vực. Ngoài ra còn quy tắc vận chuyển trực tiếp: hàng phải đi thẳng, không được vòng qua nước không liên quan.",
             "p": "Cháng jiàn biāo zhǔn yǒu sān zhǒng： wán quán huò dé、 shí zhì xìng gǎi biàn hé qū yù jià zhí chéng fèn。 Lìng wài hái yǒu zhí yùn guī zé： huò wù yào zhí jiē yùn shū， bù néng rào lù jīng guò bù xiāng guān de guó jiā。"
+          },
+          {
+            "zh": "有人觉得原产地证就是一张纸，填好盖章就行。其实海关会核查：原料从哪里来、加工到了什么程度、价值成分够不够。如果达不到标准，不能享受优惠税率，还可能被追税。所以申请前把原料清单和加工流程整理好。",
+            "en": "Some think a certificate of origin is just a paper to fill and stamp. In fact customs verifies: where materials come from, how much processing was done, and whether the value content is enough. If standards are not met, the preferential rate is denied and back taxes may follow. So prepare the material list and processing flow before applying.",
+            "vi": "Có người nghĩ giấy chứng nhận xuất xứ chỉ là tờ giấy điền rồi đóng dấu. Thực ra hải quan sẽ xác minh: nguyên liệu từ đâu, gia công đến mức nào, hàm lượng giá trị có đủ không. Không đạt tiêu chuẩn thì không được hưởng thuế ưu đãi, còn có thể bị truy thu. Vì vậy trước khi xin hãy chuẩn bị danh mục nguyên liệu và quy trình gia công.",
+            "p": "Yǒu rén jué dé yuán chǎn dì zhèng jiù shì yì zhāng zhǐ， tián hǎo gài zhāng jiù xíng。 Qí shí hǎi guān huì hé chá： yuán liào cóng nǎ lǐ lái、 jiā gōng dào le shén me chéng dù、 jià zhí chéng fēn gòu bu gòu。 Rú guǒ dá bú dào biāo zhǔn， bù néng xiǎng shòu yōu huì shuì lǜ， hái kě néng bèi zhuī shuì。 Suǒ yǐ shēn qǐng qián bǎ yuán liào qīng dān hé jiā gōng liú chéng zhěng lǐ hǎo。"
           }
         ],
         "quiz": [
@@ -1656,6 +2708,31 @@
                 "zh": "必须当天到达",
                 "en": "must arrive same day",
                 "vi": "phải đến trong ngày"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "原产地证为什么不能随便开？",
+              "en": "Why can a certificate of origin not be issued casually?",
+              "vi": "Vì sao không thể cấp giấy chứng nhận xuất xứ tùy tiện?"
+            },
+            "options": [
+              {
+                "zh": "海关会核查，不达标要追税",
+                "en": "customs verifies, and back taxes follow if not met",
+                "vi": "hải quan xác minh, không đạt sẽ bị truy thu"
+              },
+              {
+                "zh": "纸张太贵",
+                "en": "paper is too expensive",
+                "vi": "giấy quá đắt"
+              },
+              {
+                "zh": "没人愿意盖章",
+                "en": "nobody wants to stamp",
+                "vi": "không ai chịu đóng dấu"
               }
             ],
             "answer": 0
@@ -1762,6 +2839,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：申请前要算___有没有达标。",
+            "en": "Fill in: Before applying, check whether the ___ meets the standard.",
+            "vi": "Điền từ: Trước khi xin tính xem ___ có đạt không."
+          },
+          "sentence": "申请前要算___有没有达标。",
+          "options": [
+            {
+              "zh": "区域价值成分",
+              "en": "regional value content",
+              "vi": "hàm lượng giá trị khu vực"
+            },
+            {
+              "zh": "运费",
+              "en": "freight",
+              "vi": "cước vận chuyển"
+            },
+            {
+              "zh": "保险费",
+              "en": "insurance",
+              "vi": "phí bảo hiểm"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "原产地",
+              "en": "origin",
+              "vi": "xuất xứ",
+              "p": "Yuán chǎn dì"
+            },
+            {
+              "zh": "原产地证",
+              "en": "certificate of origin",
+              "vi": "giấy chứng nhận xuất xứ",
+              "p": "Yuán chǎn dì zhèng"
+            },
+            {
+              "zh": "自贸协定",
+              "en": "free trade agreement",
+              "vi": "hiệp định thương mại tự do",
+              "p": "Zì mào xié dìng"
+            },
+            {
+              "zh": "优惠税率",
+              "en": "preferential rate",
+              "vi": "thuế suất ưu đãi",
+              "p": "Yōu huì shuì lǜ"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "保留原料采购发票和加工记录，核查时用得上。",
+          "en": "Keep material purchase invoices and processing records; they are needed in verification.",
+          "vi": "Giữ hóa đơn mua nguyên liệu và hồ sơ gia công, khi xác minh sẽ cần."
+        },
+        {
+          "zh": "不同协定规则不同，同一批货走不同协定结果可能不一样。",
+          "en": "Different agreements have different rules; the same batch may qualify differently.",
+          "vi": "Hiệp định khác nhau có quy tắc khác nhau, cùng lô hàng đi hiệp định khác kết quả có thể khác."
         }
       ]
     },
@@ -1782,7 +2932,8 @@
           "vi": "tuân thủ",
           "ex": {
             "zh": "合规是企业的底线。",
-            "en": "Compliance is the bottom line for a company."
+            "en": "Compliance is the bottom line for a company.",
+            "p": "Hé guī shì qǐ yè de dǐ xiàn。"
           },
           "p": "Hé guī"
         },
@@ -1792,7 +2943,8 @@
           "vi": "kiểm soát rủi ro",
           "ex": {
             "zh": "要做好风险控制。",
-            "en": "Good risk control is needed."
+            "en": "Good risk control is needed.",
+            "p": "Yào zuò hǎo fēng xiǎn kòng zhì。"
           },
           "p": "Fēng xiǎn kòng zhì"
         },
@@ -1802,7 +2954,8 @@
           "vi": "buôn lậu",
           "ex": {
             "zh": "走私是违法行为。",
-            "en": "Smuggling is illegal."
+            "en": "Smuggling is illegal.",
+            "p": "Zǒu sī shì wéi fǎ xíng wéi。"
           },
           "p": "Zǒu sī"
         },
@@ -1812,7 +2965,8 @@
           "vi": "khai báo giấu",
           "ex": {
             "zh": "瞒报会被处罚。",
-            "en": "False declaration leads to penalties."
+            "en": "False declaration leads to penalties.",
+            "p": "Mán bào huì bèi chǔ fá。"
           },
           "p": "Mán bào"
         },
@@ -1822,7 +2976,8 @@
           "vi": "giấy phép",
           "ex": {
             "zh": "这个产品要许可证。",
-            "en": "This product needs a license."
+            "en": "This product needs a license.",
+            "p": "Zhè ge chǎn pǐn yào xǔ kě zhèng。"
           },
           "p": "Xǔ kě zhèng"
         },
@@ -1832,7 +2987,8 @@
           "vi": "kiểm dịch",
           "ex": {
             "zh": "食品需要检疫。",
-            "en": "Food needs quarantine."
+            "en": "Food needs quarantine.",
+            "p": "Shí pǐn xū yào jiǎn yì。"
           },
           "p": "Jiǎn yì"
         },
@@ -1842,7 +2998,8 @@
           "vi": "xâm phạm quyền",
           "ex": {
             "zh": "侵权货物会被扣。",
-            "en": "Infringing goods will be detained."
+            "en": "Infringing goods will be detained.",
+            "p": "Qīn quán huò wù huì bèi kòu。"
           },
           "p": "Qīn quán"
         },
@@ -1852,9 +3009,76 @@
           "vi": "hồ sơ",
           "ex": {
             "zh": "报关记录要保存。",
-            "en": "Customs records must be kept."
+            "en": "Customs records must be kept.",
+            "p": "Bào guān jì lù yào bǎo cún。"
           },
           "p": "Jì lù"
+        },
+        {
+          "zh": "知识产权",
+          "en": "intellectual property",
+          "vi": "quyền sở hữu trí tuệ",
+          "ex": {
+            "zh": "海关会查知识产权。",
+            "en": "Customs checks intellectual property.",
+            "p": "Hǎi guān huì chá zhī shi chǎn quán。"
+          },
+          "p": "Zhī shi chǎn quán"
+        },
+        {
+          "zh": "侵权货物",
+          "en": "infringing goods",
+          "vi": "hàng xâm phạm quyền",
+          "ex": {
+            "zh": "侵权货物会被扣留。",
+            "en": "Infringing goods are detained.",
+            "p": "Qīn quán huò wù huì bèi kòu liú。"
+          },
+          "p": "Qīn quán huò wù"
+        },
+        {
+          "zh": "授权书",
+          "en": "authorization letter",
+          "vi": "giấy ủy quyền",
+          "ex": {
+            "zh": "品牌货要带授权书。",
+            "en": "Branded goods need an authorization letter.",
+            "p": "Pǐn pái huò yào dài shòu quán shū。"
+          },
+          "p": "Shòu quán shū"
+        },
+        {
+          "zh": "企业信用",
+          "en": "enterprise credit",
+          "vi": "tín nhiệm doanh nghiệp",
+          "ex": {
+            "zh": "企业信用好，通关更快。",
+            "en": "Good credit means faster clearance.",
+            "p": "Qǐ yè xìn yòng hǎo， tōng guān gèng kuài。"
+          },
+          "p": "Qǐ yè xìn yòng"
+        },
+        {
+          "zh": "报关差错",
+          "en": "declaration error",
+          "vi": "lỗi khai báo",
+          "ex": {
+            "zh": "经常差错会被重点监控。",
+            "en": "Frequent errors lead to close monitoring.",
+            "p": "Jīng cháng chā cuò huì bèi zhòng diǎn jiān kòng。"
+          },
+          "p": "Bào guān chā cuò"
+        },
+        {
+          "zh": "处罚",
+          "en": "penalty",
+          "vi": "xử phạt",
+          "ex": {
+            "zh": "申报不实会被处罚。",
+            "en": "False declaration leads to penalties.",
+            "p": "Shēn bào bù shí huì bèi chǔ fá。"
+          },
+          "p": "Chǔ fá"
         }
       ],
       "patterns": [
@@ -1887,6 +3111,30 @@
           "en": "Misdeclaration is punished if found.",
           "vi": "Bị phát hiện khai báo không đúng sẽ bị xử phạt.",
           "p": "Bèi chá dào shēn bào bù shí yào chǔ fá。"
+        },
+        {
+          "zh": "这批货有没有侵权风险？",
+          "en": "Is there any infringement risk in this batch?",
+          "vi": "Lô này có rủi ro xâm phạm quyền không?",
+          "p": "Zhè pī huò yǒu méi yǒu qīn quán fēng xiǎn？"
+        },
+        {
+          "zh": "品牌授权书有吗？",
+          "en": "Do you have the brand authorization letter?",
+          "vi": "Có giấy ủy quyền thương hiệu không?",
+          "p": "Pǐn pái shòu quán shū yǒu ma？"
+        },
+        {
+          "zh": "AEO 认证有什么好处？",
+          "en": "What are the benefits of AEO certification?",
+          "vi": "Chứng nhận AEO có lợi gì?",
+          "p": "A E O rèn zhèng yǒu shén me hǎo chù？"
+        },
+        {
+          "zh": "报关差错了会怎么样？",
+          "en": "What happens if there is a declaration error?",
+          "vi": "Lỗi khai báo thì sao?",
+          "p": "Bào guān chā cuò le huì zěn me yàng？"
         }
       ],
       "dialogue": {
@@ -1937,6 +3185,34 @@
             "en": "Never misdeclare; it is serious if caught.",
             "vi": "Đừng bao giờ khai giấu, bị bắt rất phiền.",
             "p": "Qiān wàn bié mán bào， bèi chá hěn má fán。"
+          },
+          {
+            "who": "A",
+            "zh": "这批货是知名品牌，有授权吗？",
+            "en": "This is a well-known brand; do you have authorization?",
+            "vi": "Lô này hàng thương hiệu nổi tiếng, có ủy quyền không?",
+            "p": "Zhè pī huò shì zhī míng pǐn pái， yǒu shòu quán ma？"
+          },
+          {
+            "who": "B",
+            "zh": "有，授权书在这里。",
+            "en": "Yes, here is the authorization letter.",
+            "vi": "Có, giấy ủy quyền đây.",
+            "p": "Yǒu， shòu quán shū zài zhè lǐ。"
+          },
+          {
+            "who": "A",
+            "zh": "侵权货会被扣吗？",
+            "en": "Will infringing goods be detained?",
+            "vi": "Hàng xâm phạm quyền có bị giữ không?",
+            "p": "Qīn quán huò huì bèi kòu ma？"
+          },
+          {
+            "who": "B",
+            "zh": "会，还可能罚款甚至销毁。",
+            "en": "Yes, plus fines or even destruction.",
+            "vi": "Có, còn có thể bị phạt hoặc tiêu hủy.",
+            "p": "Huì， hái kě néng fá kuǎn shèn zhì xiāo huǐ。"
           }
         ]
       },
@@ -1958,6 +3234,12 @@
             "en": "Goods requiring licenses or quarantine must be handled in advance. Companies must also keep documents and records for later checks. Good compliance makes clearance smooth.",
             "vi": "Hàng cần giấy phép hoặc kiểm dịch phải làm trước. Doanh nghiệp còn phải lưu chứng từ và hồ sơ để phục vụ kiểm tra sau. Tuân thủ tốt thì thông quan mới suôn sẻ.",
             "p": "Xū yào xǔ kě zhèng huò zhě jiǎn yì de huò wù， yào tí qián bàn lǐ。 Qǐ yè hái yào bǎo cún hǎo dān zhèng hé jì lù， yǐ bèi hòu xù hé chá。 Hé guī zuò dé hǎo， tōng guān cái shùn chàng。"
+          },
+          {
+            "zh": "海关现在按“信用”管理企业。记录好、申报规范的企业会被认定为认证企业，查验率更低、通关更快；经常申报差错的企业会被重点监控。所以合规不只是“别违法”，也是竞争力。",
+            "en": "Customs now manages companies by credit. Companies with good records and standard declarations are certified, enjoying lower inspection rates and faster clearance; frequent errors bring close monitoring. So compliance is not just about avoiding trouble; it is competitiveness.",
+            "vi": "Hải quan hiện quản lý doanh nghiệp theo “tín nhiệm”. Doanh nghiệp hồ sơ tốt, khai báo chuẩn sẽ được công nhận, tỷ lệ kiểm tra thấp hơn, thông quan nhanh hơn; hay khai sai sẽ bị giám sát trọng điểm. Vì vậy tuân thủ không chỉ là “đừng vi phạm”, mà còn là năng lực cạnh tranh.",
+            "p": "Hǎi guān xiàn zài àn “Xìn yòng”guǎn lǐ qǐ yè。 Jì lù hǎo、 shēn bào guī fàn de qǐ yè huì bèi rèn dìng wèi rèn zhèng qǐ yè， chá yàn lǜ gèng dī、 tōng guān gèng kuài； Jīng cháng shēn bào chā cuò de qǐ yè huì bèi zhòng diǎn jiān kòng。 Suǒ yǐ hé guī bù zhǐ shì “Bié wéi fǎ”， yě shì jìng zhēng lì。"
           }
         ],
         "quiz": [
@@ -2007,6 +3289,31 @@
                 "zh": "更快通关",
                 "en": "faster clearance",
                 "vi": "thông quan nhanh hơn"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "合规对通关有什么影响？",
+              "en": "How does compliance affect clearance?",
+              "vi": "Tuân thủ ảnh hưởng thế nào đến thông quan?"
+            },
+            "options": [
+              {
+                "zh": "信用好则查验少、通关快",
+                "en": "good credit means fewer inspections and faster clearance",
+                "vi": "tín nhiệm tốt thì ít kiểm tra, thông quan nhanh"
+              },
+              {
+                "zh": "没有影响",
+                "en": "no effect",
+                "vi": "không ảnh hưởng"
+              },
+              {
+                "zh": "合规反而更慢",
+                "en": "compliance slows things down",
+                "vi": "tuân thủ lại chậm hơn"
               }
             ],
             "answer": 0
@@ -2113,6 +3420,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：品牌货要准备___。",
+            "en": "Fill in: Branded goods need an ___.",
+            "vi": "Điền từ: Hàng thương hiệu cần ___."
+          },
+          "sentence": "品牌货要准备___。",
+          "options": [
+            {
+              "zh": "授权书",
+              "en": "authorization letter",
+              "vi": "giấy ủy quyền"
+            },
+            {
+              "zh": "名片",
+              "en": "business card",
+              "vi": "danh thiếp"
+            },
+            {
+              "zh": "菜单",
+              "en": "menu",
+              "vi": "thực đơn"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "合规",
+              "en": "compliance",
+              "vi": "tuân thủ",
+              "p": "Hé guī"
+            },
+            {
+              "zh": "许可证",
+              "en": "license",
+              "vi": "giấy phép",
+              "p": "Xǔ kě zhèng"
+            },
+            {
+              "zh": "检疫",
+              "en": "quarantine",
+              "vi": "kiểm dịch",
+              "p": "Jiǎn yì"
+            },
+            {
+              "zh": "处罚",
+              "en": "penalty",
+              "vi": "xử phạt",
+              "p": "Chǔ fá"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "品牌货、仿品、带 logo 的包装，一定要确认授权。",
+          "en": "For branded goods, replicas or logo packaging, always confirm authorization.",
+          "vi": "Hàng thương hiệu, hàng nhái, bao bì có logo nhất định phải xác nhận ủy quyền."
+        },
+        {
+          "zh": "及时关注海关政策变化，别用旧经验报新货。",
+          "en": "Follow customs policy changes; do not apply old habits to new goods.",
+          "vi": "Kịp thời theo dõi thay đổi chính sách hải quan, đừng dùng kinh nghiệm cũ khai hàng mới."
         }
       ]
     }

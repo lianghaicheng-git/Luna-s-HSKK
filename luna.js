@@ -1,6 +1,6 @@
-/* Luna · 行业语言学习（物流 / 海关 / 采购）
+/* Luna · 行业语言学习（物流 / 海关 / 采购）· 加厚版
    依赖 window.LUNA_INDUSTRIES；暴露 window.LUNA_APP.render
-   特点：密码门、行业→单元→5步、中英并重+拼音/越语可切、小测判分、进度本地存 */
+   密码门 · 3 行业 × 6 单元 × 5 步 · 中英并重+拼音/越语可切 · 小测(选择/填空/配对) · 贴士 · 速查词表 · 进度 */
 (function () {
   'use strict';
 
@@ -16,7 +16,10 @@
     { k: 'quiz', zh: '小测', en: 'Quiz' }
   ];
 
-  var state = { view: 'gate', indId: null, unitId: null, step: 'vocab', ans: {}, rans: {} };
+  var state = {
+    view: 'gate', indId: null, unitId: null, step: 'vocab',
+    ans: {}, rans: {}, mSel: null, mOrder: {}, matched: {}, mErr: null, gq: ''
+  };
   var disp = { py: true, vi: true };
   var rootEl = null, bound = false;
 
@@ -49,14 +52,8 @@
     (ind.units || []).forEach(function (u) { if (unitDoneCount(u.id) === 5) n++; });
     return n;
   }
-  function totalDone() {
-    var n = 0;
-    inds().forEach(function (ind) { n += indDoneCount(ind); });
-    return n;
-  }
-  function totalUnits() {
-    var n = 0; inds().forEach(function (ind) { n += (ind.units || []).length; }); return n;
-  }
+  function totalDone() { var n = 0; inds().forEach(function (ind) { n += indDoneCount(ind); }); return n; }
+  function totalUnits() { var n = 0; inds().forEach(function (ind) { n += (ind.units || []).length; }); return n; }
   function unlocked() { try { return sessionStorage.getItem(K_PASS) === '1'; } catch (e) { return false; } }
   function saveDisp() { try { localStorage.setItem(K_DISP, JSON.stringify(disp)); } catch (e) {} }
   function loadDisp() {
@@ -88,7 +85,6 @@
     } catch (e) {}
   }
   function sayBtn(text, lang) {
-    var t = String(text || '').replace(/"/g, '&quot;');
     return '<button type="button" class="luna-say" data-luna="say" data-lang="' + (lang === 'en' ? 'en' : 'zh') + '" data-text="' + esc(text) + '" title="' + (lang === 'en' ? 'Listen in English' : '朗读中文') + '">▶</button>';
   }
 
@@ -152,12 +148,49 @@
       '<button type="button" class="luna-back" data-luna="back-home">← 返回</button>' +
       '<div class="luna-head-mid"><div class="luna-title">' + esc(ind.zh) + ' · ' + esc(ind.en) + '</div>' +
       '<div class="luna-sub">' + esc(ind.tagline && ind.tagline.zh || '') + '</div></div>' +
+      '<button type="button" class="luna-btn" data-luna="glossary">术语速查</button>' +
       toolsHtml() + '</div>' +
       '<div class="luna-units">' + cards + '</div>';
   }
 
-  /* ---------- 题目 ---------- */
-  function questionHtml(q, qi, kind) {
+  /* ---------- 速查词表 ---------- */
+  function glossList(ind) {
+    var seen = {}, list = [];
+    (ind.units || []).forEach(function (u) {
+      (u.vocab || []).forEach(function (v) {
+        if (v.zh && !seen[v.zh]) { seen[v.zh] = 1; list.push(v); }
+      });
+    });
+    return list;
+  }
+  function glossaryRows(list, q) {
+    q = String(q || '').trim().toLowerCase();
+    var rows = list.filter(function (v) {
+      return !q || [v.zh, v.p, v.en, v.vi].some(function (s) { return String(s || '').toLowerCase().indexOf(q) >= 0; });
+    });
+    if (!rows.length) return '<div class="luna-empty">没有找到匹配的术语</div>';
+    return rows.map(function (v) {
+      return '<div class="luna-gitem">' +
+        '<div class="luna-zh-row"><b class="luna-zh">' + esc(v.zh) + '</b>' + sayBtn(v.zh, 'zh') + '</div>' +
+        (v.p ? '<div class="luna-py">' + esc(v.p) + '</div>' : '') +
+        '<div class="luna-en">' + esc(v.en) + ' ' + sayBtn(v.en, 'en') + '</div>' +
+        (v.vi ? '<div class="luna-vi">' + esc(v.vi) + '</div>' : '') +
+        '</div>';
+    }).join('');
+  }
+  function glossaryHtml(ind) {
+    var list = glossList(ind);
+    return '<div class="luna-head">' +
+      '<button type="button" class="luna-back" data-luna="back-industry">← ' + esc(ind.zh) + '</button>' +
+      '<div class="luna-head-mid"><div class="luna-title">术语速查 · ' + esc(ind.zh) + '</div>' +
+      '<div class="luna-sub">共 ' + list.length + ' 个术语，可搜中文 / 英文 / 越南语</div></div>' +
+      toolsHtml() + '</div>' +
+      '<input type="search" id="luna-gsearch" class="luna-gsearch" placeholder="搜索：仓库 / warehouse / kho" value="' + esc(state.gq) + '">' +
+      '<div id="luna-glist" class="luna-glist">' + glossaryRows(list, state.gq) + '</div>';
+  }
+
+  /* ---------- 题目：选择 / 填空 / 配对 ---------- */
+  function choiceHtml(q, qi, kind) {
     var store = kind === 'rans' ? state.rans : state.ans;
     var chosen = store[qi];
     var answered = chosen !== undefined;
@@ -185,6 +218,82 @@
       '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
       '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
       '<div class="luna-opts">' + opts + '</div>' + fb + '</div>';
+  }
+
+  function fillHtml(q, qi, kind) {
+    var store = kind === 'rans' ? state.rans : state.ans;
+    var chosen = store[qi];
+    var answered = chosen !== undefined;
+    var sent = esc(q.sentence || '').replace(/_{2,}/g, '<span class="luna-blank">___</span>');
+    var opts = q.options.map(function (o, oi) {
+      var cls = 'luna-opt';
+      if (answered) {
+        if (oi === q.answer) cls += ' ok';
+        if (oi === chosen && oi !== q.answer) cls += ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-luna="' + (kind === 'rans' ? 'ropt' : 'opt') + '" data-qi="' + qi + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="luna-opt-zh">' + esc(o.zh) + '</span>' +
+        '<span class="luna-opt-en">' + esc(o.en) + '</span>' +
+        '<span class="luna-opt-vi luna-vi">' + esc(o.vi || '') + '</span>' +
+        '</button>';
+    }).join('');
+    var fb = '';
+    if (answered) {
+      fb = '<div class="luna-fb ' + (chosen === q.answer ? 'ok' : 'bad') + '">' +
+        (chosen === q.answer ? '答对了' : '不对，正确答案：' + esc(q.options[q.answer].zh) + ' / ' + esc(q.options[q.answer].en)) +
+        '</div>';
+    }
+    return '<div class="luna-q luna-q-fill">' +
+      '<div class="luna-q-title"><span class="luna-q-no">' + (qi + 1) + '</span>' +
+      '<span class="luna-zh">' + esc(q.q.zh) + '</span><span class="luna-badge">填空</span></div>' +
+      '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
+      '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
+      '<div class="luna-fill-sent">' + sent + '</div>' +
+      '<div class="luna-opts">' + opts + '</div>' + fb + '</div>';
+  }
+
+  function shuffleIdx(n) {
+    var a = [], i, k, j, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (k = n - 1; k > 0; k--) { j = Math.floor(Math.random() * (k + 1)); t = a[k]; a[k] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function matchHtml(q, qi) {
+    var pairs = q.pairs || [];
+    var order = state.mOrder[qi];
+    if (!order) { order = shuffleIdx(pairs.length); state.mOrder[qi] = order; }
+    var matched = state.matched[qi] || [];
+    var done = matched.length === pairs.length;
+    var sel = state.mSel && state.mSel.qi === qi ? state.mSel.i : null;
+    var left = pairs.map(function (p, i) {
+      var cls = 'luna-mbtn luna-ml' + (matched.indexOf(i) >= 0 ? ' ok' : '') + (sel === i ? ' sel' : '');
+      return '<button type="button" class="' + cls + '" data-luna="matchL" data-qi="' + qi + '" data-i="' + i + '"' + (matched.indexOf(i) >= 0 ? ' disabled' : '') + '>' +
+        '<span class="luna-opt-zh">' + esc(p.zh) + '</span>' +
+        (p.p ? '<span class="luna-opt-py">' + esc(p.p) + '</span>' : '') +
+        '</button>';
+    }).join('');
+    var right = order.map(function (pi, j) {
+      var p = pairs[pi];
+      var cls = 'luna-mbtn luna-mr' + (matched.indexOf(pi) >= 0 ? ' ok' : '');
+      return '<button type="button" class="' + cls + '" data-luna="matchR" data-qi="' + qi + '" data-j="' + j + '"' + (matched.indexOf(pi) >= 0 ? ' disabled' : '') + '>' +
+        '<span class="luna-opt-en">' + esc(p.en) + '</span></button>';
+    }).join('');
+    var err = state.mErr && state.mErr.qi === qi ? '<div class="luna-fb bad">配对错误，再试一次</div>' : '';
+    var tip = done ? '<div class="luna-fb ok">配对完成 ✓</div>' : '';
+    return '<div class="luna-q luna-q-match">' +
+      '<div class="luna-q-title"><span class="luna-q-no">' + (qi + 1) + '</span>' +
+      '<span class="luna-zh">' + esc(q.q.zh) + '</span><span class="luna-badge">配对</span></div>' +
+      '<div class="luna-q-en luna-en">' + esc(q.q.en) + '</div>' +
+      '<div class="luna-q-vi luna-vi">' + esc(q.q.vi || '') + '</div>' +
+      '<div class="luna-match"><div class="luna-mcol">' + left + '</div><div class="luna-mcol">' + right + '</div></div>' +
+      tip + err + '</div>';
+  }
+
+  function questionHtml(q, qi, kind) {
+    if (q.type === 'fill') return fillHtml(q, qi, kind);
+    if (q.type === 'match') return matchHtml(q, qi, kind);
+    return choiceHtml(q, qi, kind);
   }
 
   /* ---------- 五步内容 ---------- */
@@ -262,7 +371,10 @@
     var qs = u.quiz || [];
     var answered = 0, correct = 0;
     qs.forEach(function (q, qi) {
-      if (state.ans[qi] !== undefined) { answered++; if (state.ans[qi] === q.answer) correct++; }
+      if (state.ans[qi] !== undefined) {
+        answered++;
+        if (q.type === 'match' || state.ans[qi] === q.answer) correct++;
+      }
     });
     var head = '';
     if (answered === qs.length) {
@@ -271,6 +383,18 @@
         ' <button type="button" class="luna-btn" data-luna="quiz-reset">重新做</button></div>';
     }
     return head + qs.map(function (q, qi) { return questionHtml(q, qi, 'ans'); }).join('');
+  }
+
+  function tipsHtml(u) {
+    if (!u.tips || !u.tips.length) return '';
+    return '<details class="luna-tips"><summary>行业贴士 · Tips · Mẹo（' + u.tips.length + '）</summary>' +
+      u.tips.map(function (t) {
+        return '<div class="luna-tip">' +
+          '<div class="luna-zh-row"><span class="luna-zh">' + esc(t.zh) + '</span>' + sayBtn(t.zh, 'zh') + '</div>' +
+          (t.en ? '<div class="luna-en">' + esc(t.en) + '</div>' : '') +
+          (t.vi ? '<div class="luna-vi">' + esc(t.vi) + '</div>' : '') +
+          '</div>';
+      }).join('') + '</details>';
   }
 
   /* ---------- 单元内页 ---------- */
@@ -296,12 +420,19 @@
       '<div class="luna-sub">' + esc(u.en) + ' · <span lang="vi">' + esc(u.vi) + '</span></div></div>' +
       toolsHtml() + '</div>' +
       (u.intro ? '<div class="luna-intro"><span class="luna-zh">' + esc(u.intro.zh) + '</span><span class="luna-en">' + esc(u.intro.en) + '</span><span class="luna-vi">' + esc(u.intro.vi) + '</span></div>' : '') +
+      tipsHtml(u) +
       '<div class="luna-steps">' + tabs + '</div>' +
       '<div class="luna-body">' + body + '</div>' +
       '<div class="luna-foot">' +
         '<button type="button" class="luna-btn' + (done ? ' done' : ' primary') + '" data-luna="done-step">' + (done ? '✓ 这一步已学完' : '学完这一步 ✓') + '</button>' +
         '<button type="button" class="luna-btn" data-luna="next-step">下一步 →</button>' +
       '</div>';
+  }
+
+  /* ---------- 状态重置 ---------- */
+  function resetQuiz() {
+    state.ans = {}; state.matched = {}; state.mOrder = {};
+    state.mSel = null; state.mErr = null; state.rans = {};
   }
 
   /* ---------- 渲染 ---------- */
@@ -316,6 +447,9 @@
     else if (state.view === 'industry') {
       var ind = findInd(state.indId);
       html = ind ? industryHtml(ind) : homeHtml();
+    } else if (state.view === 'glossary') {
+      var ind2 = findInd(state.indId);
+      html = ind2 ? glossaryHtml(ind2) : homeHtml();
     } else if (state.view === 'unit') {
       var hit = findUnit(state.unitId);
       html = hit ? unitHtml(hit) : homeHtml();
@@ -352,26 +486,31 @@
     }
     if (act === 'lock') {
       try { sessionStorage.removeItem(K_PASS); } catch (e) {}
-      state.view = 'gate'; state.ans = {}; state.rans = {};
+      state.view = 'gate'; resetQuiz();
       render(); return;
     }
     if (act === 'industry') {
-      state.indId = b.getAttribute('data-id'); state.view = 'industry'; render(); return;
+      state.indId = b.getAttribute('data-id'); state.view = 'industry'; state.gq = ''; render(); return;
     }
     if (act === 'unit') {
       state.unitId = b.getAttribute('data-id'); state.step = 'vocab';
-      state.ans = {}; state.rans = {}; state.view = 'unit'; render(); return;
+      resetQuiz(); state.view = 'unit'; render(); return;
     }
-    if (act === 'back-home') { state.view = 'home'; state.ans = {}; state.rans = {}; render(); return; }
+    if (act === 'back-home') { state.view = 'home'; resetQuiz(); render(); return; }
     if (act === 'back-industry') {
-      state.view = 'industry'; state.ans = {}; state.rans = {};
+      state.view = 'industry'; resetQuiz();
       var hit = findUnit(state.unitId); if (hit) state.indId = hit.ind.id;
+      render(); return;
+    }
+    if (act === 'glossary') {
+      state.view = 'glossary'; state.gq = '';
+      var u0 = findUnit(state.unitId); if (!state.indId && u0) state.indId = u0.ind.id;
       render(); return;
     }
     if (act === 'step') {
       state.step = b.getAttribute('data-step');
-      if (state.step === 'quiz') state.ans = {};
-      if (state.step === 'reading') state.rans = {};
+      if (state.step === 'quiz') resetQuiz();
+      if (state.step === 'reading') { state.rans = {}; state.matched = {}; state.mOrder = {}; state.mSel = null; state.mErr = null; }
       render(); return;
     }
     if (act === 'done-step') {
@@ -383,11 +522,11 @@
       STEPS.forEach(function (s, i) { if (s.k === state.step) idx = i; });
       if (idx >= 0 && idx < STEPS.length - 1) {
         state.step = STEPS[idx + 1].k;
-        if (state.step === 'quiz') state.ans = {};
-        if (state.step === 'reading') state.rans = {};
+        if (state.step === 'quiz') resetQuiz();
+        if (state.step === 'reading') { state.rans = {}; state.matched = {}; state.mOrder = {}; state.mSel = null; state.mErr = null; }
         render();
       } else {
-        state.view = 'industry'; state.ans = {}; state.rans = {}; render();
+        state.view = 'industry'; resetQuiz(); render();
       }
       return;
     }
@@ -397,11 +536,42 @@
       if (store[qi] === undefined) { store[qi] = oi; render(); }
       return;
     }
-    if (act === 'quiz-reset') { state.ans = {}; render(); return; }
+    if (act === 'matchL') {
+      var qiL = +b.getAttribute('data-qi'), iL = +b.getAttribute('data-i');
+      if ((state.matched[qiL] || []).indexOf(iL) >= 0) return;
+      state.mSel = { qi: qiL, i: iL }; state.mErr = null; render(); return;
+    }
+    if (act === 'matchR') {
+      var qiR = +b.getAttribute('data-qi'), jR = +b.getAttribute('data-j');
+      var order = state.mOrder[qiR]; if (!order) return;
+      var pair = order[jR];
+      var m = state.matched[qiR] || [];
+      if (m.indexOf(pair) >= 0) return;
+      if (!state.mSel || state.mSel.qi !== qiR) { state.mErr = null; render(); return; }
+      if (state.mSel.i === pair) {
+        m.push(pair); state.matched[qiR] = m; state.mSel = null; state.mErr = null;
+        var hitR = findUnit(state.unitId);
+        var qq = hitR && (hitR.unit.quiz || [])[qiR];
+        if (qq && m.length === (qq.pairs || []).length) state.ans[qiR] = 1;
+      } else {
+        state.mErr = { qi: qiR, j: jR }; state.mSel = null;
+      }
+      render(); return;
+    }
+    if (act === 'quiz-reset') { resetQuiz(); render(); return; }
   }
 
   function onKey(e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'luna-pass-input') { e.preventDefault(); tryUnlock(); }
+  }
+
+  function onInput(e) {
+    if (e.target && e.target.id === 'luna-gsearch') {
+      state.gq = e.target.value;
+      var ind = findInd(state.indId);
+      var box = document.getElementById('luna-glist');
+      if (ind && box) box.innerHTML = glossaryRows(glossList(ind), state.gq);
+    }
   }
 
   function bind() {
@@ -410,13 +580,11 @@
     if (!rootEl) return;
     rootEl.addEventListener('click', onClick);
     rootEl.addEventListener('keydown', onKey);
+    rootEl.addEventListener('input', onInput);
     bound = true;
   }
 
-  function init() {
-    loadDisp();
-    bind();
-  }
+  function init() { loadDisp(); bind(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 

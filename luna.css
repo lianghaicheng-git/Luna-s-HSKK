@@ -140,3 +140,27 @@
   .luna-opt{flex-direction:row;flex-wrap:wrap;gap:4px 7px;align-items:baseline}
   .luna-gate{padding:14px 4px 30px}
 }
+
+/* 加厚版：贴士 / 填空 / 配对 / 速查 */
+.luna-tips{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.luna-tips summary{cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem}
+.luna-tip{padding:8px 0 2px;border-top:1px dashed var(--line);margin-top:8px}
+.luna-tip .luna-zh{font-size:.9rem;font-weight:600}
+.luna-tip .luna-en{font-weight:400;font-size:.84rem}
+.luna-tip .luna-vi{font-size:.8rem}
+.luna-badge{font-size:.68rem;padding:1px 8px;border-radius:999px;background:var(--pale);color:var(--green);font-weight:600;white-space:nowrap}
+.luna-fill-sent{font-size:1.06rem;line-height:1.9;margin:8px 0 2px;font-weight:500}
+.luna-blank{display:inline-block;min-width:46px;border-bottom:2px solid var(--green);color:var(--green);text-align:center}
+.luna-match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.luna-mcol{display:flex;flex-direction:column;gap:6px}
+.luna-mbtn{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 10px;cursor:pointer;display:flex;flex-direction:column;gap:1px;font-size:.85rem}
+.luna-mbtn:hover:not([disabled]){border-color:var(--green);background:var(--pale)}
+.luna-mbtn.sel{border-color:var(--green);background:var(--pale);box-shadow:inset 0 0 0 2px var(--green)}
+.luna-mbtn.ok{border-color:var(--green);background:var(--pale);opacity:.8}
+.luna-mbtn.ok .luna-opt-zh{color:var(--green)}
+.luna-mbtn[disabled]{cursor:default}
+.luna-opt-py{font-size:.74rem;color:var(--green)}
+.luna-gsearch{width:100%;border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;font-size:.9rem;background:var(--white);margin-bottom:10px}
+.luna-gsearch:focus{outline:2px solid var(--green);outline-offset:1px}
+.luna-glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.luna-gitem{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:9px 12px}

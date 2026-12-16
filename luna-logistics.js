@@ -1,4 +1,4 @@
-/* Luna · 物流行业（6 单元）· 拼音已生成 */
+/* Luna · 物流行业（6 单元，已加厚）· 拼音已生成 */
 (window.LUNA_INDUSTRIES = window.LUNA_INDUSTRIES || []).push({
   "id": "logistics",
   "zh": "物流",
@@ -27,7 +27,8 @@
           "vi": "kho",
           "ex": {
             "zh": "这批货放在二号仓库。",
-            "en": "This batch is stored in Warehouse No. 2."
+            "en": "This batch is stored in Warehouse No. 2.",
+            "p": "Zhè pī huò fàng zài èr hào cāng kù。"
           },
           "p": "Cāng kù"
         },
@@ -37,7 +38,8 @@
           "vi": "nhập kho",
           "ex": {
             "zh": "货物今天下午入库。",
-            "en": "The goods will be put into storage this afternoon."
+            "en": "The goods will be put into storage this afternoon.",
+            "p": "Huò wù jīn tiān xià wǔ rù kù。"
           },
           "p": "Rù kù"
         },
@@ -47,7 +49,8 @@
           "vi": "tồn kho",
           "ex": {
             "zh": "我们看一下库存还有多少。",
-            "en": "Let us check how much inventory is left."
+            "en": "Let us check how much inventory is left.",
+            "p": "Wǒ men kàn yí xià kù cún hái yǒu duō shǎo。"
           },
           "p": "Kù cún"
         },
@@ -57,7 +60,8 @@
           "vi": "kệ hàng",
           "ex": {
             "zh": "箱子放在第三排货架上。",
-            "en": "The boxes are on the third shelf."
+            "en": "The boxes are on the third shelf.",
+            "p": "Xiāng zǐ fàng zài dì sān pái huò jià shàng。"
           },
           "p": "Huò jià"
         },
@@ -67,7 +71,8 @@
           "vi": "pa-lét",
           "ex": {
             "zh": "请把货物放在托盘上。",
-            "en": "Please put the goods on the pallet."
+            "en": "Please put the goods on the pallet.",
+            "p": "Qǐng bǎ huò wù fàng zài tuō pán shàng。"
           },
           "p": "Tuō pán"
         },
@@ -77,7 +82,8 @@
           "vi": "xe nâng",
           "ex": {
             "zh": "叉车正在搬运货物。",
-            "en": "The forklift is moving the goods."
+            "en": "The forklift is moving the goods.",
+            "p": "Chā chē zhèng zài bān yùn huò wù。"
           },
           "p": "Chā chē"
         },
@@ -87,7 +93,8 @@
           "vi": "kiểm kê",
           "ex": {
             "zh": "月底要盘点库存。",
-            "en": "We do stocktaking at the end of the month."
+            "en": "We do stocktaking at the end of the month.",
+            "p": "Yuè dǐ yào pán diǎn kù cún。"
           },
           "p": "Pán diǎn"
         },
@@ -97,9 +104,76 @@
           "vi": "xuất kho",
           "ex": {
             "zh": "出库前要核对单号。",
-            "en": "Check the order number before outbound."
+            "en": "Check the order number before outbound.",
+            "p": "Chū kù qián yào hé duì dān hào。"
           },
           "p": "Chū kù"
+        },
+        {
+          "zh": "收货",
+          "en": "receive goods",
+          "vi": "nhận hàng",
+          "ex": {
+            "zh": "今天收了一批货。",
+            "en": "We received a batch today.",
+            "p": "Jīn tiān shōu le yì pī huò。"
+          },
+          "p": "Shōu huò"
+        },
+        {
+          "zh": "上架",
+          "en": "put away",
+          "vi": "lên kệ",
+          "ex": {
+            "zh": "货到了要先上架。",
+            "en": "Goods should be put on shelves first.",
+            "p": "Huò dào le yào xiān shàng jià。"
+          },
+          "p": "Shàng jià"
+        },
+        {
+          "zh": "货位",
+          "en": "location",
+          "vi": "vị trí hàng",
+          "ex": {
+            "zh": "每个货位都有编号。",
+            "en": "Each location has a number.",
+            "p": "Měi gè huò wèi dōu yǒu biān hào。"
+          },
+          "p": "Huò wèi"
+        },
+        {
+          "zh": "标签",
+          "en": "label",
+          "vi": "nhãn",
+          "ex": {
+            "zh": "箱子上要贴标签。",
+            "en": "Labels must be put on the cartons.",
+            "p": "Xiāng zǐ shàng yào tiē biāo qiān。"
+          },
+          "p": "Biāo qiān"
+        },
+        {
+          "zh": "扫码",
+          "en": "scan the code",
+          "vi": "quét mã",
+          "ex": {
+            "zh": "入库前要扫码。",
+            "en": "Scan the code before warehousing.",
+            "p": "Rù kù qián yào sǎo mǎ。"
+          },
+          "p": "Sǎo mǎ"
+        },
+        {
+          "zh": "单据",
+          "en": "document",
+          "vi": "chứng từ",
+          "ex": {
+            "zh": "收货要核对单据。",
+            "en": "Check the documents when receiving goods.",
+            "p": "Shōu huò yào hé duì dān jù。"
+          },
+          "p": "Dān jù"
         }
       ],
       "patterns": [
@@ -132,6 +206,30 @@
           "en": "The inventory quantity does not match the system.",
           "vi": "Tồn kho không khớp với hệ thống.",
           "p": "Kù cún shù liàng hé xì tǒng lǐ duì bú shàng。"
+        },
+        {
+          "zh": "货到了要先上架。",
+          "en": "Goods must be put on shelves first.",
+          "vi": "Hàng đến phải lên kệ trước.",
+          "p": "Huò dào le yào xiān shàng jià。"
+        },
+        {
+          "zh": "请把标签贴在箱子上。",
+          "en": "Please put the labels on the cartons.",
+          "vi": "Xin dán nhãn lên thùng.",
+          "p": "Qǐng bǎ biāo qiān tiē zài xiāng zǐ shàng。"
+        },
+        {
+          "zh": "这个货位放不下了。",
+          "en": "This location is full.",
+          "vi": "Vị trí này không để được nữa.",
+          "p": "Zhè ge huò wèi fàng bú xià le。"
+        },
+        {
+          "zh": "入库单填好了吗？",
+          "en": "Is the inbound form filled in?",
+          "vi": "Phiếu nhập kho điền xong chưa?",
+          "p": "Rù kù dān tián hǎo le ma？"
         }
       ],
       "dialogue": {
@@ -182,6 +280,34 @@
             "en": "I counted, all twenty are correct. Please sign here.",
             "vi": "Tôi đếm rồi, hai mươi thùng đều đúng, mời ký.",
             "p": "Wǒ shù guò le， èr shí xiāng dōu duì， qǐng qiān zì。"
+          },
+          {
+            "who": "A",
+            "zh": "我扫一下码。",
+            "en": "Let me scan the code.",
+            "vi": "Tôi quét mã nhé.",
+            "p": "Wǒ sǎo yí xià mǎ。"
+          },
+          {
+            "who": "B",
+            "zh": "扫好了，系统显示二十箱。",
+            "en": "Done, the system shows twenty cartons.",
+            "vi": "Quét xong, hệ thống hiện hai mươi thùng.",
+            "p": "Sǎo hǎo le， xì tǒng xiǎn shì èr shí xiāng。"
+          },
+          {
+            "who": "A",
+            "zh": "对的，放哪个货位？",
+            "en": "Right. Which location?",
+            "vi": "Đúng rồi, để vị trí nào?",
+            "p": "Duì de， fàng nǎ gè huò wèi？"
+          },
+          {
+            "who": "B",
+            "zh": "A 区三号货架，靠里放。",
+            "en": "Zone A, shelf 3, put them inside.",
+            "vi": "Khu A, kệ số 3, đặt vào trong.",
+            "p": "A qū sān hào huò jià， kào lǐ fàng。"
           }
         ]
       },
@@ -203,6 +329,12 @@
             "en": "Next, enter the goods into the system and record which warehouse and shelf they are on. Then finding, stocktaking and outbound will be easier later.",
             "vi": "Tiếp theo đưa hàng vào hệ thống, ghi rõ ở kho số mấy, kệ nào. Như vậy sau này tìm hàng, kiểm kê, xuất kho đều thuận tiện.",
             "p": "Jiē xià lái bǎ huò wù fàng jìn xì tǒng， jì hǎo fàng zài jǐ hào cāng kù、 nǎ gè huò jià。 Zhè yàng yǐ hòu zhǎo huò、 pán diǎn、 chū kù dōu fāng biàn。"
+          },
+          {
+            "zh": "库存不准，常常是因为收货时没点数、没扫码，或者上架后忘了登记货位。建议每收一箱货，先扫码、再点数、再登记，三个动作一个都不能少。",
+            "en": "Inaccurate inventory often comes from not counting or scanning when receiving, or forgetting to record the location after shelving. For every carton received, scan, count and record: never skip any of the three.",
+            "vi": "Tồn kho không chuẩn thường do lúc nhận hàng không đếm, không quét mã, hoặc lên kệ xong quên ghi vị trí. Mỗi thùng hàng nhận về: quét mã, đếm, ghi sổ, không được thiếu bước nào.",
+            "p": "Kù cún bù zhǔn， cháng cháng shì yīn wèi shōu huò shí méi diǎn shù、 méi sǎo mǎ， huò zhě shàng jià hòu wàng le dēng jì huò wèi。 Jiàn yì měi shōu yì xiāng huò， xiān sǎo mǎ、 zài diǎn shù、 zài dēng jì， sān gè dòng zuò yí gè dōu bù néng shǎo。"
           }
         ],
         "quiz": [
@@ -252,6 +384,31 @@
                 "zh": "为了少干活",
                 "en": "to work less",
                 "vi": "để làm ít việc"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "库存为什么会不准？",
+              "en": "Why does inventory become inaccurate?",
+              "vi": "Vì sao tồn kho không chuẩn?"
+            },
+            "options": [
+              {
+                "zh": "收货没点数、没扫码",
+                "en": "no counting or scanning when receiving",
+                "vi": "nhận hàng không đếm, không quét mã"
+              },
+              {
+                "zh": "货架太高",
+                "en": "shelves are too high",
+                "vi": "kệ quá cao"
+              },
+              {
+                "zh": "天气不好",
+                "en": "bad weather",
+                "vi": "thời tiết xấu"
               }
             ],
             "answer": 0
@@ -358,6 +515,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：请把标签贴在___上。",
+            "en": "Fill in: Put the label on the ___.",
+            "vi": "Điền từ: Dán nhãn lên ___."
+          },
+          "sentence": "请把标签贴在___上。",
+          "options": [
+            {
+              "zh": "箱子",
+              "en": "carton",
+              "vi": "thùng"
+            },
+            {
+              "zh": "货架",
+              "en": "shelf",
+              "vi": "kệ"
+            },
+            {
+              "zh": "司机",
+              "en": "driver",
+              "vi": "tài xế"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "仓库",
+              "en": "warehouse",
+              "vi": "kho",
+              "p": "Cāng kù"
+            },
+            {
+              "zh": "入库",
+              "en": "inbound",
+              "vi": "nhập kho",
+              "p": "Rù kù"
+            },
+            {
+              "zh": "库存",
+              "en": "inventory",
+              "vi": "tồn kho",
+              "p": "Kù cún"
+            },
+            {
+              "zh": "货架",
+              "en": "shelf",
+              "vi": "kệ hàng",
+              "p": "Huò jià"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "盘点时最好两个人一起，一个点数一个记录，减少出错。",
+          "en": "During stocktaking, work in pairs: one counts and one records to reduce mistakes.",
+          "vi": "Khi kiểm kê nên hai người cùng làm, một người đếm một người ghi để giảm sai sót."
+        },
+        {
+          "zh": "易碎品放在货架下层，并贴上“易碎”标签。",
+          "en": "Put fragile goods on lower shelves and stick a “fragile” label on them.",
+          "vi": "Hàng dễ vỡ để tầng dưới, dán nhãn “dễ vỡ”."
         }
       ]
     },
@@ -378,7 +608,8 @@
           "vi": "vận chuyển",
           "ex": {
             "zh": "这批货用卡车运输。",
-            "en": "These goods are transported by truck."
+            "en": "These goods are transported by truck.",
+            "p": "Zhè pī huò yòng kǎ chē yùn shū。"
           },
           "p": "Yùn shū"
         },
@@ -388,7 +619,8 @@
           "vi": "giao hàng",
           "ex": {
             "zh": "配送前先安排路线。",
-            "en": "Plan the route before delivery."
+            "en": "Plan the route before delivery.",
+            "p": "Pèi sòng qián xiān ān pái lù xiàn。"
           },
           "p": "Pèi sòng"
         },
@@ -398,7 +630,8 @@
           "vi": "xe tải",
           "ex": {
             "zh": "卡车停在仓库门口。",
-            "en": "The truck is parked at the warehouse gate."
+            "en": "The truck is parked at the warehouse gate.",
+            "p": "Kǎ chē tíng zài cāng kù mén kǒu。"
           },
           "p": "Kǎ chē"
         },
@@ -408,7 +641,8 @@
           "vi": "tuyến đường",
           "ex": {
             "zh": "这条路线比较顺。",
-            "en": "This route is smoother."
+            "en": "This route is smoother.",
+            "p": "Zhè tiáo lù xiàn bǐ jiào shùn。"
           },
           "p": "Lù xiàn"
         },
@@ -418,7 +652,8 @@
           "vi": "lên xe",
           "ex": {
             "zh": "装完车就可以出发。",
-            "en": "We can leave after loading."
+            "en": "We can leave after loading.",
+            "p": "Zhuāng wán chē jiù kě yǐ chū fā。"
           },
           "p": "Zhuāng chē"
         },
@@ -428,7 +663,8 @@
           "vi": "xuống xe",
           "ex": {
             "zh": "到了以后马上卸车。",
-            "en": "Unload as soon as we arrive."
+            "en": "Unload as soon as we arrive.",
+            "p": "Dào le yǐ hòu mǎ shàng xiè chē。"
           },
           "p": "Xiè chē"
         },
@@ -438,7 +674,8 @@
           "vi": "thời gian vận chuyển",
           "ex": {
             "zh": "这个时效有点紧。",
-            "en": "This transit time is a bit tight."
+            "en": "This transit time is a bit tight.",
+            "p": "Zhè ge shí xiào yǒu diǎn jǐn。"
           },
           "p": "Shí xiào"
         },
@@ -448,9 +685,76 @@
           "vi": "tài xế",
           "ex": {
             "zh": "司机很熟悉这条路。",
-            "en": "The driver knows this road well."
+            "en": "The driver knows this road well.",
+            "p": "Sī jī hěn shú xī zhè tiáo lù。"
           },
           "p": "Sī jī"
+        },
+        {
+          "zh": "调度",
+          "en": "dispatch",
+          "vi": "điều độ",
+          "ex": {
+            "zh": "调度正在安排车辆。",
+            "en": "The dispatcher is arranging vehicles.",
+            "p": "Diào dù zhèng zài ān pái chē liàng。"
+          },
+          "p": "Diào dù"
+        },
+        {
+          "zh": "公里",
+          "en": "kilometer",
+          "vi": "ki-lô-mét",
+          "ex": {
+            "zh": "这趟大概八十公里。",
+            "en": "This trip is about 80 kilometers.",
+            "p": "Zhè tàng dà gài bā shí gōng lǐ。"
+          },
+          "p": "Gōng lǐ"
+        },
+        {
+          "zh": "油费",
+          "en": "fuel cost",
+          "vi": "tiền xăng",
+          "ex": {
+            "zh": "油费由公司出。",
+            "en": "The company covers the fuel cost.",
+            "p": "Yóu fèi yóu gōng sī chū。"
+          },
+          "p": "Yóu fèi"
+        },
+        {
+          "zh": "限行",
+          "en": "traffic restriction",
+          "vi": "hạn chế lưu thông",
+          "ex": {
+            "zh": "今天货车限行。",
+            "en": "Trucks are restricted today.",
+            "p": "Jīn tiān huò chē xiàn xíng。"
+          },
+          "p": "Xiàn xíng"
+        },
+        {
+          "zh": "签收单",
+          "en": "delivery receipt",
+          "vi": "phiếu ký nhận",
+          "ex": {
+            "zh": "记得带回签收单。",
+            "en": "Remember to bring back the delivery receipt.",
+            "p": "Jì de dài huí qiān shōu dān。"
+          },
+          "p": "Qiān shōu dān"
+        },
+        {
+          "zh": "绕路",
+          "en": "detour",
+          "vi": "đi vòng",
+          "ex": {
+            "zh": "前面修路，要绕路。",
+            "en": "Road work ahead; we need a detour.",
+            "p": "Qián miàn xiū lù， yào rào lù。"
+          },
+          "p": "Rào lù"
         }
       ],
       "patterns": [
@@ -483,6 +787,30 @@
           "en": "Traffic is a bit heavy today; it may be half an hour late.",
           "vi": "Hôm nay đường hơi tắc, có thể muộn nửa tiếng.",
           "p": "Jīn tiān lù shang yǒu diǎn dǔ， kě néng huì wǎn bàn xiǎo shí。"
+        },
+        {
+          "zh": "这趟车大概多少公里？",
+          "en": "How many kilometers is this trip?",
+          "vi": "Chuyến này khoảng bao nhiêu ki-lô-mét?",
+          "p": "Zhè tàng chē dà gài duō shǎo gōng lǐ？"
+        },
+        {
+          "zh": "今天限行，得绕路。",
+          "en": "Traffic is restricted today; we need a detour.",
+          "vi": "Hôm nay hạn chế lưu thông, phải đi vòng.",
+          "p": "Jīn tiān xiàn xíng， dé rào lù。"
+        },
+        {
+          "zh": "签收单记得带回来。",
+          "en": "Remember to bring back the delivery receipt.",
+          "vi": "Nhớ mang phiếu ký nhận về.",
+          "p": "Qiān shōu dān jì de dài huí lái。"
+        },
+        {
+          "zh": "油费由公司出。",
+          "en": "The company covers fuel costs.",
+          "vi": "Tiền xăng do công ty trả.",
+          "p": "Yóu fèi yóu gōng sī chū。"
         }
       ],
       "dialogue": {
@@ -533,6 +861,34 @@
             "en": "No worries, I will call you when I arrive.",
             "vi": "Yên tâm, đến nơi tôi gọi cho anh.",
             "p": "Fàng xīn， dào le gěi nín dǎ diàn huà。"
+          },
+          {
+            "who": "A",
+            "zh": "今天这边限行，得绕路。",
+            "en": "Traffic is restricted here today; we need a detour.",
+            "vi": "Hôm nay khu này hạn chế lưu thông, phải đi vòng.",
+            "p": "Jīn tiān zhè biān xiàn xíng， dé rào lù。"
+          },
+          {
+            "who": "B",
+            "zh": "绕路要多长时间？",
+            "en": "How much longer will the detour take?",
+            "vi": "Đi vòng mất thêm bao lâu?",
+            "p": "Rào lù yào duō cháng shí jiān？"
+          },
+          {
+            "who": "A",
+            "zh": "大概多二十分钟。",
+            "en": "About twenty minutes more.",
+            "vi": "Khoảng thêm hai mươi phút.",
+            "p": "Dà gài duō èr shí fēn zhōng。"
+          },
+          {
+            "who": "B",
+            "zh": "好，先给客户打个电话。",
+            "en": "OK, call the customer first.",
+            "vi": "Vâng, gọi khách trước.",
+            "p": "Hǎo， xiān gěi kè hù dǎ gè diàn huà。"
           }
         ]
       },
@@ -554,6 +910,12 @@
             "en": "If there is a traffic jam or a problem on the way, talk to the customer right away. A little earlier and a better attitude makes customers more willing to keep working with you.",
             "vi": "Trên đường nếu tắc xe hoặc gặp vấn đề, phải trao đổi với khách ngay. Sớm hơn một chút, thái độ tốt hơn, khách sẽ càng sẵn lòng hợp tác tiếp.",
             "p": "Lù shang rú guǒ dǔ chē huò zhě yù dào wèn tí， yào mǎ shàng hé kè hù gōu tōng。 Shí jiān tí qián yì diǎn、 tài dù hǎo yì diǎn， kè hù jiù gèng yuàn yì jì xù hé zuò。"
+          },
+          {
+            "zh": "排路线有一个简单原则：先远后近、先重后轻。把顺路的客户放在一起，能少跑冤枉路。遇到限行或者修路，要提前绕路，并通知客户新的到达时间。",
+            "en": "A simple rule for planning routes: far before near, heavy before light. Group customers along the same way to avoid wasted trips. If there are restrictions or road work, detour early and tell the customer the new arrival time.",
+            "vi": "Một nguyên tắc xếp tuyến đơn giản: xa trước gần sau, nặng trước nhẹ sau. Khách cùng hướng gom lại để đỡ đi vòng. Gặp hạn chế hoặc sửa đường phải đi vòng sớm và báo khách giờ đến mới.",
+            "p": "Pái lù xiàn yǒu yí gè jiǎn dān yuán zé： xiān yuǎn hòu jìn、 xiān zhòng hòu qīng。 Bǎ shùn lù de kè hù fàng zài yì qǐ， néng shǎo pǎo yuān wǎng lù。 Yù dào xiàn xíng huò zhě xiū lù， yào tí qián rào lù， bìng tōng zhī kè hù xīn de dào dá shí jiān。"
           }
         ],
         "quiz": [
@@ -603,6 +965,31 @@
                 "zh": "直接回去",
                 "en": "go back directly",
                 "vi": "quay về luôn"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "排路线的原则是什么？",
+              "en": "What is the rule for planning routes?",
+              "vi": "Nguyên tắc xếp tuyến là gì?"
+            },
+            "options": [
+              {
+                "zh": "先远后近、先重后轻",
+                "en": "far before near, heavy before light",
+                "vi": "xa trước gần sau, nặng trước nhẹ sau"
+              },
+              {
+                "zh": "先近后远",
+                "en": "near before far",
+                "vi": "gần trước xa sau"
+              },
+              {
+                "zh": "随便排",
+                "en": "any order",
+                "vi": "xếp tùy ý"
               }
             ],
             "answer": 0
@@ -709,6 +1096,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：前面修路，要___。",
+            "en": "Fill in: Road work ahead, we need a ___.",
+            "vi": "Điền từ: Phía trước sửa đường, phải ___."
+          },
+          "sentence": "前面修路，要___。",
+          "options": [
+            {
+              "zh": "绕路",
+              "en": "detour",
+              "vi": "đi vòng"
+            },
+            {
+              "zh": "加油",
+              "en": "refuel",
+              "vi": "đổ xăng"
+            },
+            {
+              "zh": "洗车",
+              "en": "wash the truck",
+              "vi": "rửa xe"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "运输",
+              "en": "transport",
+              "vi": "vận chuyển",
+              "p": "Yùn shū"
+            },
+            {
+              "zh": "配送",
+              "en": "delivery",
+              "vi": "giao hàng",
+              "p": "Pèi sòng"
+            },
+            {
+              "zh": "卡车",
+              "en": "truck",
+              "vi": "xe tải",
+              "p": "Kǎ chē"
+            },
+            {
+              "zh": "路线",
+              "en": "route",
+              "vi": "tuyến đường",
+              "p": "Lù xiàn"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "装车时重的放下面、轻的放上面，拐弯不容易倒。",
+          "en": "Load heavy items at the bottom and light ones on top so they do not tip when turning.",
+          "vi": "Xếp hàng nặng dưới, nhẹ trên để khi rẽ không bị đổ."
+        },
+        {
+          "zh": "出发前看一眼油表，半路没油最耽误时间。",
+          "en": "Check the fuel gauge before leaving; running out of fuel wastes the most time.",
+          "vi": "Trước khi đi xem đồng hồ xăng, hết xăng giữa đường rất mất thời gian."
         }
       ]
     },
@@ -729,7 +1189,8 @@
           "vi": "chuyển phát nhanh",
           "ex": {
             "zh": "这个快递两天就到了。",
-            "en": "This express arrived in two days."
+            "en": "This express arrived in two days.",
+            "p": "Zhè ge kuài dì liǎng tiān jiù dào le。"
           },
           "p": "Kuài dì"
         },
@@ -739,7 +1200,8 @@
           "vi": "vận đơn",
           "ex": {
             "zh": "请保留好运单。",
-            "en": "Please keep the waybill safe."
+            "en": "Please keep the waybill safe.",
+            "p": "Qǐng bǎo liú hǎo yùn dān。"
           },
           "p": "Yùn dān"
         },
@@ -749,7 +1211,8 @@
           "vi": "theo dõi",
           "ex": {
             "zh": "可以在网上跟踪包裹。",
-            "en": "You can track the parcel online."
+            "en": "You can track the parcel online.",
+            "p": "Kě yǐ zài wǎng shàng gēn zōng bāo guǒ。"
           },
           "p": "Gēn zōng"
         },
@@ -759,7 +1222,8 @@
           "vi": "ký nhận",
           "ex": {
             "zh": "收到货后请签收。",
-            "en": "Please sign for receipt after receiving the goods."
+            "en": "Please sign for receipt after receiving the goods.",
+            "p": "Shōu dào huò hòu qǐng qiān shōu。"
           },
           "p": "Qiān shōu"
         },
@@ -769,7 +1233,8 @@
           "vi": "giao hàng",
           "ex": {
             "zh": "包裹今天派送。",
-            "en": "The parcel is out for delivery today."
+            "en": "The parcel is out for delivery today.",
+            "p": "Bāo guǒ jīn tiān pài sòng。"
           },
           "p": "Pài sòng"
         },
@@ -779,7 +1244,8 @@
           "vi": "điểm giao dịch",
           "ex": {
             "zh": "我送到附近的网点。",
-            "en": "I will take it to the nearby branch."
+            "en": "I will take it to the nearby branch.",
+            "p": "Wǒ sòng dào fù jìn de wǎng diǎn。"
           },
           "p": "Wǎng diǎn"
         },
@@ -789,7 +1255,8 @@
           "vi": "bưu kiện",
           "ex": {
             "zh": "这个包裹有点重。",
-            "en": "This parcel is a bit heavy."
+            "en": "This parcel is a bit heavy.",
+            "p": "Zhè ge bāo guǒ yǒu diǎn zhòng。"
           },
           "p": "Bāo guǒ"
         },
@@ -799,9 +1266,76 @@
           "vi": "chậm trễ",
           "ex": {
             "zh": "天气原因造成延误。",
-            "en": "The delay was caused by weather."
+            "en": "The delay was caused by weather.",
+            "p": "Tiān qì yuán yīn zào chéng yán wù。"
           },
           "p": "Yán wù"
+        },
+        {
+          "zh": "揽收",
+          "en": "pick up",
+          "vi": "lấy hàng",
+          "ex": {
+            "zh": "快递员已经揽收了。",
+            "en": "The courier has picked it up.",
+            "p": "Kuài dì yuán yǐ jīng lǎn shōu le。"
+          },
+          "p": "Lǎn shōu"
+        },
+        {
+          "zh": "分拣",
+          "en": "sort",
+          "vi": "phân loại",
+          "ex": {
+            "zh": "包裹正在分拣。",
+            "en": "The parcel is being sorted.",
+            "p": "Bāo guǒ zhèng zài fēn jiǎn。"
+          },
+          "p": "Fēn jiǎn"
+        },
+        {
+          "zh": "中转",
+          "en": "transit",
+          "vi": "trung chuyển",
+          "ex": {
+            "zh": "包裹在深圳中转。",
+            "en": "The parcel transits in Shenzhen.",
+            "p": "Bāo guǒ zài shēn zhèn zhōng zhuǎn。"
+          },
+          "p": "Zhōng zhuǎn"
+        },
+        {
+          "zh": "派件员",
+          "en": "courier",
+          "vi": "nhân viên giao hàng",
+          "ex": {
+            "zh": "派件员下午来。",
+            "en": "The courier will come this afternoon.",
+            "p": "Pài jiàn yuán xià wǔ lái。"
+          },
+          "p": "Pài jiàn yuán"
+        },
+        {
+          "zh": "保价",
+          "en": "declare a value",
+          "vi": "bảo giá",
+          "ex": {
+            "zh": "贵重物品建议保价。",
+            "en": "Declaring a value is advised for valuables.",
+            "p": "Guì zhòng wù pǐn jiàn yì bǎo jià。"
+          },
+          "p": "Bǎo jià"
+        },
+        {
+          "zh": "投诉",
+          "en": "complain",
+          "vi": "khiếu nại",
+          "ex": {
+            "zh": "可以打客服电话投诉。",
+            "en": "You can call customer service to complain.",
+            "p": "Kě yǐ dǎ kè fú diàn huà tóu sù。"
+          },
+          "p": "Tóu sù"
         }
       ],
       "patterns": [
@@ -834,6 +1368,30 @@
           "en": "If it is delayed, can I apply for compensation?",
           "vi": "Nếu chậm trễ thì có thể yêu cầu bồi thường không?",
           "p": "Rú guǒ yán wù le， kě yǐ shēn qǐng péi cháng ma？"
+        },
+        {
+          "zh": "快递员已经揽件了。",
+          "en": "The courier has picked up the parcel.",
+          "vi": "Nhân viên chuyển phát đã lấy hàng.",
+          "p": "Kuài dì yuán yǐ jīng lǎn jiàn le。"
+        },
+        {
+          "zh": "包裹走的是陆运还是空运？",
+          "en": "Is the parcel shipped by land or air?",
+          "vi": "Bưu kiện đi đường bộ hay đường hàng không?",
+          "p": "Bāo guǒ zǒu de shì lù yùn hái shì kōng yùn？"
+        },
+        {
+          "zh": "可以保价吗？",
+          "en": "Can I declare a value?",
+          "vi": "Có thể bảo giá không?",
+          "p": "Kě yǐ bǎo jià ma？"
+        },
+        {
+          "zh": "我要投诉这个网点。",
+          "en": "I want to complain about this branch.",
+          "vi": "Tôi muốn khiếu nại điểm giao dịch này.",
+          "p": "Wǒ yào tóu sù zhè ge wǎng diǎn。"
         }
       ],
       "dialogue": {
@@ -884,6 +1442,34 @@
             "en": "You are welcome. Contact us again if there is any problem.",
             "vi": "Không có gì, có vấn đề liên hệ chúng tôi tiếp.",
             "p": "Bú kè qì， yǒu wèn tí zài lián xì wǒ men。"
+          },
+          {
+            "who": "A",
+            "zh": "包裹怎么卡在分拣中心了？",
+            "en": "Why is the parcel stuck at the sorting center?",
+            "vi": "Sao bưu kiện kẹt ở trung tâm phân loại?",
+            "p": "Bāo guǒ zěn me kǎ zài fēn jiǎn zhōng xīn le？"
+          },
+          {
+            "who": "B",
+            "zh": "最近件多，可能要等一天。",
+            "en": "There are many parcels recently; it may wait a day.",
+            "vi": "Gần đây nhiều hàng, có thể phải đợi một ngày.",
+            "p": "Zuì jìn jiàn duō， kě néng yào děng yì tiān。"
+          },
+          {
+            "who": "A",
+            "zh": "这是加急件，能催一下吗？",
+            "en": "This is urgent; can you push it?",
+            "vi": "Đây là hàng gấp, có thể giục không?",
+            "p": "Zhè shì jiā jí jiàn， néng cuī yí xià ma？"
+          },
+          {
+            "who": "B",
+            "zh": "我帮您备注加急，优先派送。",
+            "en": "I will mark it urgent and deliver it first.",
+            "vi": "Tôi ghi chú gấp giúp anh, ưu tiên giao.",
+            "p": "Wǒ bāng nín bèi zhù jiā jí， yōu xiān pài sòng。"
           }
         ]
       },
@@ -905,6 +1491,12 @@
             "en": "If delayed, note the tracking number first, then contact customer service. After receiving the parcel, check the outer packaging before signing.",
             "vi": "Gặp chậm trễ, trước tiên ghi lại số vận đơn rồi liên hệ chăm sóc khách hàng. Nhận hàng xong kiểm tra bao bì ngoài rồi mới ký.",
             "p": "Yù dào yán wù， xiān jì hǎo yùn dān hào， zài lián xì kè fú。 Shōu dào huò hòu xiān jiǎn chá wài bāo zhuāng， zài qiān shōu。"
+          },
+          {
+            "zh": "快递的流程一般是：揽收、分拣、运输、派送、签收。每一步扫码，物流信息就会更新。如果长时间停在一个状态，可能是网点在等班车或者货量太大。这时可以联系客服催件，贵重物品记得保价。",
+            "en": "Express usually goes: pick up, sort, transport, deliver, sign. Every scan updates the tracking information. If it stays in one status for a long time, the branch may be waiting for a shuttle or is overloaded. Call customer service to push it, and declare a value for valuables.",
+            "vi": "Quy trình chuyển phát thường là: lấy hàng, phân loại, vận chuyển, giao hàng, ký nhận. Mỗi bước quét mã là thông tin cập nhật. Nếu đứng yên lâu ở một trạng thái, có thể điểm giao đang chờ chuyến xe hoặc quá nhiều hàng. Lúc đó gọi chăm sóc khách hàng để giục, đồ giá trị nhớ bảo giá.",
+            "p": "Kuài dì de liú chéng yì bān shì： lǎn shōu、 fēn jiǎn、 yùn shū、 pài sòng、 qiān shōu。 Měi yí bù sǎo mǎ， wù liú xìn xī jiù huì gēng xīn。 Rú guǒ cháng shí jiān tíng zài yí gè zhuàng tài， kě néng shì wǎng diǎn zài děng bān chē huò zhě huò liáng tài dà。 Zhè shí kě yǐ lián xì kè fú cuī jiàn， guì zhòng wù pǐn jì de bǎo jià。"
           }
         ],
         "quiz": [
@@ -954,6 +1546,31 @@
                 "zh": "先给好评",
                 "en": "give a good review first",
                 "vi": "đánh giá tốt trước"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "快递的一般流程是什么？",
+              "en": "What is the usual express flow?",
+              "vi": "Quy trình chuyển phát thường gồm gì?"
+            },
+            "options": [
+              {
+                "zh": "揽收、分拣、运输、派送、签收",
+                "en": "pick up, sort, transport, deliver, sign",
+                "vi": "lấy hàng, phân loại, vận chuyển, giao, ký"
+              },
+              {
+                "zh": "先签收再分拣",
+                "en": "sign first then sort",
+                "vi": "ký trước rồi phân loại"
+              },
+              {
+                "zh": "只送不看",
+                "en": "just deliver, no check",
+                "vi": "chỉ giao, không xem"
               }
             ],
             "answer": 0
@@ -1060,6 +1677,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：贵重物品建议___。",
+            "en": "Fill in: For valuables, it is advised to ___.",
+            "vi": "Điền từ: Đồ giá trị nên ___."
+          },
+          "sentence": "贵重物品建议___。",
+          "options": [
+            {
+              "zh": "保价",
+              "en": "declare a value",
+              "vi": "bảo giá"
+            },
+            {
+              "zh": "加急",
+              "en": "rush",
+              "vi": "gấp"
+            },
+            {
+              "zh": "退货",
+              "en": "return",
+              "vi": "trả hàng"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "快递",
+              "en": "express",
+              "vi": "chuyển phát nhanh",
+              "p": "Kuài dì"
+            },
+            {
+              "zh": "运单",
+              "en": "waybill",
+              "vi": "vận đơn",
+              "p": "Yùn dān"
+            },
+            {
+              "zh": "签收",
+              "en": "sign for receipt",
+              "vi": "ký nhận",
+              "p": "Qiān shōu"
+            },
+            {
+              "zh": "延误",
+              "en": "delay",
+              "vi": "chậm trễ",
+              "p": "Yán wù"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "寄贵重物品一定保价，并保留好运单号。",
+          "en": "Always declare a value for valuables and keep the tracking number.",
+          "vi": "Gửi đồ giá trị nhất định phải bảo giá và giữ số vận đơn."
+        },
+        {
+          "zh": "地址写得越细越好：楼栋、楼层、门牌号写全。",
+          "en": "Write the address in detail: building, floor and room number.",
+          "vi": "Địa chỉ càng chi tiết càng tốt: tòa nhà, tầng, số phòng."
         }
       ]
     },
@@ -1080,7 +1770,8 @@
           "vi": "đại lý vận chuyển",
           "ex": {
             "zh": "货代帮我们订舱。",
-            "en": "The freight forwarder books space for us."
+            "en": "The freight forwarder books space for us.",
+            "p": "Huò dài bāng wǒ men dìng cāng。"
           },
           "p": "Huò dài"
         },
@@ -1090,7 +1781,8 @@
           "vi": "container",
           "ex": {
             "zh": "一个集装箱装满了货。",
-            "en": "One container is fully loaded."
+            "en": "One container is fully loaded.",
+            "p": "Yí gè jí zhuāng xiāng zhuāng mǎn le huò。"
           },
           "p": "Jí zhuāng xiāng"
         },
@@ -1100,7 +1792,8 @@
           "vi": "vận đơn đường biển",
           "ex": {
             "zh": "提单是提货的重要单据。",
-            "en": "The bill of lading is an important document for taking delivery."
+            "en": "The bill of lading is an important document for taking delivery.",
+            "p": "Tí dān shì tí huò de zhòng yào dān jù。"
           },
           "p": "Tí dān"
         },
@@ -1110,7 +1803,8 @@
           "vi": "hàng lẻ (LCL)",
           "ex": {
             "zh": "货量不多，可以走拼箱。",
-            "en": "Not much cargo, so LCL is fine."
+            "en": "Not much cargo, so LCL is fine.",
+            "p": "Huò liáng bù duō， kě yǐ zǒu pīn xiāng。"
           },
           "p": "Pīn xiāng"
         },
@@ -1120,7 +1814,8 @@
           "vi": "hàng nguyên container (FCL)",
           "ex": {
             "zh": "大货一般走整箱。",
-            "en": "Large shipments usually go FCL."
+            "en": "Large shipments usually go FCL.",
+            "p": "Dà huò yì bān zǒu zhěng xiāng。"
           },
           "p": "Zhěng xiāng"
         },
@@ -1130,7 +1825,8 @@
           "vi": "lịch tàu",
           "ex": {
             "zh": "船期是本周五。",
-            "en": "The sailing is this Friday."
+            "en": "The sailing is this Friday.",
+            "p": "Chuán qī shì běn zhōu wǔ。"
           },
           "p": "Chuán qī"
         },
@@ -1140,7 +1836,8 @@
           "vi": "cảng",
           "ex": {
             "zh": "货已经到港口了。",
-            "en": "The goods have arrived at the port."
+            "en": "The goods have arrived at the port.",
+            "p": "Huò yǐ jīng dào gǎng kǒu le。"
           },
           "p": "Gǎng kǒu"
         },
@@ -1150,9 +1847,76 @@
           "vi": "thông quan",
           "ex": {
             "zh": "到港后要报关。",
-            "en": "Customs clearance is needed after arrival."
+            "en": "Customs clearance is needed after arrival.",
+            "p": "Dào gǎng hòu yào bào guān。"
           },
           "p": "Bào guān"
+        },
+        {
+          "zh": "订舱",
+          "en": "book space",
+          "vi": "đặt chỗ",
+          "ex": {
+            "zh": "货代已经帮我们订舱。",
+            "en": "The forwarder has booked space for us.",
+            "p": "Huò dài yǐ jīng bāng wǒ men dìng cāng。"
+          },
+          "p": "Dìng cāng"
+        },
+        {
+          "zh": "舱位",
+          "en": "shipping space",
+          "vi": "chỗ trên tàu",
+          "ex": {
+            "zh": "舱位有点紧张。",
+            "en": "Space is a bit tight.",
+            "p": "Cāng wèi yǒu diǎn jǐn zhāng。"
+          },
+          "p": "Cāng wèi"
+        },
+        {
+          "zh": "柜号",
+          "en": "container number",
+          "vi": "số container",
+          "ex": {
+            "zh": "把柜号发给我。",
+            "en": "Send me the container number.",
+            "p": "Bǎ guì hào fā gěi wǒ。"
+          },
+          "p": "Guì hào"
+        },
+        {
+          "zh": "截关",
+          "en": "closing time",
+          "vi": "giờ đóng hàng",
+          "ex": {
+            "zh": "明天下午截关。",
+            "en": "Closing time is tomorrow afternoon.",
+            "p": "Míng tiān xià wǔ jié guān。"
+          },
+          "p": "Jié guān"
+        },
+        {
+          "zh": "电放",
+          "en": "telex release",
+          "vi": "điện giải phóng",
+          "ex": {
+            "zh": "可以用电放，不用正本。",
+            "en": "We can use telex release instead of the original.",
+            "p": "Kě yǐ yòng diàn fàng， bú yòng zhèng běn。"
+          },
+          "p": "Diàn fàng"
+        },
+        {
+          "zh": "到港",
+          "en": "arrive at port",
+          "vi": "đến cảng",
+          "ex": {
+            "zh": "船什么时候到港？",
+            "en": "When does the ship arrive at port?",
+            "p": "Chuán shén me shí hòu dào gǎng？"
+          },
+          "p": "Dào gǎng"
         }
       ],
       "patterns": [
@@ -1185,6 +1949,30 @@
           "en": "Who handles customs clearance after the cargo arrives?",
           "vi": "Hàng đến cảng xong ai phụ trách thông quan?",
           "p": "Huò dào gǎng yǐ hòu yóu shuí fù zé bào guān？"
+        },
+        {
+          "zh": "货代已经帮我们订舱了。",
+          "en": "The forwarder has booked space for us.",
+          "vi": "Đại lý vận chuyển đã đặt chỗ giúp chúng tôi.",
+          "p": "Huò dài yǐ jīng bāng wǒ men dìng cāng le。"
+        },
+        {
+          "zh": "舱位有点紧张，要尽快确认。",
+          "en": "Space is tight; confirm as soon as possible.",
+          "vi": "Chỗ hơi căng, cần xác nhận sớm.",
+          "p": "Cāng wèi yǒu diǎn jǐn zhāng， yào jǐn kuài què rèn。"
+        },
+        {
+          "zh": "截关前必须把货送到。",
+          "en": "Goods must arrive before the closing time.",
+          "vi": "Phải đưa hàng đến trước giờ đóng hàng.",
+          "p": "Jié guān qián bì xū bǎ huò sòng dào。"
+        },
+        {
+          "zh": "可以电放吗？",
+          "en": "Can we use telex release?",
+          "vi": "Có thể điện giải phóng không?",
+          "p": "Kě yǐ diàn fàng ma？"
         }
       ],
       "dialogue": {
@@ -1235,6 +2023,34 @@
             "en": "Yes, we will prepare the documents in advance.",
             "vi": "Cần, chúng tôi sẽ chuẩn bị chứng từ trước.",
             "p": "Xū yào， wǒ men huì tí qián zhǔn bèi dān jù。"
+          },
+          {
+            "who": "A",
+            "zh": "船期出来了吗？",
+            "en": "Is the sailing schedule out?",
+            "vi": "Lịch tàu ra chưa?",
+            "p": "Chuán qī chū lái le ma？"
+          },
+          {
+            "who": "B",
+            "zh": "出来了，下周三截关，周五开船。",
+            "en": "Yes: closing next Wednesday, sailing Friday.",
+            "vi": "Ra rồi, thứ Tư tuần sau đóng hàng, thứ Sáu chạy tàu.",
+            "p": "Chū lái le， xià zhōu sān jié guān， zhōu wǔ kāi chuán。"
+          },
+          {
+            "who": "A",
+            "zh": "截关前货能到港吗？",
+            "en": "Can the cargo reach the port before closing?",
+            "vi": "Trước giờ đóng hàng hàng kịp đến cảng không?",
+            "p": "Jié guān qián huò néng dào gǎng ma？"
+          },
+          {
+            "who": "B",
+            "zh": "有点紧，建议这周末发车。",
+            "en": "It is tight; suggest sending the truck this weekend.",
+            "vi": "Hơi căng, nên xuất xe cuối tuần này.",
+            "p": "Yǒu diǎn jǐn， jiàn yì zhè zhōu mò fā chē。"
           }
         ]
       },
@@ -1256,6 +2072,12 @@
             "en": "Before shipping, confirm the sailing schedule, space and bill of lading. After arrival, customs clearance and pickup are still needed. The freight forwarder is the one who connects all these steps for the cargo owner.",
             "vi": "Trước khi gửi hàng phải xác nhận lịch tàu, chỗ và vận đơn; đến cảng còn phải thông quan, lấy hàng. Đại lý vận chuyển chính là người kết nối các khâu này giúp chủ hàng.",
             "p": "Chū huò qián yào què rèn chuán qī、 cāng wèi hé tí dān， dào gǎng hòu hái yào bào guān、 tí huò。 Huò dài jiù shì bāng huò zhǔ bǎ zhè xiē huán jié chuàn qǐ lái de rén。"
+          },
+          {
+            "zh": "海运有几个时间点要记住：截关、开船、到港。截关前货必须到港并办完手续，否则只能等下一班船。提单确认要逐项核对收发货人、柜号、品名和数量。货到港后，一般由目的港代理帮忙清关和送货。",
+            "en": "Remember three times in sea freight: closing, sailing, arrival. Cargo must reach the port and finish formalities before closing, or it waits for the next ship. Check the bill of lading item by item: shipper, consignee, container number, goods name and quantity. After arrival, the destination agent usually handles clearance and delivery.",
+            "vi": "Vận tải biển có mấy mốc cần nhớ: đóng hàng, chạy tàu, đến cảng. Trước giờ đóng hàng, hàng phải đến cảng và làm xong thủ tục, nếu không phải đợi chuyến sau. Xác nhận vận đơn phải đối chiếu từng mục: người gửi, người nhận, số container, tên hàng, số lượng. Hàng đến cảng thường do đại lý cảng đến làm thông quan và giao hàng.",
+            "p": "Hǎi yùn yǒu jǐ gè shí jiān diǎn yào jì zhù： jié guān、 kāi chuán、 dào gǎng。 Jié guān qián huò bì xū dào gǎng bìng bàn wán shǒu xù， fǒu zé zhǐ néng děng xià yì bān chuán。 Tí dān què rèn yào zhú xiàng hé duì shōu fā huò rén、 guì hào、 pǐn míng hé shù liàng。 Huò dào gǎng hòu， yì bān yóu mù dì gǎng dài lǐ bāng máng qīng guān hé sòng huò。"
           }
         ],
         "quiz": [
@@ -1305,6 +2127,31 @@
                 "zh": "货物空运",
                 "en": "shipping by air",
                 "vi": "chở hàng bằng máy bay"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "截关是什么意思？",
+              "en": "What does “closing time” mean?",
+              "vi": "“Giờ đóng hàng” nghĩa là gì?"
+            },
+            "options": [
+              {
+                "zh": "货物和手续的截止时间",
+                "en": "the deadline for cargo and formalities",
+                "vi": "thời hạn cuối cho hàng và thủ tục"
+              },
+              {
+                "zh": "船到港的时间",
+                "en": "when the ship arrives",
+                "vi": "khi tàu đến cảng"
+              },
+              {
+                "zh": "付款截止时间",
+                "en": "payment deadline",
+                "vi": "hạn cuối thanh toán"
               }
             ],
             "answer": 0
@@ -1411,6 +2258,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：截关前必须把货送到___。",
+            "en": "Fill in: Before closing time, the goods must reach the ___.",
+            "vi": "Điền từ: Trước giờ đóng hàng phải đưa hàng đến ___."
+          },
+          "sentence": "截关前必须把货送到___。",
+          "options": [
+            {
+              "zh": "港口",
+              "en": "port",
+              "vi": "cảng"
+            },
+            {
+              "zh": "仓库",
+              "en": "warehouse",
+              "vi": "kho"
+            },
+            {
+              "zh": "机场",
+              "en": "airport",
+              "vi": "sân bay"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "货代",
+              "en": "freight forwarder",
+              "vi": "đại lý vận chuyển",
+              "p": "Huò dài"
+            },
+            {
+              "zh": "集装箱",
+              "en": "container",
+              "vi": "container",
+              "p": "Jí zhuāng xiāng"
+            },
+            {
+              "zh": "提单",
+              "en": "bill of lading",
+              "vi": "vận đơn đường biển",
+              "p": "Tí dān"
+            },
+            {
+              "zh": "船期",
+              "en": "sailing schedule",
+              "vi": "lịch tàu",
+              "p": "Chuán qī"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "提单是物权凭证，正本丢了很麻烦，优先用电子放货。",
+          "en": "The bill of lading is a title document; losing the original is trouble, so prefer telex release.",
+          "vi": "Vận đơn là chứng từ quyền sở hữu, mất bản gốc rất phiền, ưu tiên điện giải phóng."
+        },
+        {
+          "zh": "旺季订舱要提前两三周，临时订舱价格高还容易没舱。",
+          "en": "In peak season book two to three weeks ahead; last-minute space is costly and scarce.",
+          "vi": "Mùa cao điểm đặt chỗ trước hai ba tuần, đặt muộn giá cao dễ hết chỗ."
         }
       ]
     },
@@ -1431,7 +2351,8 @@
           "vi": "chuỗi lạnh",
           "ex": {
             "zh": "生鲜食品要走冷链。",
-            "en": "Fresh food needs the cold chain."
+            "en": "Fresh food needs the cold chain.",
+            "p": "Shēng xiān shí pǐn yào zǒu lěng liàn。"
           },
           "p": "Lěng liàn"
         },
@@ -1441,7 +2362,8 @@
           "vi": "bảo quản lạnh",
           "ex": {
             "zh": "这些蔬菜需要冷藏。",
-            "en": "These vegetables need refrigeration."
+            "en": "These vegetables need refrigeration.",
+            "p": "Zhè xiē shū cài xū yào lěng cáng。"
           },
           "p": "Lěng cáng"
         },
@@ -1451,7 +2373,8 @@
           "vi": "nhiệt độ",
           "ex": {
             "zh": "温度要保持稳定。",
-            "en": "The temperature must stay stable."
+            "en": "The temperature must stay stable.",
+            "p": "Wēn dù yào bǎo chí wěn dìng。"
           },
           "p": "Wēn dù"
         },
@@ -1461,7 +2384,8 @@
           "vi": "giữ tươi",
           "ex": {
             "zh": "冷链可以保鲜。",
-            "en": "The cold chain keeps food fresh."
+            "en": "The cold chain keeps food fresh.",
+            "p": "Lěng liàn kě yǐ bǎo xiān。"
           },
           "p": "Bǎo xiān"
         },
@@ -1471,7 +2395,8 @@
           "vi": "kho lạnh",
           "ex": {
             "zh": "货到了马上进冷库。",
-            "en": "Put the goods into cold storage as soon as they arrive."
+            "en": "Put the goods into cold storage as soon as they arrive.",
+            "p": "Huò dào le mǎ shàng jìn lěng kù。"
           },
           "p": "Lěng kù"
         },
@@ -1481,7 +2406,8 @@
           "vi": "kiểm soát nhiệt độ",
           "ex": {
             "zh": "车上装有温控设备。",
-            "en": "The truck has temperature control equipment."
+            "en": "The truck has temperature control equipment.",
+            "p": "Chē shàng zhuāng yǒu wēn kòng shè bèi。"
           },
           "p": "Wēn kòng"
         },
@@ -1491,7 +2417,8 @@
           "vi": "biến chất",
           "ex": {
             "zh": "温度太高，水果容易变质。",
-            "en": "Fruit spoils easily if it is too warm."
+            "en": "Fruit spoils easily if it is too warm.",
+            "p": "Wēn dù tài gāo， shuǐ guǒ róng yì biàn zhì。"
           },
           "p": "Biàn zhì"
         },
@@ -1501,9 +2428,76 @@
           "vi": "thực phẩm tươi sống",
           "ex": {
             "zh": "生鲜对时效要求很高。",
-            "en": "Fresh food is very sensitive to transit time."
+            "en": "Fresh food is very sensitive to transit time.",
+            "p": "Shēng xiān duì shí xiào yāo qiú hěn gāo。"
           },
           "p": "Shēng xiān"
+        },
+        {
+          "zh": "预冷",
+          "en": "pre-cool",
+          "vi": "làm lạnh sẵn",
+          "ex": {
+            "zh": "装车前先预冷车厢。",
+            "en": "Pre-cool the truck before loading.",
+            "p": "Zhuāng chē qián xiān yù lěng chē xiāng。"
+          },
+          "p": "Yù lěng"
+        },
+        {
+          "zh": "车厢",
+          "en": "truck compartment",
+          "vi": "khoang xe",
+          "ex": {
+            "zh": "车厢温度要稳定。",
+            "en": "The compartment temperature must be stable.",
+            "p": "Chē xiāng wēn dù yào wěn dìng。"
+          },
+          "p": "Chē xiāng"
+        },
+        {
+          "zh": "温度记录",
+          "en": "temperature log",
+          "vi": "nhật ký nhiệt độ",
+          "ex": {
+            "zh": "温度记录要随货交付。",
+            "en": "The temperature log must be delivered with the goods.",
+            "p": "Wēn dù jì lù yào suí huò jiāo fù。"
+          },
+          "p": "Wēn dù jì lù"
+        },
+        {
+          "zh": "断链",
+          "en": "break in the cold chain",
+          "vi": "đứt chuỗi lạnh",
+          "ex": {
+            "zh": "中转时最怕断链。",
+            "en": "A break is feared most during transit.",
+            "p": "Zhōng zhuǎn shí zuì pà duàn liàn。"
+          },
+          "p": "Duàn liàn"
+        },
+        {
+          "zh": "保质期",
+          "en": "shelf life",
+          "vi": "hạn sử dụng",
+          "ex": {
+            "zh": "断链后保质期会变短。",
+            "en": "Shelf life shortens after a break.",
+            "p": "Duàn liàn hòu bǎo zhì qī huì biàn duǎn。"
+          },
+          "p": "Bǎo zhì qī"
+        },
+        {
+          "zh": "交接",
+          "en": "handover",
+          "vi": "bàn giao",
+          "ex": {
+            "zh": "交接时双方要签字。",
+            "en": "Both sides sign at handover.",
+            "p": "Jiāo jiē shí shuāng fāng yào qiān zì。"
+          },
+          "p": "Jiāo jiē"
         }
       ],
       "patterns": [
@@ -1536,6 +2530,30 @@
           "en": "If the temperature goes over the limit, can the goods still be used?",
           "vi": "Nếu nhiệt độ vượt giới hạn, hàng còn dùng được không?",
           "p": "Rú guǒ wēn dù chāo le， huò hái néng yòng ma？"
+        },
+        {
+          "zh": "装车前先预冷车厢。",
+          "en": "Pre-cool the truck before loading.",
+          "vi": "Trước khi xếp hàng làm lạnh sẵn khoang xe.",
+          "p": "Zhuāng chē qián xiān yù lěng chē xiāng。"
+        },
+        {
+          "zh": "温度记录要随货一起走。",
+          "en": "The temperature log must travel with the goods.",
+          "vi": "Nhật ký nhiệt độ phải đi cùng hàng.",
+          "p": "Wēn dù jì lù yào suí huò yì qǐ zǒu。"
+        },
+        {
+          "zh": "中转时最怕断链。",
+          "en": "A break in the cold chain is feared most in transit.",
+          "vi": "Sợ nhất là đứt chuỗi lạnh lúc trung chuyển.",
+          "p": "Zhōng zhuǎn shí zuì pà duàn liàn。"
+        },
+        {
+          "zh": "温度超了，这车货就不能用了。",
+          "en": "If the temperature exceeds the limit, this batch cannot be used.",
+          "vi": "Nhiệt độ vượt rồi, lô hàng này không dùng được nữa.",
+          "p": "Wēn dù chāo le， zhè chē huò jiù bù néng yòng le。"
         }
       ],
       "dialogue": {
@@ -1586,6 +2604,34 @@
             "en": "No problem. We will pre-cool the truck before loading.",
             "vi": "Không vấn đề, trước khi xếp hàng chúng tôi sẽ làm lạnh sẵn khoang xe.",
             "p": "Méi wèn tí， zhuāng chē qián wǒ men huì xiān yù lěng chē xiāng。"
+          },
+          {
+            "who": "A",
+            "zh": "冷库门怎么开着？",
+            "en": "Why is the cold storage door open?",
+            "vi": "Cửa kho lạnh sao lại mở?",
+            "p": "Lěng kù mén zěn me kāi zhe？"
+          },
+          {
+            "who": "B",
+            "zh": "刚才在卸货，马上关。",
+            "en": "We were unloading just now; closing it right away.",
+            "vi": "Vừa dỡ hàng, đóng ngay đây.",
+            "p": "Gāng cái zài xiè huò， mǎ shàng guān。"
+          },
+          {
+            "who": "A",
+            "zh": "温度已经升到零下十度了。",
+            "en": "The temperature has risen to minus 10.",
+            "vi": "Nhiệt độ đã lên âm 10 độ rồi.",
+            "p": "Wēn dù yǐ jīng shēng dào líng xià shí dù le。"
+          },
+          {
+            "who": "B",
+            "zh": "快关门，把记录记下来。",
+            "en": "Close the door quickly and record it.",
+            "vi": "Mau đóng cửa, ghi vào nhật ký.",
+            "p": "Kuài guān mén， bǎ jì lù jì xià lái。"
           }
         ]
       },
@@ -1607,6 +2653,12 @@
             "en": "If one link breaks and the temperature rises, the goods may spoil. So pre-cool the truck before loading, record the temperature on the way, and move goods into cold storage quickly on arrival.",
             "vi": "Chỉ cần đứt một khâu, nhiệt độ tăng, hàng có thể biến chất. Vì vậy trước khi xếp hàng phải làm lạnh sẵn khoang xe, trên đường ghi nhiệt độ, đến nơi nhanh chóng đưa vào kho lạnh.",
             "p": "Huán jié yí duàn， wēn dù shēng gāo， huò wù jiù kě néng biàn zhì。 Suǒ yǐ zhuāng chē qián yào yù lěng chē xiāng， lù shang yào jì lù wēn dù， dào huò hòu jǐn kuài jìn lěng kù。"
+          },
+          {
+            "zh": "冷链最容易出问题的三个环节：装车前没预冷、中转时开门时间太长、末端配送最后一公里没保温。任何一环温度超标，货物都可能变质。所以全程要有温度记录，交接时双方签字确认。",
+            "en": "Cold chain problems usually come from three steps: no pre-cooling before loading, door open too long during transit, and no insulation on the last mile. If any step exceeds the temperature limit, the goods may spoil. Keep a temperature log and have both sides sign at handover.",
+            "vi": "Ba khâu dễ xảy ra vấn đề nhất của chuỗi lạnh: không làm lạnh sẵn trước khi xếp hàng, mở cửa quá lâu khi trung chuyển, và không giữ nhiệt ở kilômét cuối. Bất kỳ khâu nào vượt nhiệt độ đều có thể làm hàng biến chất. Vì vậy phải có nhật ký nhiệt độ suốt chặng và hai bên ký khi bàn giao.",
+            "p": "Lěng liàn zuì róng yì chū wèn tí de sān gè huán jié： zhuāng chē qián méi yù lěng、 zhōng zhuǎn shí kāi mén shí jiān tài cháng、 mò duān pèi sòng zuì hòu yì gōng lǐ méi bǎo wēn。 Rèn hé yì huán wēn dù chāo biāo， huò wù dōu kě néng biàn zhì。 Suǒ yǐ quán chéng yào yǒu wēn dù jì lù， jiāo jiē shí shuāng fāng qiān zì què rèn。"
           }
         ],
         "quiz": [
@@ -1656,6 +2708,31 @@
                 "zh": "换司机",
                 "en": "change the driver",
                 "vi": "đổi tài xế"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "冷链最容易出问题的环节是？",
+              "en": "Which steps cause the most cold chain problems?",
+              "vi": "Khâu nào hay gây vấn đề nhất cho chuỗi lạnh?"
+            },
+            "options": [
+              {
+                "zh": "没预冷、开门太久、最后一公里没保温",
+                "en": "no pre-cooling, long door opening, no insulation on the last mile",
+                "vi": "không làm lạnh sẵn, mở cửa lâu, không giữ nhiệt km cuối"
+              },
+              {
+                "zh": "只在仓库",
+                "en": "only at the warehouse",
+                "vi": "chỉ ở kho"
+              },
+              {
+                "zh": "只在船上",
+                "en": "only on the ship",
+                "vi": "chỉ trên tàu"
               }
             ],
             "answer": 0
@@ -1762,6 +2839,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：装车前先___车厢。",
+            "en": "Fill in: ___ the truck before loading.",
+            "vi": "Điền từ: ___ khoang xe trước khi xếp hàng."
+          },
+          "sentence": "装车前先___车厢。",
+          "options": [
+            {
+              "zh": "预冷",
+              "en": "pre-cool",
+              "vi": "làm lạnh sẵn"
+            },
+            {
+              "zh": "加热",
+              "en": "heating",
+              "vi": "sưởi nóng"
+            },
+            {
+              "zh": "清洗",
+              "en": "wash",
+              "vi": "rửa"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "冷链",
+              "en": "cold chain",
+              "vi": "chuỗi lạnh",
+              "p": "Lěng liàn"
+            },
+            {
+              "zh": "冷藏",
+              "en": "refrigerate",
+              "vi": "bảo quản lạnh",
+              "p": "Lěng cáng"
+            },
+            {
+              "zh": "温度",
+              "en": "temperature",
+              "vi": "nhiệt độ",
+              "p": "Wēn dù"
+            },
+            {
+              "zh": "变质",
+              "en": "spoil",
+              "vi": "biến chất",
+              "p": "Biàn zhì"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "生鲜混装要隔开：不同温度要求的货不能放一个车厢。",
+          "en": "Keep fresh food separated: goods with different temperature needs cannot share one compartment.",
+          "vi": "Hàng tươi sống phải tách riêng: hàng yêu cầu nhiệt độ khác nhau không để chung khoang."
+        },
+        {
+          "zh": "每次开门都会升温，尽量一次把货搬齐再关门。",
+          "en": "Every door opening raises the temperature; move all goods at once before closing.",
+          "vi": "Mỗi lần mở cửa đều tăng nhiệt, cố gắng chuyển đủ hàng một lần rồi đóng cửa."
         }
       ]
     },
@@ -1782,7 +2932,8 @@
           "vi": "hư hỏng",
           "ex": {
             "zh": "外包装有破损。",
-            "en": "The outer packaging is damaged."
+            "en": "The outer packaging is damaged.",
+            "p": "Wài bāo zhuāng yǒu pò sǔn。"
           },
           "p": "Pò sǔn"
         },
@@ -1792,7 +2943,8 @@
           "vi": "mất mát",
           "ex": {
             "zh": "有一箱货丢失了。",
-            "en": "One carton is lost."
+            "en": "One carton is lost.",
+            "p": "Yǒu yì xiāng huò diū shī le。"
           },
           "p": "Diū shī"
         },
@@ -1802,7 +2954,8 @@
           "vi": "bảo hiểm",
           "ex": {
             "zh": "这批货买了保险。",
-            "en": "This batch is insured."
+            "en": "This batch is insured.",
+            "p": "Zhè pī huò mǎi le bǎo xiǎn。"
           },
           "p": "Bǎo xiǎn"
         },
@@ -1812,7 +2965,8 @@
           "vi": "bồi thường",
           "ex": {
             "zh": "可以申请索赔。",
-            "en": "You can file a claim."
+            "en": "You can file a claim.",
+            "p": "Kě yǐ shēn qǐng suǒ péi。"
           },
           "p": "Suǒ péi"
         },
@@ -1822,7 +2976,8 @@
           "vi": "sự cố",
           "ex": {
             "zh": "系统显示有异常。",
-            "en": "The system shows an exception."
+            "en": "The system shows an exception.",
+            "p": "Xì tǒng xiǎn shì yǒu yì cháng。"
           },
           "p": "Yì cháng"
         },
@@ -1832,7 +2987,8 @@
           "vi": "tai nạn",
           "ex": {
             "zh": "路上发生了小事故。",
-            "en": "There was a small accident on the road."
+            "en": "There was a small accident on the road.",
+            "p": "Lù shang fā shēng le xiǎo shì gù。"
           },
           "p": "Shì gù"
         },
@@ -1842,7 +2998,8 @@
           "vi": "khẩn cấp",
           "ex": {
             "zh": "我们有应急预案。",
-            "en": "We have an emergency plan."
+            "en": "We have an emergency plan.",
+            "p": "Wǒ men yǒu yìng jí yù àn。"
           },
           "p": "Yìng jí"
         },
@@ -1852,9 +3009,76 @@
           "vi": "đào tạo",
           "ex": {
             "zh": "新员工要先培训。",
-            "en": "New staff need training first."
+            "en": "New staff need training first.",
+            "p": "Xīn yuán gōng yào xiān péi xùn。"
           },
           "p": "Péi xùn"
+        },
+        {
+          "zh": "预案",
+          "en": "contingency plan",
+          "vi": "phương án dự phòng",
+          "ex": {
+            "zh": "我们有应急预案。",
+            "en": "We have a contingency plan.",
+            "p": "Wǒ men yǒu yìng jí yù àn。"
+          },
+          "p": "Yù àn"
+        },
+        {
+          "zh": "取证",
+          "en": "collect evidence",
+          "vi": "thu thập bằng chứng",
+          "ex": {
+            "zh": "出事要先取证。",
+            "en": "Collect evidence first when something happens.",
+            "p": "Chū shì yào xiān qǔ zhèng。"
+          },
+          "p": "Qǔ zhèng"
+        },
+        {
+          "zh": "理赔",
+          "en": "claim settlement",
+          "vi": "bồi thường",
+          "ex": {
+            "zh": "理赔要提供单据。",
+            "en": "A claim needs documents.",
+            "p": "Lǐ péi yào tí gōng dān jù。"
+          },
+          "p": "Lǐ péi"
+        },
+        {
+          "zh": "加固",
+          "en": "reinforce",
+          "vi": "gia cố",
+          "ex": {
+            "zh": "货物要加固，防止倾倒。",
+            "en": "Reinforce the cargo to prevent tipping.",
+            "p": "Huò wù yào jiā gù， fáng zhǐ qīng dǎo。"
+          },
+          "p": "Jiā gù"
+        },
+        {
+          "zh": "监控",
+          "en": "monitor",
+          "vi": "giám sát",
+          "ex": {
+            "zh": "车上装有监控。",
+            "en": "The truck has monitoring.",
+            "p": "Chē shàng zhuāng yǒu jiān kòng。"
+          },
+          "p": "Jiān kòng"
+        },
+        {
+          "zh": "报案",
+          "en": "report to police",
+          "vi": "trình báo",
+          "ex": {
+            "zh": "事故严重时要报案。",
+            "en": "Report to the police if the accident is serious.",
+            "p": "Shì gù yán zhòng shí yào bào àn。"
+          },
+          "p": "Bào àn"
         }
       ],
       "patterns": [
@@ -1887,6 +3111,30 @@
           "en": "Please record the exception.",
           "vi": "Xin ghi lại tình huống sự cố.",
           "p": "Qǐng bǎ yì cháng qíng kuàng jì lù xià lái。"
+        },
+        {
+          "zh": "先拍现场照片和视频。",
+          "en": "Take photos and videos of the scene first.",
+          "vi": "Chụp ảnh và quay video hiện trường trước.",
+          "p": "Xiān pāi xiàn chǎng zhào piàn hé shì pín。"
+        },
+        {
+          "zh": "我们已经启动应急预案。",
+          "en": "We have activated the contingency plan.",
+          "vi": "Chúng tôi đã khởi động phương án dự phòng.",
+          "p": "Wǒ men yǐ jīng qǐ dòng yìng jí yù àn。"
+        },
+        {
+          "zh": "这票货买了多少保险？",
+          "en": "How much insurance was bought for this shipment?",
+          "vi": "Lô này mua bảo hiểm bao nhiêu?",
+          "p": "Zhè piào huò mǎi le duō shǎo bǎo xiǎn？"
+        },
+        {
+          "zh": "单据要保存好，理赔要用。",
+          "en": "Keep the documents safe; they are needed for the claim.",
+          "vi": "Giữ chứng từ cẩn thận, bồi thường cần dùng.",
+          "p": "Dān jù yào bǎo cún hǎo， lǐ péi yào yòng。"
         }
       ],
       "dialogue": {
@@ -1937,6 +3185,34 @@
             "en": "Understood. I have also told the customer.",
             "vi": "Rõ rồi, tôi cũng đã báo khách.",
             "p": "Míng bái， wǒ yě tōng zhī liǎo kè hù。"
+          },
+          {
+            "who": "A",
+            "zh": "货倒了，怎么办？",
+            "en": "The cargo tipped over, what should we do?",
+            "vi": "Hàng bị đổ rồi, làm sao?",
+            "p": "Huò dǎo le， zěn me bàn？"
+          },
+          {
+            "who": "B",
+            "zh": "人没事吧？先保证安全。",
+            "en": "Is everyone OK? Safety first.",
+            "vi": "Người không sao chứ? Đảm bảo an toàn trước.",
+            "p": "Rén méi shì ba？ Xiān bǎo zhèng ān quán。"
+          },
+          {
+            "who": "A",
+            "zh": "没事，就是几箱货压坏了。",
+            "en": "No, just a few cartons crushed.",
+            "vi": "Không sao, chỉ mấy thùng bị đè hỏng.",
+            "p": "Méi shì， jiù shì jǐ xiāng huò yā huài le。"
+          },
+          {
+            "who": "B",
+            "zh": "拍照留证，联系保险公司。",
+            "en": "Take photos as evidence and call the insurer.",
+            "vi": "Chụp ảnh làm chứng, liên hệ công ty bảo hiểm.",
+            "p": "Pāi zhào liú zhèng， lián xì bǎo xiǎn gōng sī。"
           }
         ]
       },
@@ -1958,6 +3234,12 @@
             "en": "Then check the waybill and the delivery receipt, and inform the customer and the company promptly. For insured goods, photos and documents can support a claim.",
             "vi": "Sau đó đối chiếu vận đơn và phiếu ký nhận, kịp thời thông báo cho khách và công ty. Hàng có bảo hiểm thì có thể dùng ảnh và chứng từ để yêu cầu bồi thường.",
             "p": "Rán hòu hé duì yùn dān hé qiān shōu dān， jí shí tōng zhī kè hù hé gōng sī。 Mǎi le bǎo xiǎn de huò， kě yǐ píng zhào piàn hé dān jù shēn qǐng suǒ péi。"
+          },
+          {
+            "zh": "货物损坏或丢失，保险公司一般会要求：事故说明、现场照片、运单、签收单和报警记录（如有）。所以出事后别急着搬走货物，先拍照取证，再按流程报案。平时给货物加固、买保险，比出事后追责有用得多。",
+            "en": "For damaged or lost goods, insurers usually ask for: an accident statement, photos, the waybill, the delivery receipt and a police report if any. So do not rush to move the goods after an accident: photograph first, then report. Reinforcing cargo and buying insurance beforehand is far more useful than blaming people later.",
+            "vi": "Hàng hư hoặc mất, công ty bảo hiểm thường yêu cầu: bản tường trình sự cố, ảnh hiện trường, vận đơn, phiếu ký nhận và giấy trình báo (nếu có). Vì vậy có sự cố đừng vội chuyển hàng đi, chụp ảnh thu bằng chứng trước rồi trình báo theo quy trình. Gia cố hàng và mua bảo hiểm từ trước có ích hơn nhiều so với truy trách nhiệm sau.",
+            "p": "Huò wù sǔn huài huò diū shī， bǎo xiǎn gōng sī yì bān huì yāo qiú： shì gù shuō míng、 xiàn chǎng zhào piàn、 yùn dān、 qiān shōu dān hé bào jǐng jì lù （rú yǒu）。 Suǒ yǐ chū shì hòu bié jí zhe bān zǒu huò wù， xiān pāi zhào qǔ zhèng， zài àn liú chéng bào àn。 Píng shí gěi huò wù jiā gù、 mǎi bǎo xiǎn， bǐ chū shì hòu zhuī zé yǒu yòng dé duō。"
           }
         ],
         "quiz": [
@@ -2007,6 +3289,31 @@
                 "zh": "客户的好评",
                 "en": "a good review from the customer",
                 "vi": "đánh giá tốt của khách"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "q": {
+              "zh": "出事故后第一件事是什么？",
+              "en": "What is the first thing to do after an accident?",
+              "vi": "Có sự cố xong việc đầu tiên là gì?"
+            },
+            "options": [
+              {
+                "zh": "保证人员安全并拍照取证",
+                "en": "ensure people are safe and photograph the scene",
+                "vi": "bảo đảm an toàn cho người và chụp ảnh thu bằng chứng"
+              },
+              {
+                "zh": "先把货搬走",
+                "en": "move the goods away first",
+                "vi": "chuyển hàng đi trước"
+              },
+              {
+                "zh": "先回家",
+                "en": "go home first",
+                "vi": "về nhà trước"
               }
             ],
             "answer": 0
@@ -2113,6 +3420,79 @@
             }
           ],
           "answer": 0
+        },
+        {
+          "type": "fill",
+          "q": {
+            "zh": "选词填空：出事后别急着搬货，先拍照___。",
+            "en": "Fill in: Do not move the goods at once; first photograph to ___ evidence.",
+            "vi": "Điền từ: Đừng vội chuyển hàng, trước hết chụp ảnh ___ bằng chứng."
+          },
+          "sentence": "出事后别急着搬货，先拍照___。",
+          "options": [
+            {
+              "zh": "取证",
+              "en": "collect evidence",
+              "vi": "thu thập bằng chứng"
+            },
+            {
+              "zh": "整理",
+              "en": "tidy up",
+              "vi": "sắp xếp"
+            },
+            {
+              "zh": "盘点",
+              "en": "count stock",
+              "vi": "kiểm kê"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "q": {
+            "zh": "把中文和英文配对",
+            "en": "Match Chinese with English",
+            "vi": "Ghép tiếng Trung với tiếng Anh"
+          },
+          "pairs": [
+            {
+              "zh": "破损",
+              "en": "damage",
+              "vi": "hư hỏng",
+              "p": "Pò sǔn"
+            },
+            {
+              "zh": "保险",
+              "en": "insurance",
+              "vi": "bảo hiểm",
+              "p": "Bǎo xiǎn"
+            },
+            {
+              "zh": "索赔",
+              "en": "claim",
+              "vi": "bồi thường",
+              "p": "Suǒ péi"
+            },
+            {
+              "zh": "事故",
+              "en": "accident",
+              "vi": "tai nạn",
+              "p": "Shì gù"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "zh": "装车时用绑带和充气袋加固，能减少大半破损。",
+          "en": "Straps and air bags reduce most damage during loading.",
+          "vi": "Dùng dây đai và túi hơi gia cố khi xếp hàng giúp giảm phần lớn hư hỏng."
+        },
+        {
+          "zh": "易碎品和重货分层放，重货压底、易碎品在上。",
+          "en": "Put fragile and heavy goods in layers: heavy at the bottom, fragile on top.",
+          "vi": "Hàng dễ vỡ và hàng nặng xếp theo tầng: nặng dưới, dễ vỡ trên."
         }
       ]
     }
