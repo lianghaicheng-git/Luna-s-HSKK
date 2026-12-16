@@ -4,7 +4,7 @@
    - 音频（official/audio/*.mp3，约 350MB）运行时缓存 → 听过一次后离线可听
    - 视频/音频请求支持 HTTP Range（206），保证拖动进度条正常
 */
-const CACHE_VERSION = 'hsk-v9';
+const CACHE_VERSION = 'hsk-v10';
 const STATIC_CACHE = 'hsk-static-' + CACHE_VERSION;
 const MEDIA_CACHE  = 'hsk-media-'  + CACHE_VERSION;
 
@@ -100,6 +100,10 @@ const PRECACHE = [
   "assets/lesson-myth3.jpg",
   "assets/lesson-silkroad.jpg",
   "assets/lesson-tea.jpg",
+  "assets/luna/corgi-hero.jpg",
+  "assets/luna/wall-panda-rail.jpg",
+  "assets/luna/wall-panda-drink.jpg",
+  "assets/luna/wall-dogs.jpg",
   "assets/lesson-wall.jpg",
   "assets/lesson-weekend.jpg",
   "assets/logo.png",

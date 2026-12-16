@@ -221,3 +221,75 @@
   .luna-flip-py{margin-left:0}
   .luna-tipbar{font-size:.74rem}
 }
+
+/* ===== V3：Luna 动态页头（柯基小院背景视频 + 右上角「课余时光」壁纸小屋） ===== */
+.hero.luna-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,348px);gap:20px;align-items:center;
+  padding:22px 22px 22px 32px;min-height:200px;
+  background:linear-gradient(135deg,#eef6ea 0%,#f7fbf1 48%,#f8f2df 100%);
+}
+.hero.luna-hero::before{z-index:3}
+.hero.luna-hero::after{width:168px;height:168px;right:-44px;bottom:-74px;opacity:.5;z-index:0}
+.hero.luna-hero>.luna-hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;
+  z-index:0;opacity:.94;pointer-events:none;display:block;
+}
+.hero.luna-hero>.luna-hero-veil{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(247,251,242,.97) 0%,rgba(247,251,242,.95) 36%,rgba(247,251,242,.72) 57%,rgba(247,251,242,.26) 100%);
+}
+.luna-hero-copy{position:relative;z-index:2;min-width:0}
+.luna-hero-copy p{max-width:46em}
+
+/* 壁纸小屋（右上角卡） */
+.luna-hero-deck{
+  position:relative;z-index:2;height:174px;border-radius:20px;overflow:hidden;cursor:pointer;
+  border:3px solid #fff;background:#e3efdd;isolation:isolate;
+  box-shadow:0 12px 26px rgba(46,78,58,.22),0 2px 0 rgba(0,0,0,.04);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.luna-hero-deck:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(46,78,58,.28)}
+.luna-hero-slide{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  opacity:0;z-index:0;transition:opacity .9s ease;pointer-events:none;
+}
+.luna-hero-slide.on{opacity:1}
+.luna-hero-deck::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 60%,rgba(0,0,0,.30) 100%);
+}
+.luna-hero-chip{
+  position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.9);border-radius:999px;padding:3px 10px 3px 8px;
+  font-size:.7rem;font-weight:700;color:var(--green);line-height:1.45;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.luna-hero-chip i{width:6px;height:6px;border-radius:50%;background:#48b06e;flex:none;animation:luna-pulse 2.4s ease-out infinite}
+@keyframes luna-pulse{0%{box-shadow:0 0 0 0 rgba(72,176,110,.55)}70%{box-shadow:0 0 0 6px rgba(72,176,110,0)}100%{box-shadow:0 0 0 0 rgba(72,176,110,0)}}
+.luna-hero-mascot{
+  position:absolute;right:9px;top:9px;z-index:3;width:56px;height:56px;border-radius:16px;overflow:hidden;
+  background:#fff;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,.18);display:block;pointer-events:none;
+}
+.luna-hero-mascot-vid{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;pointer-events:none}
+.luna-hero-dots{position:absolute;right:12px;bottom:10px;z-index:4;display:flex;gap:5px;align-items:center}
+.luna-hero-dot{
+  width:7px;height:7px;padding:0;border-radius:999px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.62);box-shadow:0 1px 3px rgba(0,0,0,.28);
+  transition:width .25s ease,background .25s ease;
+}
+.luna-hero-dot.on{width:18px;background:#fff}
+.luna-hero-dot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+@media(max-width:760px){
+  .hero.luna-hero{grid-template-columns:1fr;gap:12px;padding:18px 15px 15px;min-height:0}
+  .hero.luna-hero::before{left:22px}
+  .hero.luna-hero>.luna-hero-veil{background:linear-gradient(180deg,rgba(247,251,242,.94) 0%,rgba(247,251,242,.88) 46%,rgba(247,251,242,.66) 100%)}
+  .luna-hero-copy p{font-size:.88rem}
+  .luna-hero-deck{height:146px;border-radius:16px}
+  .luna-hero-mascot{width:48px;height:48px;border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .luna-hero-slide{transition:none}
+  .luna-hero-chip i,.hero.luna-hero::after{animation:none}
+  .luna-hero-deck{transition:none}
+}

@@ -696,6 +696,67 @@
     }
   }
 
+  /* ---------- Luna 页头：动态背景 + 壁纸小屋 ---------- */
+  function initHero() {
+    var hero = document.getElementById('luna-hero');
+    if (!hero || hero.getAttribute('data-ready') === '1') return;
+    hero.setAttribute('data-ready', '1');
+    var bg = document.getElementById('luna-hero-bg');
+    var deck = document.getElementById('luna-hero-deck');
+    var slides = hero.querySelectorAll('.luna-hero-slide');
+    var dots = hero.querySelectorAll('.luna-hero-dot');
+    var mascot = hero.querySelector('.luna-hero-mascot-vid');
+    var cur = 0, timer = null, inView = false;
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+    function show(n) {
+      if (!slides.length) return;
+      cur = ((n % slides.length) + slides.length) % slides.length;
+      for (var i = 0; i < slides.length; i++) slides[i].classList.toggle('on', i === cur);
+      for (var k = 0; k < dots.length; k++) {
+        dots[k].classList.toggle('on', k === cur);
+        dots[k].setAttribute('aria-current', k === cur ? 'true' : 'false');
+      }
+    }
+    function playVid(v) {
+      if (!v || reduce) return;
+      try { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    }
+    function pauseVid(v) { try { if (v && !v.paused) v.pause(); } catch (e) {} }
+    function start() {
+      if (reduce || timer || slides.length < 2) return;
+      timer = setInterval(function () { show(cur + 1); }, 4200);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function sync() {
+      var active = inView && !document.hidden;
+      if (active) { playVid(bg); playVid(mascot); start(); }
+      else { pauseVid(bg); pauseVid(mascot); stop(); }
+    }
+    if (deck) {
+      deck.addEventListener('click', function (e) {
+        var d = e.target && e.target.closest ? e.target.closest('.luna-hero-dot') : null;
+        if (d) show(parseInt(d.getAttribute('data-luna-hero-dot'), 10) || 0);
+        else show(cur + 1);
+        if (timer) { stop(); start(); }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      try {
+        var io = new IntersectionObserver(function (ents) {
+          inView = !!(ents && ents[0] && ents[0].isIntersecting);
+          sync();
+        }, { threshold: 0.05 });
+        io.observe(hero);
+      } catch (e) { inView = hero.offsetParent !== null; sync(); }
+    } else {
+      inView = hero.offsetParent !== null; sync();
+    }
+    document.addEventListener('visibilitychange', sync);
+    show(0);
+  }
+
   function bind() {
     if (bound) return;
     rootEl = document.getElementById('luna-root');
@@ -706,13 +767,13 @@
     bound = true;
   }
 
-  function init() { loadDisp(); bind(); }
+  function init() { loadDisp(); bind(); initHero(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
   window.LUNA_APP = {
     render: function () { bind(); render(); },
-    say: say, openFlip: openFlip, closeFlip: closeFlip,
+    say: say, openFlip: openFlip, closeFlip: closeFlip, initHero: initHero,
     getFlip: function (i) { return flipReg[i]; },
     flipCount: function () { return flipReg.length; },
     state: state, disp: disp

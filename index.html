@@ -1713,7 +1713,29 @@ button:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 <section id="me" aria-labelledby="me-title" hidden><div class="hero"><div class="eyebrow">06 / MY PROGRESS</div><h1 id="me-title"><span class="zh-only">我的</span><span class="vi-only" lang="vi">Tiến độ</span></h1><p><span class="zh-only">查看词汇、语法、练习与考试的进度。</span><span class="vi-only" lang="vi">Xem tiến độ học và lịch sử làm bài.</span></p></div><div id="pet-card" class="panel stack"></div><div id="summary" class="grid"></div><div id="level-summary" class="panel stack filter-row"></div><div class="panel stack"><div class="row between"><h2 data-zh="学习历史" data-vi="Lịch sử học"></h2><select id="history-type" aria-label="按模块筛选历史"><option value="all" data-zh="全部模块" data-vi="Tất cả"></option><option value="words" data-zh="词汇" data-vi="Từ vựng"></option><option value="grammar" data-zh="语法" data-vi="Ngữ pháp"></option><option value="practice" data-zh="练习" data-vi="Luyện tập"></option><option value="exam" data-zh="考试" data-vi="Thi thử"></option></select></div><div id="history"></div></div><p class="dim secondary"><span class="zh-only">进度保存在当前浏览器；换浏览器、换设备或清除浏览器数据后不会自动同步。</span><span class="vi-only" lang="vi">Dữ liệu chỉ lưu trong trình duyệt này, không tự đồng bộ sang thiết bị khác.</span></p></section>
 
 <section id="luna" aria-labelledby="luna-title" hidden>
- <div class="hero"><div class="eyebrow">LUNA / INDUSTRY</div><h1 id="luna-title"><span class="zh-only">Luna 行业语言</span><span class="vi-only" lang="vi">Luna · Ngôn ngữ ngành nghề</span></h1><p><span class="zh-only">物流 · 海关 · 采购：行业词汇、常用句型、情景对话、行业阅读与小测，中文 / English / Tiếng Việt 三语对照。</span><span class="vi-only" lang="vi">Logistics · Hải quan · Thu mua: từ vựng, mẫu câu, hội thoại, đọc hiểu và kiểm tra, đối chiếu Trung – Anh – Việt.</span></p></div>
+ <div class="hero luna-hero" id="luna-hero">
+  <video id="luna-hero-bg" class="luna-hero-bg" muted loop playsinline preload="metadata" poster="assets/luna/corgi-hero.jpg" tabindex="-1" aria-hidden="true">
+   <source src="assets/luna/corgi-hero.mp4" type="video/mp4">
+  </video>
+  <div class="luna-hero-veil" aria-hidden="true"></div>
+  <div class="luna-hero-copy">
+   <div class="eyebrow">LUNA / INDUSTRY</div>
+   <h1 id="luna-title"><span class="zh-only">Luna 行业语言</span><span class="vi-only" lang="vi">Luna · Ngôn ngữ ngành nghề</span></h1>
+   <p><span class="zh-only">物流 · 海关 · 采购：行业词汇、常用句型、情景对话、行业阅读与小测，中文 / English / Tiếng Việt 三语对照。</span><span class="vi-only" lang="vi">Logistics · Hải quan · Thu mua: từ vựng, mẫu câu, hội thoại, đọc hiểu và kiểm tra, đối chiếu Trung – Anh – Việt.</span></p>
+  </div>
+  <div class="luna-hero-deck" id="luna-hero-deck" title="点一下换一张壁纸 · Đổi hình nền">
+   <img class="luna-hero-slide on" src="assets/luna/wall-panda-rail.jpg" alt="" width="835" height="522" decoding="async">
+   <img class="luna-hero-slide" src="assets/luna/wall-panda-drink.jpg" alt="" width="857" height="526" loading="lazy" decoding="async">
+   <img class="luna-hero-slide" src="assets/luna/wall-dogs.jpg" alt="" width="845" height="519" loading="lazy" decoding="async">
+   <span class="luna-hero-chip"><i aria-hidden="true"></i><span class="zh-only">Luna 的课余时光</span><span class="vi-only" lang="vi">Giờ nghỉ của Luna</span></span>
+   <span class="luna-hero-mascot" aria-hidden="true"><video class="luna-hero-mascot-vid" muted loop playsinline preload="metadata" tabindex="-1"><source src="assets/luna/mascot-wag.mp4" type="video/mp4"></video></span>
+   <span class="luna-hero-dots">
+    <button type="button" class="luna-hero-dot on" data-luna-hero-dot="0" aria-label="壁纸 1：大熊猫"></button>
+    <button type="button" class="luna-hero-dot" data-luna-hero-dot="1" aria-label="壁纸 2：喝奶的大熊猫"></button>
+    <button type="button" class="luna-hero-dot" data-luna-hero-dot="2" aria-label="壁纸 3：阳光小狗"></button>
+   </span>
+  </div>
+ </div>
  <div id="luna-root" class="luna-root"></div>
 </section>
 </main>
